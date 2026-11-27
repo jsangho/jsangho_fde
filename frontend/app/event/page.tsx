@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 import { FormEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 import { ApiError, api } from "@/lib/api";
 import { KEYS, clearToken, getToken, setToken } from "@/lib/session";
@@ -183,10 +184,10 @@ export default function EventPage() {
   if (!token || !me) {
     return (
       <>
-        <header className="topbar"><Link className="brand" href="/event/">행사 콜 데스크</Link></header>
+        <header className="topbar"><Link className="brand" href="/event/"><BrandMark /></Link></header>
         <section id="login">
           <div className="login-box">
-            <h1>행사 콜 데스크</h1>
+            <h1><BrandMark /></h1>
             <p>사용자 ID로 로그인하면 그 사용자의 장소와 장비 기준으로 제안을 검토합니다. 예: 1, 2</p>
             <form onSubmit={login}>
               <input placeholder="사용자 ID" autoComplete="off" inputMode="numeric" required value={uid} onChange={(e) => setUid(e.target.value)} />
@@ -202,7 +203,7 @@ export default function EventPage() {
 
   return (
     <>
-      <header className="topbar"><Link className="brand" href="/event/">행사 콜 데스크</Link></header>
+      <header className="topbar"><Link className="brand" href="/event/"><BrandMark /></Link></header>
       <section id="home">
         <aside className="rail">
           <div className="who">사용자<b>{me.name}</b></div>

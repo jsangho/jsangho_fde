@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
+import { BrandMark } from "@/components/BrandMark";
 import { ApiError, API_BASE, api } from "@/lib/api";
 import { KEYS, clearToken, getToken, setToken } from "@/lib/session";
 import Msg from "@/components/Msg";
@@ -210,7 +211,7 @@ export default function CustomerPage() {
   return (
     <>
       <header className="topbar">
-        <span className="brand">행사 콜 데스크 · 손님</span>
+        <span className="brand"><BrandMark /> · 손님</span>
         {view !== "auth" ? <button id="logout" type="button" onClick={doLogout}>로그아웃</button> : null}
       </header>
       <main>

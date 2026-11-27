@@ -33,3 +33,6 @@ table th { background: #0B2540; color: #FFFFFF; }
 .legend li { display: flex; align-items: center; gap: 8px; padding: 4px 0; color: #0B2540; }
 .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: 0 0 10px; }
 .legend b { margin-left: auto; color: #0B2540; }
+
+/* 서비스 표기(DeskCue 데스큐)에서 Cue와 큐를 강조한다 */
+.brand-hl { font-style: normal; color: #5EEAD4; }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { KEYS, getToken } from "@/lib/session";
@@ -123,7 +124,7 @@ export default function ResourcesPage() {
   return (
     <>
       <header className="topbar">
-        <Link className="brand" href="/event/">행사 콜 데스크</Link>
+        <Link className="brand" href="/event/"><BrandMark /></Link>
         <Link href="/event/schedule/">일정과 장비</Link>
         <Link href="/event/analysis/">검토 분석</Link>
       </header>

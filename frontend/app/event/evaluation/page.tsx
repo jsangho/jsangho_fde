@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 import { useEffect, useState } from "react";
 import { apiText } from "@/lib/api";
 import { KEYS, getToken } from "@/lib/session";
@@ -20,7 +21,7 @@ export default function EvaluationPage() {
   return (
     <>
       <header className="topbar">
-        <Link className="brand" href="/event/">행사 콜 데스크</Link>
+        <Link className="brand" href="/event/"><BrandMark /></Link>
         <Link className="back" href="/event/">← 메인으로</Link>
       </header>
       <div id="page">

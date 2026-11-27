@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 import { useEffect, useMemo, useState } from "react";
 import { KEYS, getToken } from "@/lib/session";
 import { readQuery } from "@/lib/query";
@@ -267,7 +268,7 @@ export default function SchedulePage() {
   return (
     <>
       <header className="topbar">
-        <Link className="brand" href="/event/">행사 콜 데스크</Link>
+        <Link className="brand" href="/event/"><BrandMark /></Link>
         <Link href="/event/">제안 화면으로</Link>
       </header>
       <main>

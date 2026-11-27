@@ -9,7 +9,7 @@ FastAPI 서버 코드다. 루트 `CLAUDE.md`의 개발 규칙(Claude API는 기�
 
 ## 구조
 - `core/` — 앱 전체 연결. `app.py`(미들웨어, 예외 처리, 라우트 등록), `adapters/inbound/api/v1/pages.py`(화면 파일 서빙).
-- `apps/event_desk/` — 행사 콜 데스크 앱 하나.
+- `apps/event_desk/` — 데스큐 앱 하나.
   - `domain/entities/` — 규칙과 상태 기록. FastAPI, SQLite, LLM 클라이언트, `core`를 import하지 않는다.
   - `app/use_cases/interactor/` — 유스케이스(서비스). `domain/`과 `app/ports/outbound/repository.py`만 쓴다.
   - `app/ports/outbound/repository.py` — `typing.Protocol` 인터페이스(저장소, 모델 호출, 기록).

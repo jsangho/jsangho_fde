@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./theme.css";
 
 export const metadata: Metadata = {
-  title: "행사 콜 데스크",
+  title: "DeskCue 데스큐",
 };
 
 export const viewport: Viewport = {

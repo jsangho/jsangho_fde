@@ -2,6 +2,14 @@
 
 <!-- 최신 항목을 맨 위에 추가한다. 형식: 날짜 · 한 일 · 결정 · 다음 할 일 -->
 
+## 2026-11-27 (서비스 이름을 "행사 콜 데스크"에서 "데스큐"로 바꿈)
+- 한 일: 화면 상단바, 탭 제목, 메인 제목을 "데스큐"로 바꿨다(`frontend/app/` 13곳, `backend/CLAUDE.md` 1곳). `npm run build` 통과. legacy-html은 참고용이라 그대로 두었다.
+- 결정: 한글 표기 "데스큐", 영문 표기 "DeskCue". 홈페이지 주소는 `deskcue.jsangho.cloud`. 상표와 도메인 확인은 사용자가 맡았다. 코드 패키지 이름 `apps/event_desk`는 바꾸지 않았다(내부 이름). 주소 연결(DNS)과 배포는 아직 하지 않았다.
+- 추가: 화면 좌상단 표기를 "DeskCue 데스큐"로 바꾸고 Cue와 큐를 강조색(#5EEAD4)으로 칠했다. `frontend/components/BrandMark.tsx`에 모아 모든 화면이 쓴다. 브라우저 탭 제목도 "DeskCue 데스큐". 빌드 통과.
+- 배포: Cloudflare Tunnel `deskcue`(ID ada5d559-…)로 `https://deskcue.jsangho.cloud`를 열었다. 설정은 `~/.cloudflared/config.yml`(8001로 전달). 사용자 서비스 2개를 등록했다: `deskcue-web`(uvicorn 127.0.0.1:8001), `deskcue-tunnel`(cloudflared). 시스템 서비스가 아니라 sudo 없이 `systemctl --user`로 관리하고, `loginctl enable-linger`로 로그아웃 뒤에도 돈다. 로컬 200, 공개 200 확인.
+- 로컬 끄기: `deskcue-web`을 정지하고 자동 시작을 껐다. 터널 `deskcue-tunnel`은 계속 켜 두었다. 지금 공개 주소는 502(백엔드 없음)다. 백엔드를 다시 켜려면 `systemctl --user enable --now deskcue-web`. 이후 다시 켜서 로컬 200, 공개 200을 확인했다.
+- 다음 할 일: 상표 검색(KIPRIS), 브라우저에서 로고 색 확인, 운영자 비밀번호 설정 여부 확인.
+
 ## 2026-11-27 (백엔드를 앱 하나 구조로 옮김: apps/event_desk + core)
 - 한 일: 백엔드 파일 107개를 `apps/event_desk/`(domain/entities, app/use_cases/interactor, app/ports/outbound/repository.py, adapters/inbound/api/v1·schemas, adapters/outbound/repositories, dependencies/providers.py)와 `core/`(app.py, 화면 라우터)로 옮겼다. ports.py와 container.py는 한 파일씩 `repository.py`와 `providers.py`로 합쳤다. 라우터의 pydantic 모델은 `api/schemas/`로 분리했다. 테스트는 `backend/tests/`에 그대로 두고 경로를 고쳤다. `backend/CLAUDE.md`를 만들고 루트 CLAUDE.md의 구조 설명과 실행 명령(`core.app:app`)을 고쳤다.
 - 결정: 앱 이름은 `event_desk`. 포트와 유스케이스는 파일 위치만 옮기고 내용은 나누지 않았다. grpc, websocket, orm, pg, mappers, dto, value_objects, alembic은 자리표시 파일만 둔다. eval, scripts, data, logs는 그대로 두었다(데이터 경로가 얽혀 있다). git 저장소는 사용자 요청으로 만들지 않았다. 백업 없이 진행했다.

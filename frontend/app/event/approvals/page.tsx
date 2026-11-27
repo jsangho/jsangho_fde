@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 import { FormEvent, useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import { KEYS, clearToken, getToken, setToken } from "@/lib/session";
@@ -107,7 +108,7 @@ export default function ApprovalsPage() {
   return (
     <>
       <header className="topbar">
-        <span className="brand">행사 콜 데스크 · 손님 승인</span>
+        <span className="brand"><BrandMark /> · 손님 승인</span>
         <span>
           <Link href="/event/">운영 화면</Link> &nbsp;{" "}
           <a href="#" onClick={(e) => { e.preventDefault(); logout(); }} hidden={view !== "list"}>로그아웃</a>

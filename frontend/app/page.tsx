@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 import "./home.css";
 
 export default function HomePage() {
   return (
     <>
-      <header className="topbar">행사 콜 데스크</header>
+      <header className="topbar"><BrandMark /></header>
       <main>
         <h1>무엇을 하시나요?</h1>
         <p className="lede">행사 제안을 내시는 분과 운영팀이 들어가는 곳이 다릅니다.</p>
