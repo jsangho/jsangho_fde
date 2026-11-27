@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>검토 분석 · 행사 콜 데스크</title>
+<style>
+:root {
+  --ink: #101820; --bg: #eceef1; --surface: #ffffff; --fg: #15202b; --muted: #5a6573;
+  --line: #d3d9e0; --line-strong: #aab4c0; --spot: #f0b429; --spot-soft: #fbf0cf;
+  --ok: #1d7f5a; --warn: #a86400; --err: #b42318;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+.topbar { background: var(--ink); color: #eef2f6; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+.topbar strong { font-size: 15px; letter-spacing: -0.01em; }
+.brand { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #eef2f6; text-decoration: none; }
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.topbar a { font-size: 13px; color: #c9d4df; text-underline-offset: 3px; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 24px 56px; }
+header.head { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line-strong); }
+header.head h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+header.head p { margin: 0; color: var(--muted); font-size: 13px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; margin-top: 8px; }
+.section { padding: 18px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.section h2 { font-size: 15px; font-weight: 700; margin: 0 0 12px; }
+.empty { color: var(--muted); font-size: 13px; }
+.kv { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 6px 12px; font-size: 13px; }
+.kv span:nth-child(odd) { color: var(--muted); }
+.kv span { overflow-wrap: anywhere; }
+.steps { display: grid; position: relative; }
+.step { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: start; font-size: 13px; padding-bottom: 12px; position: relative; }
+.step:not(:last-child)::before { content: ""; position: absolute; left: 10px; top: 22px; bottom: 0; width: 2px; background: var(--line); }
+.dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; background: var(--surface); border: 2px solid var(--line-strong); }
+.step.done .dot { background: var(--ink); border-color: var(--ink); color: #eef2f6; }
+.step .ms { font-size: 12px; color: var(--muted); }
+.check { border-left: 3px solid var(--line-strong); background: var(--surface); padding: 8px 10px; margin-bottom: 6px; font-size: 13px; }
+.check b { display: block; font-weight: 700; }
+.check.bad { border-left-color: var(--err); }
+.check.warn { border-left-color: var(--warn); }
+.call { border-left: 3px solid var(--line-strong); background: var(--surface); padding: 8px 10px; margin-bottom: 6px; font-size: 13px; }
+.call pre { margin: 4px 0 0; white-space: pre-wrap; word-break: break-all; color: var(--muted); max-height: 140px; overflow: auto; font-size: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: right; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+.srow { display: grid; grid-template-columns: minmax(0, 1fr) 120px 28px; gap: 10px; align-items: center; font-size: 13px; margin-bottom: 8px; }
+.srow b { text-align: right; }
+.bar { height: 6px; background: var(--bg); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--ink); }
+.head-side { display: flex; align-items: center; gap: 14px; }
+.back { display: inline-block; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; background: var(--surface); }
+.back:hover { border-color: var(--ink); }
+.manage { border-bottom: 1px solid var(--line-strong); padding: 16px 0 18px; }
+.manage h2 { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+.statuses { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.statuses button { padding: 6px 12px; font-size: 13px; }
+.statuses button.on { background: var(--spot); border-color: var(--spot); color: var(--ink); font-weight: 700; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row input { flex: 1; }
+.row button, .noteform button { padding: 8px 14px; }
+.noteform { display: grid; gap: 8px; margin-top: 12px; }
+.noteform textarea { min-height: 64px; resize: vertical; font: inherit; }
+.msgbox { background: var(--surface); border-left: 3px solid var(--ink); padding: 12px 14px; font-size: 14px; white-space: pre-wrap; margin-bottom: 14px; }
+.hist { display: grid; gap: 0; margin-top: 10px; font-size: 13px; max-width: 640px; }
+.hist div { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.hist span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hist span:first-child { color: var(--muted); font-size: 12px; }
+.histmore summary { cursor: pointer; font-size: 13px; color: var(--muted); padding: 8px 0; }
+details.fold > summary { cursor: pointer; list-style: none; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary h2::after { content: "  펼치기"; font-size: 12px; font-weight: 400; color: var(--muted); }
+details.fold[open] > summary h2::after { content: "  접기"; }
+.reply { white-space: pre-wrap; background: var(--surface); border-left: 3px solid var(--ink); padding: 12px 14px; font-size: 13px; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* 대시보드와 같은 시각 규칙 (공용 색, 카드, 버튼) */
+body { background: linear-gradient(180deg, #EEF3FA 0%, #F7F9FC 320px); }
+.topbar { background: linear-gradient(90deg, #0B2540 0%, #0F4C5C 100%); height: 58px; box-shadow: 0 2px 10px rgba(11,37,64,.25); }
+.brand { color: #FFFFFF; }
+header.head { border-bottom: none; padding-bottom: 20px; }
+header.head h1 { color: #0B2540; font-size: 26px; }
+header.head p { color: #5B6B7F; }
+.section { background: #FFFFFF; border: none; border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.08); padding: 22px 24px; margin-bottom: 18px; }
+.section h2 { color: #0B2540; position: relative; padding-left: 12px; }
+.section h2::before { content: ""; position: absolute; left: 0; top: 3px; bottom: 3px; width: 4px; border-radius: 2px; background: #0F766E; }
+.manage { background: #FFFFFF; border: none; border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.08); padding: 20px 24px; margin-bottom: 18px; }
+.manage h2 { color: #0B2540; }
+.check, .call { border: none; border-left: 4px solid #0F766E; border-radius: 10px; background: #F5F8FC; }
+.check.bad { border-left-color: #E11D48; background: #FFF1F2; }
+.check.warn { border-left-color: #D97706; background: #FFFBEB; }
+.step .dot { border-color: #0F766E; }
+.step.done .dot { background: #0F766E; border-color: #0F766E; color: #FFFFFF; }
+.step:not(:last-child)::before { background: #CBD5E1; }
+table th { color: #0B2540; font-weight: 700; }
+table td { border-bottom: 1px solid #E8EEF5; }
+.bar { border-radius: 6px; background: #E6EDF5; height: 10px; }
+.bar i { border-radius: 6px; background: linear-gradient(90deg, #0F766E, #14B8A6); }
+.back { border-radius: 8px; background: linear-gradient(90deg, #0F766E, #14B8A6); border-color: transparent; color: #FFFFFF; }
+.back:hover { border-color: transparent; color: #FFFFFF; filter: brightness(1.05); }
+button { border-radius: 8px; font-weight: 600; }
+input, textarea, select { border-radius: 8px; }
+</style>
+<link rel="stylesheet" href="/static/theme.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/event">행사 콜 데스크</a>
+  <a href="/event">제안 화면으로</a>
+</header>
+<main>
+  <header class="head">
+    <div>
+      <h1>검토 분석</h1>
+      <p id="sub">마지막 제안의 분류, 추출, 조건 검사, 도구 호출, 채점을 보여 줍니다.</p>
+    </div>
+    <div class="head-side">
+      <p id="req"></p>
+      <a class="back" id="back" href="/event">제안 화면으로 돌아가기</a>
+    </div>
+  </header>
+  <p id="none" class="empty" hidden>아직 분석할 제안이 없습니다. 제안 화면에서 제안을 보내면 여기에 결과가 나옵니다.</p>
+  <p id="login-needed" class="empty" hidden>먼저 제안 화면에서 로그인해 주세요.</p>
+
+  <section id="manage" class="manage" hidden>
+    <h2>제안 관리</h2>
+    <div class="row" style="margin-bottom:14px"><button type="button" id="callsheet-btn">콜시트 내려받기 (엑셀)</button><a class="back" id="contract-link" href="#" style="margin:0;font-size:13px">계약서 보기</a><a class="back" id="invoice-link" href="#" style="margin:0;font-size:13px">청구서 보기</a><button type="button" id="copy-btn">이 제안 복제</button><button type="button" id="delete-btn" style="margin-left:auto">제안 삭제</button><span class="err" id="cs-err"></span></div>
+    <div class="row" style="margin-bottom:12px">
+      <select id="cust" style="flex:1;padding:8px 10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface)"></select>
+      <button type="button" id="cust-save">고객 연결</button>
+      <a id="cust-link" class="back" href="/event/customers" style="margin:0;font-size:13px">고객 보기</a>
+    </div>
+    <div class="statuses" id="statuses"></div>
+    <div class="row">
+      <input id="assignee" placeholder="담당자 이름" maxlength="40" autocomplete="off">
+      <button type="button" id="assignee-save">담당자 저장</button>
+    </div>
+    <p class="err" id="errmsg"></p>
+    <div class="msgbox" id="msgbox" style="margin-top:14px"></div>
+    <div class="hist" id="hist"></div>
+    <details class="histmore" id="histmore" hidden><summary id="histsum"></summary><div class="hist" id="histrest"></div></details>
+    <form class="noteform" id="noteform">
+      <textarea id="note" placeholder="메모를 남기면 이력에 기록됩니다." maxlength="1000"></textarea>
+      <label style="font-size:13px"><input type="checkbox" id="note-customer"> 손님에게도 보이기 (반려·보류 사유 등)</label>
+      <div><button type="submit" id="note-save">메모 남기기</button></div>
+    </form>
+  </section>
+
+  <div id="body" class="grid" hidden>
+    <section class="section">
+      <h2>처리 과정</h2>
+      <div class="steps" id="steps"></div>
+      <p class="empty" id="total" style="margin:6px 0 0"></p>
+    </section>
+    <section class="section">
+      <h2>분류와 추출</h2>
+      <div class="kv" id="ext"></div>
+    </section>
+    <section class="section">
+      <h2>조건 검사</h2>
+      <div id="checks"></div>
+    </section>
+    <section class="section">
+      <h2>채점</h2>
+      <p class="empty" id="score-total" style="margin:0 0 10px"></p>
+      <div id="scores"></div>
+    </section>
+    <section class="section" id="quote-box" style="grid-column: 1 / -1" hidden>
+      <h2>견적 초안</h2>
+      <p class="empty" style="margin:0 0 10px">장소 대관료와 장비 대여료를 합친 초안입니다. 부가세와 할인은 넣지 않았고, 확정 금액이 아닙니다.</p>
+      <div class="row" style="margin-bottom:10px"><button type="button" id="quote-xlsx">견적 엑셀 내려받기</button><span class="err" id="qx-err"></span></div>
+      <div id="quote"></div>
+    </section>
+    <section class="section" id="check-box" style="grid-column: 1 / -1" hidden>
+      <h2>현장 체크리스트</h2>
+      <p class="empty" style="margin:0 0 10px">확정된 제안의 준비 항목입니다. 담당자를 고르고, 끝나면 체크합니다. 담당자는 "할 일과 담당자" 화면에서 관리합니다.</p>
+      <div id="checklist"></div>
+      <div class="row" style="margin-top:10px">
+        <input id="ck-text" placeholder="할 일 추가" style="flex:2">
+        <select id="ck-owner" style="flex:1;padding:6px 9px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface)"></select>
+        <input id="ck-due" type="date" style="flex:1">
+        <button type="button" id="ck-add">추가</button>
+        <span class="err" id="ck-err"></span>
+      </div>
+    </section>
+    <section class="section" id="reply-box" style="grid-column: 1 / -1" hidden>
+      <h2>회신 문안 초안</h2>
+      <p class="empty" style="margin:0 0 10px">고객에게 보낼 답장의 초안입니다. 이 화면에서는 메일을 보내지 않습니다. 내용을 확인하고 고쳐서 직접 보내세요.</p>
+      <div class="row" style="margin-bottom:10px"><button type="button" id="reply-make">초안 만들기</button><button type="button" id="reply-copy">복사</button><span class="err" id="reply-err"></span></div>
+      <textarea id="reply-text" style="width:100%;min-height:220px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);font:inherit" placeholder="초안 만들기를 누르면 여기에 문안이 나옵니다."></textarea>
+    </section>
+    <details class="section fold" style="grid-column: 1 / -1">
+      <summary><h2>도구 호출</h2></summary>
+      <div id="calls"></div>
+    </details>
+    <details class="section fold" style="grid-column: 1 / -1">
+      <summary><h2>단계별 토큰과 캐시</h2></summary>
+      <table id="usage"></table>
+    </details>
+    <section class="section" style="grid-column: 1 / -1">
+      <h2>응답</h2>
+      <div class="reply" id="reply"></div>
+    </section>
+  </div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const fmt = (n) => (n || 0).toLocaleString("ko-KR");
+const ms = (v) => (v / 1000).toFixed(1) + "s";
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function labelText(d) {
+  if (d.domain === "event" && d.label === "판단 어려움") return "해당 유형 없음 (예약·준비 문의)";
+  return d.label || "빈값";
+}
+
+function render(d) {
+  if (d.request_id) $("#req").textContent = "요청 " + d.request_id;
+  const chatRounds = (d.usage || []).filter((u) => u.stage === "응답");
+  const chatMs = chatRounds.reduce((a, b) => a + b.ms, 0);
+  const find = (stage) => (d.usage || []).find((u) => u.stage === stage);
+  const scoreMax = Object.keys(d.scores || {}).length * 2;
+  const scoreDetail = d.score_total == null ? "판정 실패" : "총점 " + d.score_total + " / " + scoreMax;
+  const rows = [
+    ["1", "분류", "결과: " + labelText(d), find("분류")?.ms || 0],
+    ["2", "추출", "인원·예산·장비·일정", find("추출")?.ms || 0],
+    ["3", "응답 (도구 " + (d.tool_calls || []).length + "회, 라운드 " + chatRounds.length + ")", "", chatMs],
+    ["4", "채점", scoreDetail, find("채점")?.ms || 0],
+  ];
+  $("#steps").innerHTML = rows.map(([n, name, detail, t]) =>
+    `<div class="step done"><span class="dot">${n}</span><span><b style="font-weight:600">${esc(name)}</b> <span class="empty">${esc(detail)}</span></span><span class="ms">${ms(t)}</span></div>`).join("");
+  $("#total").textContent = "전체 " + ms(d.total_ms || 0);
+
+  const x = d.extraction || {};
+  const isEvent = d.domain === "event";
+  const extRows = isEvent
+    ? [["분류", labelText(d)], ["인원", x["인원"] || "없음"], ["예산", x["예산"] || "없음"], ["장비", x["장비"] || "없음"], ["일정", x["일정"] || "없음"]]
+    : [["분류", labelText(d)], ["자산 ID", x.asset_id || "없음"], ["운영체제", x.os || "없음"], ["증상", x.symptom || "없음"]];
+  $("#ext").innerHTML = extRows.map(([k, v]) => `<span>${esc(k)}</span><span>${esc(v)}</span>`).join("");
+
+  const checks = d.checks || [];
+  $("#checks").innerHTML = checks.length
+    ? checks.map((c) => `<div class="check ${c.구분 === "위반" ? "bad" : "warn"}"><b>${esc(c.구분)} · ${esc(c.항목)}</b>${esc(c.내용)}</div>`).join("")
+    : '<p class="empty">문제없이 조건을 맞춥니다. (또는 이번 턴에 검사할 항목이 없습니다.)</p>';
+
+  $("#score-total").textContent = d.score_total == null ? "" : "총점 " + d.score_total + " / " + scoreMax;
+  $("#scores").innerHTML = Object.keys(d.scores || {}).map((m) => {
+    const v = d.scores[m];
+    return `<div class="srow"><span>${esc(m)}</span><div class="bar"><i style="width:${v == null ? 0 : (v / 2) * 100}%"></i></div><b>${v == null ? "-" : v}</b></div>`;
+  }).join("");
+
+  const calls = d.tool_calls || [];
+  $("#calls").innerHTML = calls.length
+    ? calls.map((c, i) => `<div class="call"><div class="mono">#${i + 1} ${esc(c.name)}(${esc(JSON.stringify(c.input))}) → ${c.result && c.result.found ? "조회됨" : "없음"} · ${c.ms}ms</div><pre>${esc(JSON.stringify(c.result, null, 2))}</pre></div>`).join("")
+    : '<p class="empty">이번 턴에는 도구를 호출하지 않았습니다.</p>';
+
+  $("#usage").innerHTML = "<tr><th>단계</th><th>입력</th><th>읽기</th><th>쓰기</th><th>출력</th></tr>" +
+    (d.usage || []).map((u) => `<tr><td>${esc(u.stage)}</td><td>${fmt(u.input)}</td><td>${fmt(u.cache_read)}</td><td>${fmt(u.cache_write)}</td><td>${fmt(u.output)}</td></tr>`).join("");
+
+  $("#reply").textContent = d.reply || "";
+}
+
+let proposalId = null;
+let currentProposal = null;
+
+async function api(path, options = {}) {
+  const res = await fetch(path, { ...options, headers: { "Content-Type": "application/json", "X-Session-Token": sessionStorage.getItem("token") || "" } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.detail || "요청에 실패했습니다."); e.status = res.status; throw e; }
+  return data;
+}
+
+function showMsg(text) {
+  $("#errmsg").textContent = text || "";
+}
+
+function renderManage(p) {
+  currentProposal = p;
+  $("#manage").hidden = false;
+  $("#statuses").innerHTML = "";
+  (p.statuses || ["접수", "검토 중", "조건 확인 완료", "확정", "보류", "반려"]).forEach((st) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = st;
+    b.className = st === p.status ? "on" : "";
+    b.addEventListener("click", () => changeStatus(st));
+    $("#statuses").appendChild(b);
+  });
+  $("#assignee").value = p.assignee || "";
+  $("#contract-link").href = `/event/contract?id=${p.id}`;
+  $("#invoice-link").href = `/event/invoice?id=${p.id}`;
+  $("#msgbox").textContent = p.message;
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const row = (h) => `<div><span>${new Date(h.at * 1000).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span><span>${esc(h.detail)}</span></div>`;
+  const newest = p.history.slice().reverse();
+  $("#hist").innerHTML = newest.slice(0, 5).map(row).join("");
+  const rest = newest.slice(5);
+  $("#histmore").hidden = !rest.length;
+  $("#histsum").textContent = `이전 이력 ${rest.length}건 보기`;
+  $("#histrest").innerHTML = rest.map(row).join("");
+}
+
+async function reloadProposal() {
+  const p = await api(`/api/proposals/${proposalId}`);
+  p.statuses = (await api("/api/proposals")).statuses;
+  renderManage(p);
+  return p;
+}
+
+async function loadQuote() {
+  try {
+    const q = await api(`/api/proposals/${proposalId}/quote`);
+    const money = (v) => (v == null ? '<span class="booked">단가 없음</span>' : Number(v).toLocaleString("ko-KR") + "원");
+    const won = (v) => Number(v).toLocaleString("ko-KR") + "원";
+    const rows = q.lines.map((l) =>
+      `<tr><td>${esc(l.구분)}</td><td>${esc(l.항목)}</td><td>${esc(l.내용)}</td><td class="n">${l.수량}</td><td class="n">${money(l.단가)}</td><td class="n">${money(l.금액)}</td></tr>`).join("");
+    const sample = q.sample_price ? '<p class="booked" style="margin:0 0 10px">예시 단가 사용 중입니다. 실제 단가가 아니므로 실제 금액으로 보내지 마세요.</p>' : "";
+    const miss = q.missing.length ? `<p class="booked" style="margin:10px 0 0">${q.missing.map(esc).join("<br>")}</p>` : "";
+    $("#quote").innerHTML =
+      sample + `<table class="eq-table"><tr><th>구분</th><th>항목</th><th>내용</th><th class="n">수량</th><th class="n">단가</th><th class="n">금액</th></tr>${rows || '<tr><td colspan="6" class="empty">계산할 항목이 없습니다.</td></tr>'}` +
+      `<tr><th colspan="5">소계 (단가가 있는 항목만)</th><th class="n">${won(q.subtotal)}</th></tr>` +
+      `<tr><th colspan="5">할인 (${Number(q.discount_percent)}%)</th><th class="n">-${won(q.discount)}</th></tr>` +
+      `<tr><th colspan="5">공급가액</th><th class="n">${won(q.supply)}</th></tr>` +
+      `<tr><th colspan="5">부가세 (${Number(q.vat_percent)}%)</th><th class="n">${won(q.vat)}</th></tr>` +
+      `<tr><th colspan="5">합계 (부가세 포함)</th><th class="n">${won(q.total)}</th></tr></table>` +
+      `<div class="noteform" style="margin-top:10px;grid-template-columns:auto auto 1fr;align-items:center"><label class="empty">할인율(%)</label><input id="discount" type="number" min="0" max="100" step="0.5" value="${Number(q.discount_percent)}" style="width:100px"><button type="button" id="discount-save">할인 저장</button></div>${miss}` +
+      (q.status !== "확정" ? `<p class="empty" style="margin:8px 0 0">아직 확정 전입니다. 확정하면 장소와 장비가 예약됩니다.</p>` : "");
+    $("#quote-box").hidden = false;
+  } catch (e) { /* 견적 실패는 분석 화면을 막지 않는다 */ }
+}
+
+let saving = false;
+async function changeStatus(status) {
+  if (saving || status === currentProposal?.status) return;
+  saving = true;
+  document.querySelectorAll("#statuses button").forEach((b) => (b.disabled = true));
+  try {
+    await api(`/api/proposals/${proposalId}/status`, { method: "POST", body: JSON.stringify({ status }) });
+    await reloadProposal();
+  } catch (e) { showMsg("상태를 바꾸지 못했습니다: " + e.message); }
+  finally {
+    saving = false;
+    document.querySelectorAll("#statuses button").forEach((b) => (b.disabled = false));
+  }
+}
+
+$("#callsheet-btn").addEventListener("click", async () => {
+  $("#cs-err").textContent = "";
+  try {
+    const res = await fetch(`/api/proposals/${proposalId}/callsheet`, { headers: { "X-Session-Token": sessionStorage.getItem("token") || "" } });
+    if (!res.ok) { const d = await res.json().catch(() => ({})); throw new Error(d.detail || "내려받지 못했습니다."); }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `callsheet_${proposalId}.xlsx`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  } catch (e) { $("#cs-err").textContent = e.message; }
+});
+
+$("#copy-btn").addEventListener("click", () => {
+  location.href = `/event?copy=${proposalId}`;
+});
+
+$("#delete-btn").addEventListener("click", async () => {
+  if (!confirm("이 제안을 삭제할까요?\n제안, 판정 결과, 이력, 메모가 함께 지워지며 되돌릴 수 없습니다.")) return;
+  try {
+    await api(`/api/proposals/${proposalId}`, { method: "DELETE" });
+    location.href = "/event";
+  } catch (e) { showMsg("삭제하지 못했습니다: " + e.message); }
+});
+
+$("#quote").addEventListener("click", async (ev) => {
+  if (ev.target.id !== "discount-save") return;
+  const pct = Number($("#discount").value || 0);
+  try {
+    await api(`/api/proposals/${proposalId}/discount`, { method: "POST", body: JSON.stringify({ percent: pct }) });
+    await loadQuote();
+  } catch (e) { $("#qx-err").textContent = e.message; }
+});
+
+async function loadCustomers(current) {
+  const data = await api("/api/customers");
+  const sel = $("#cust");
+  sel.innerHTML = '<option value="">고객 연결 없음</option>' + data.items.map((c) =>
+    `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+  sel.value = current ? String(current) : "";
+  $("#cust-link").href = current ? `/event/customers?id=${current}` : "/event/customers";
+}
+
+$("#cust-save").addEventListener("click", async () => {
+  const v = $("#cust").value;
+  try {
+    await api(`/api/proposals/${proposalId}/customer`, { method: "POST", body: JSON.stringify({ customer_id: v ? Number(v) : null }) });
+    await loadCustomers(v ? Number(v) : null);
+    showMsg("고객을 연결했습니다.");
+  } catch (e) { showMsg("고객을 연결하지 못했습니다: " + e.message); }
+});
+
+async function loadChecklist() {
+  try {
+    const d = await api(`/api/proposals/${proposalId}/checklist`);
+    $("#check-box").hidden = !d.confirmed;
+    if (!d.confirmed) return;
+    const opts = (cur) => `<option value="">미배정</option>` + d.staff.map((x) => `<option value="${esc(x.name)}" ${x.name === cur ? "selected" : ""}>${esc(x.name)}</option>`).join("");
+    $("#ck-owner").innerHTML = opts("");
+    $("#checklist").innerHTML = d.items.map((it) =>
+      `<div class="row" data-id="${it.id}" style="padding:6px 0;border-bottom:1px solid var(--line)">` +
+      `<input type="checkbox" class="ck-done" ${it.done ? "checked" : ""}>` +
+      `<span style="flex:2;${it.done ? "text-decoration:line-through;color:var(--muted)" : ""}">${esc(it.text)}</span>` +
+      `<select class="ck-owner-sel" style="flex:1;padding:6px 9px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface)">${opts(it.owner)}</select>` +
+      `<span class="empty" style="width:110px">${it.due ? esc(it.due) : "기한 없음"}</span>` +
+      `<button type="button" class="ck-del">삭제</button></div>`).join("");
+  } catch (e) { /* 체크리스트 실패는 분석 화면을 막지 않는다 */ }
+}
+
+$("#checklist").addEventListener("change", async (ev) => {
+  const row = ev.target.closest("[data-id]");
+  if (!row) return;
+  try {
+    if (ev.target.classList.contains("ck-done")) await api(`/api/checklist/${row.dataset.id}`, { method: "PUT", body: JSON.stringify({ done: ev.target.checked }) });
+    if (ev.target.classList.contains("ck-owner-sel")) await api(`/api/checklist/${row.dataset.id}`, { method: "PUT", body: JSON.stringify({ owner: ev.target.value }) });
+    await loadChecklist();
+  } catch (e) { $("#ck-err").textContent = e.message; }
+});
+
+$("#checklist").addEventListener("click", async (ev) => {
+  if (!ev.target.classList.contains("ck-del")) return;
+  const row = ev.target.closest("[data-id]");
+  try { await api(`/api/checklist/${row.dataset.id}`, { method: "DELETE" }); await loadChecklist(); }
+  catch (e) { $("#ck-err").textContent = e.message; }
+});
+
+$("#ck-add").addEventListener("click", async () => {
+  $("#ck-err").textContent = "";
+  try {
+    await api(`/api/proposals/${proposalId}/checklist`, { method: "POST", body: JSON.stringify({ text: $("#ck-text").value, owner: $("#ck-owner").value, due: $("#ck-due").value }) });
+    $("#ck-text").value = "";
+    await loadChecklist();
+  } catch (e) { $("#ck-err").textContent = e.message; }
+});
+
+$("#reply-make").addEventListener("click", async () => {
+  $("#reply-err").textContent = "";
+  $("#reply-make").disabled = true;
+  $("#reply-text").value = "초안을 만드는 중입니다...";
+  try {
+    const d = await api(`/api/proposals/${proposalId}/reply`, { method: "POST" });
+    $("#reply-text").value = d.draft;
+  } catch (e) {
+    $("#reply-text").value = "";
+    $("#reply-err").textContent = e.message;
+  } finally { $("#reply-make").disabled = false; }
+});
+
+$("#reply-copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("#reply-text").value); $("#reply-err").textContent = "복사했습니다."; }
+  catch (e) { $("#reply-err").textContent = "복사하지 못했습니다. 직접 선택해 복사하세요."; }
+});
+
+$("#quote-xlsx").addEventListener("click", async () => {
+  $("#qx-err").textContent = "";
+  try {
+    const res = await fetch(`/api/proposals/${proposalId}/quote.xlsx`, { headers: { "X-Session-Token": sessionStorage.getItem("token") || "" } });
+    if (!res.ok) { const d = await res.json().catch(() => ({})); throw new Error(d.detail || "내려받지 못했습니다."); }
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `quote_${proposalId}.xlsx`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  } catch (e) { $("#qx-err").textContent = e.message; }
+});
+
+$("#assignee-save").addEventListener("click", async () => {
+  try {
+    await api(`/api/proposals/${proposalId}/assignee`, { method: "POST", body: JSON.stringify({ assignee: $("#assignee").value }) });
+    await reloadProposal();
+  } catch (e) { showMsg("담당자를 저장하지 못했습니다: " + e.message); }
+});
+
+$("#noteform").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = $("#note").value.trim();
+  if (!text) return;
+  try {
+    await api(`/api/proposals/${proposalId}/notes`, { method: "POST", body: JSON.stringify({ text, to_customer: $("#note-customer").checked }) });
+    $("#note").value = "";
+    $("#note-customer").checked = false;
+    await reloadProposal();
+  } catch (err) { showMsg("메모를 남기지 못했습니다: " + err.message); }
+});
+
+(async function boot() {
+  const token = sessionStorage.getItem("token");
+  if (!token) { $("#login-needed").hidden = false; return; }
+  const params = new URLSearchParams(location.search);
+  proposalId = params.get("id");
+  try {
+    if (proposalId) {
+      const p = await api(`/api/proposals/${proposalId}`);
+      p.statuses = (await api("/api/proposals")).statuses;
+      $("#body").hidden = false;
+      $("#req").textContent = "제안 " + p.id + " · 접수 " + new Date(p.created_at * 1000).toLocaleString("ko-KR");
+      render(p.result);
+      renderManage(p);
+      loadQuote();
+      loadCustomers(p.customer_id);
+      $("#reply-box").hidden = false;
+      loadChecklist();
+      $("#back").href = "/event";
+      return;
+    }
+    const d = await api("/api/analysis");
+    if (!d.request_id) { $("#none").hidden = false; return; }
+    $("#body").hidden = false;
+    render(d);
+  } catch (e) {
+    if (e.status === 401) { $("#login-needed").hidden = false; return; }
+    if (e.status === 404) { $("#none").textContent = "이 제안을 찾을 수 없습니다. 목록에서 다시 선택해 주세요."; }
+    else { $("#none").textContent = "분석 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요."; }
+    $("#none").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

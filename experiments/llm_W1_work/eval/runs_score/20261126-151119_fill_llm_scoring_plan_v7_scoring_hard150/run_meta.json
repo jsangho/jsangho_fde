@@ -1,0 +1,23 @@
+{
+  "run_id": "20261126-151119_fill_llm_scoring_plan_v7_scoring_hard150",
+  "date": "2026-11-26",
+  "time": "15:11:19",
+  "name": "fill_llm_scoring_plan_v7_scoring_hard150",
+  "changes": "요약 빈칸 채우기 (채점 llm_scoring_plan_v7 / scoring_hard150.jsonl)",
+  "module": "llm_scoring_plan_v7",
+  "prompt_sha": "f4fd90ab",
+  "data": "scoring_hard150.jsonl",
+  "metrics": {
+    "n": 150,
+    "unknown": 0,
+    "f1_macro": 0.9771881758275529,
+    "계획완성도": {
+      "accuracy": 0.98,
+      "macro_f1": 0.975511617355589
+    },
+    "운영위험": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9788647342995169
+    }
+  }
+}

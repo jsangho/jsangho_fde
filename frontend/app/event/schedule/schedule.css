@@ -1,0 +1,88 @@
+:root {
+  --ink: #101820; --bg: #eceef1; --surface: #ffffff; --fg: #15202b; --muted: #5a6573;
+  --line: #d3d9e0; --line-strong: #aab4c0; --spot: #f0b429; --spot-soft: #fbf0cf;
+  --err: #b42318; --err-soft: #fbe9e7; --warn: #a86400;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+.topbar { background: var(--ink); color: #eef2f6; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+.topbar strong { font-size: 15px; }
+.brand { font-size: 15px; font-weight: 700; color: #eef2f6; text-decoration: none; }
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.topbar a { font-size: 13px; color: #c9d4df; }
+main { max-width: 1180px; margin: 0 auto; padding: 22px 24px 56px; }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); flex-wrap: wrap; }
+.head h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+.head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.tabs { display: flex; gap: 0; border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; }
+.tabs button { font: inherit; padding: 8px 16px; border: 0; background: var(--surface); cursor: pointer; color: var(--fg); }
+.tabs button + button { border-left: 1px solid var(--line-strong); }
+.tabs button.on { background: var(--ink); color: #eef2f6; font-weight: 700; }
+.nav { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.nav button { font: inherit; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 4px; background: transparent; cursor: pointer; color: var(--fg); }
+.nav button:hover { border-color: var(--fg); }
+#month { min-width: 130px; text-align: center; font-weight: 700; }
+.legend { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+.empty { color: var(--muted); font-size: 13px; }
+
+/* 달력 */
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-left: 1px solid var(--line); border-top: 1px solid var(--line); margin-top: 12px; background: var(--surface); }
+.dow { padding: 8px; font-size: 12px; color: var(--muted); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg); }
+.day { min-height: 110px; padding: 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.day.out { background: var(--bg); }
+.day .num { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.day.today .num { color: var(--ink); font-weight: 700; }
+.ev { display: block; font-size: 12px; padding: 3px 6px; margin-bottom: 4px; background: var(--bg); border-left: 3px solid var(--line-strong); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ev.conf { border-left-color: var(--err); background: var(--err-soft); white-space: normal; }
+.ev.conf .tag { display: block; margin: 2px 0 0; }
+.ev .st { color: var(--muted); }
+.ev.bk-ev { background: var(--ink); color: #eef2f6; border-left-color: var(--spot); }
+.ev.bk-ev .st { color: #c9d4df; }
+.ev.sys { background: var(--bg); color: var(--muted); border-left: 3px dashed var(--line-strong); }
+.tag { color: var(--err); font-weight: 700; margin-left: 4px; }
+
+/* 목록 공통 */
+.section { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.section h2 { font-size: 15px; margin: 0 0 4px; }
+.section .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.item { display: grid; grid-template-columns: 110px minmax(0, 1fr) 150px; gap: 12px; padding: 8px 10px; border-left: 3px solid var(--line-strong); background: var(--surface); margin-bottom: 6px; text-decoration: none; font-size: 13px; }
+.item:hover { text-decoration: underline; text-underline-offset: 3px; }
+.item.conf { border-left-color: var(--err); background: var(--err-soft); }
+.item .st { color: var(--muted); }
+.booked { color: var(--err); font-weight: 700; }
+.venue-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.venue-row h3 { font-size: 15px; margin: 0 0 4px; }
+.venue-row .info { font-size: 13px; color: var(--muted); }
+.eq-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); }
+.eq-table th, .eq-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.eq-table th { color: var(--muted); font-weight: 500; font-size: 12px; background: var(--bg); }
+.eq-table td.n { text-align: right; }
+.over { color: var(--err); font-weight: 700; }
+.ok { color: var(--muted); }
+.eq-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin: 16px 0 6px; flex-wrap: wrap; }
+.eq-head h3 { font-size: 15px; margin: 0; }
+.eq-head span { font-size: 13px; color: var(--muted); }
+.eq-list a { color: var(--fg); }
+@media (max-width: 900px) { .day { min-height: 80px; } .item { grid-template-columns: 1fr; } .venue-row { grid-template-columns: 1fr; } }
+
+/* 대시보드와 같은 시각 규칙 (공용 색, 카드, 버튼) */
+body { background: linear-gradient(180deg, #EEF3FA 0%, #F7F9FC 320px); }
+.topbar { background: linear-gradient(90deg, #0B2540 0%, #0F4C5C 100%); height: 58px; box-shadow: 0 2px 10px rgba(11,37,64,.25); }
+.brand { color: #FFFFFF; }
+h1 { color: #0B2540; font-size: 26px; }
+.lede, .sub { color: #5B6B7F; }
+h2 { color: #0B2540; }
+table { border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(11,37,64,.08); }
+th { background: #F5F8FC; color: #0B2540; font-weight: 700; }
+td { border-bottom: 1px solid #E8EEF5; }
+.panel { border: none; border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.08); background: #FFFFFF; }
+.tabs { border: none; border-radius: 10px; box-shadow: 0 4px 12px rgba(11,37,64,.08); }
+.tabs button.on { background: linear-gradient(90deg, #0F766E, #14B8A6); color: #FFFFFF; }
+.msg.ok { color: #0F766E; }
+button { border-radius: 8px; font-weight: 600; }
+button.primary { background: linear-gradient(90deg, #0F766E, #14B8A6); border-color: transparent; color: #FFFFFF; }
+button.primary:hover { border-color: transparent; filter: brightness(1.05); }
+input, select, textarea { border-radius: 8px; }

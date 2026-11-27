@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일정과 장비 · 행사 콜 데스크</title>
+<style>
+:root {
+  --ink: #101820; --bg: #eceef1; --surface: #ffffff; --fg: #15202b; --muted: #5a6573;
+  --line: #d3d9e0; --line-strong: #aab4c0; --spot: #f0b429; --spot-soft: #fbf0cf;
+  --err: #b42318; --err-soft: #fbe9e7; --warn: #a86400;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+.topbar { background: var(--ink); color: #eef2f6; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+.topbar strong { font-size: 15px; }
+.brand { font-size: 15px; font-weight: 700; color: #eef2f6; text-decoration: none; }
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.topbar a { font-size: 13px; color: #c9d4df; }
+main { max-width: 1180px; margin: 0 auto; padding: 22px 24px 56px; }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line-strong); flex-wrap: wrap; }
+.head h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+.head p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.tabs { display: flex; gap: 0; border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; }
+.tabs button { font: inherit; padding: 8px 16px; border: 0; background: var(--surface); cursor: pointer; color: var(--fg); }
+.tabs button + button { border-left: 1px solid var(--line-strong); }
+.tabs button.on { background: var(--ink); color: #eef2f6; font-weight: 700; }
+.nav { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.nav button { font: inherit; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 4px; background: transparent; cursor: pointer; color: var(--fg); }
+.nav button:hover { border-color: var(--fg); }
+#month { min-width: 130px; text-align: center; font-weight: 700; }
+.legend { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+.empty { color: var(--muted); font-size: 13px; }
+
+/* 달력 */
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-left: 1px solid var(--line); border-top: 1px solid var(--line); margin-top: 12px; background: var(--surface); }
+.dow { padding: 8px; font-size: 12px; color: var(--muted); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg); }
+.day { min-height: 110px; padding: 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+.day.out { background: var(--bg); }
+.day .num { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.day.today .num { color: var(--ink); font-weight: 700; }
+.ev { display: block; font-size: 12px; padding: 3px 6px; margin-bottom: 4px; background: var(--bg); border-left: 3px solid var(--line-strong); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ev.conf { border-left-color: var(--err); background: var(--err-soft); white-space: normal; }
+.ev.conf .tag { display: block; margin: 2px 0 0; }
+.ev .st { color: var(--muted); }
+.ev.bk-ev { background: var(--ink); color: #eef2f6; border-left-color: var(--spot); }
+.ev.bk-ev .st { color: #c9d4df; }
+.ev.sys { background: var(--bg); color: var(--muted); border-left: 3px dashed var(--line-strong); }
+.tag { color: var(--err); font-weight: 700; margin-left: 4px; }
+
+/* 목록 공통 */
+.section { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.section h2 { font-size: 15px; margin: 0 0 4px; }
+.section .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.item { display: grid; grid-template-columns: 110px minmax(0, 1fr) 150px; gap: 12px; padding: 8px 10px; border-left: 3px solid var(--line-strong); background: var(--surface); margin-bottom: 6px; text-decoration: none; font-size: 13px; }
+.item:hover { text-decoration: underline; text-underline-offset: 3px; }
+.item.conf { border-left-color: var(--err); background: var(--err-soft); }
+.item .st { color: var(--muted); }
+.booked { color: var(--err); font-weight: 700; }
+.venue-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.venue-row h3 { font-size: 15px; margin: 0 0 4px; }
+.venue-row .info { font-size: 13px; color: var(--muted); }
+.eq-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--surface); }
+.eq-table th, .eq-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.eq-table th { color: var(--muted); font-weight: 500; font-size: 12px; background: var(--bg); }
+.eq-table td.n { text-align: right; }
+.over { color: var(--err); font-weight: 700; }
+.ok { color: var(--muted); }
+.eq-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin: 16px 0 6px; flex-wrap: wrap; }
+.eq-head h3 { font-size: 15px; margin: 0; }
+.eq-head span { font-size: 13px; color: var(--muted); }
+.eq-list a { color: var(--fg); }
+@media (max-width: 900px) { .day { min-height: 80px; } .item { grid-template-columns: 1fr; } .venue-row { grid-template-columns: 1fr; } }
+
+/* 대시보드와 같은 시각 규칙 (공용 색, 카드, 버튼) */
+body { background: linear-gradient(180deg, #EEF3FA 0%, #F7F9FC 320px); }
+.topbar { background: linear-gradient(90deg, #0B2540 0%, #0F4C5C 100%); height: 58px; box-shadow: 0 2px 10px rgba(11,37,64,.25); }
+.brand { color: #FFFFFF; }
+h1 { color: #0B2540; font-size: 26px; }
+.lede, .sub { color: #5B6B7F; }
+h2 { color: #0B2540; }
+table { border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(11,37,64,.08); }
+th { background: #F5F8FC; color: #0B2540; font-weight: 700; }
+td { border-bottom: 1px solid #E8EEF5; }
+.panel { border: none; border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.08); background: #FFFFFF; }
+.tabs { border: none; border-radius: 10px; box-shadow: 0 4px 12px rgba(11,37,64,.08); }
+.tabs button.on { background: linear-gradient(90deg, #0F766E, #14B8A6); color: #FFFFFF; }
+.msg.ok { color: #0F766E; }
+button { border-radius: 8px; font-weight: 600; }
+button.primary { background: linear-gradient(90deg, #0F766E, #14B8A6); border-color: transparent; color: #FFFFFF; }
+button.primary:hover { border-color: transparent; filter: brightness(1.05); }
+input, select, textarea { border-radius: 8px; }
+</style>
+<link rel="stylesheet" href="/static/theme.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/event">행사 콜 데스크</a>
+  <a href="/event">제안 화면으로</a>
+</header>
+<main>
+  <div class="head">
+    <div>
+      <h1>일정과 장비</h1>
+      <p>같은 제안 목록을 달력, 장소, 장비 기준으로 봅니다.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" data-view="calendar" role="tab">달력</button>
+      <button type="button" data-view="venues" role="tab">장소</button>
+      <button type="button" data-view="equipment" role="tab">장비</button>
+    </div>
+  </div>
+  <p id="login-needed" class="empty" hidden>먼저 제안 화면에서 로그인해 주세요.</p>
+
+  <!-- 달력 -->
+  <section id="v-calendar" hidden>
+    <div class="nav">
+      <button type="button" id="prev">이전 달</button>
+      <span id="month"></span>
+      <button type="button" id="next">다음 달</button>
+      <button type="button" id="today">오늘</button>
+    </div>
+    <div id="cal"></div>
+    <p class="legend">검은 띠는 확정 예약, 점선은 사내 예약입니다. 같은 날 같은 장소에 제안이 두 건 이상이면 빨간색과 "장소 겹침"으로 표시합니다. 날짜가 "N월 N일"이 아니면 아래 날짜 미정에 모입니다.</p>
+    <div class="section" style="border-bottom:0"><h2>날짜 미정 제안</h2><div id="undated"></div></div>
+  </section>
+
+  <!-- 장소 -->
+  <section id="v-venues" hidden>
+    <p class="legend" style="margin-top:0">예약된 날짜와 겹치거나, 같은 날 같은 장소에 제안이 두 건 이상이면 빨간색입니다.</p>
+    <div id="venues"></div>
+  </section>
+
+  <!-- 장비 -->
+  <section id="v-equipment" hidden>
+    <p class="legend" style="margin-top:0">남은 수량은 사용 가능 재고에서 그 날짜에 확정된 예약을 뺀 값입니다. 아직 확정되지 않은 요청이 남은 수량을 넘으면 "확정하면 부족"으로 표시합니다.</p>
+    <div id="equipment"></div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pad = (n) => String(n).padStart(2, "0");
+const ymd = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
+const today = new Date();
+let view = { y: today.getFullYear(), m: today.getMonth() + 1 };
+let data = { items: [], venues: {}, equipment: {} };
+let current = "calendar";
+
+function setView(name) {
+  current = ["calendar", "venues", "equipment"].includes(name) ? name : "calendar";
+  document.querySelectorAll(".tabs button").forEach((b) => {
+    const on = b.dataset.view === current;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", String(on));
+  });
+  $("#v-calendar").hidden = current !== "calendar";
+  $("#v-venues").hidden = current !== "venues";
+  $("#v-equipment").hidden = current !== "equipment";
+  history.replaceState(null, "", "/event/schedule?view=" + current);
+  if (data.items.length || current) render();
+}
+
+// ---------- 달력 ----------
+function conflictIds() {
+  const seen = {};
+  const ids = new Set();
+  data.items.forEach((p) => {
+    if (!p.date || !p.venue || p.venue === "없음") return;
+    const key = p.date + "|" + p.venue;
+    (seen[key] = seen[key] || []).push(p.id);
+  });
+  Object.values(seen).forEach((list) => { if (list.length > 1) list.forEach((id) => ids.add(id)); });
+  // 사내 예약 날짜에 잡힌 제안도 겹침이다.
+  data.items.forEach((p) => {
+    const booked = (data.venues && data.venues[p.venue] && data.venues[p.venue].booked_dates) || [];
+    if (p.date && booked.includes(p.date)) ids.add(p.id);
+  });
+  return ids;
+}
+
+function renderCalendar() {
+  $("#month").textContent = `${view.y}년 ${view.m}월`;
+  const first = new Date(view.y, view.m - 1, 1);
+  const days = new Date(view.y, view.m, 0).getDate();
+  const conflicts = conflictIds();
+  const todayStr = ymd(today.getFullYear(), today.getMonth() + 1, today.getDate());
+  let html = ["일", "월", "화", "수", "목", "금", "토"].map((d) => `<div class="dow">${d}</div>`).join("");
+  for (let i = 0; i < first.getDay(); i++) html += `<div class="day out"></div>`;
+  for (let d = 1; d <= days; d++) {
+    const date = ymd(view.y, view.m, d);
+    // 확정 예약(검은 띠)과 사내 예약(점선)을 먼저 보여 주고, 그 아래에 제안을 올린다.
+    const booked = (data.bookings || []).filter((b) => b.date === date).map((b) =>
+      `<a class="ev bk-ev" href="/event/analysis?id=${b.proposal_id}" title="확정 예약">예약 · ${esc(b.venue)} <span class="st">제안 ${esc(b.proposal_id)}</span></a>`).join("");
+    const internal = Object.entries(data.venues || {}).filter(([, v]) => (v.booked_dates || []).includes(date)).map(([name]) =>
+      `<div class="ev sys">사내 예약 · ${esc(name)}</div>`).join("");
+    const list = booked + internal + data.items.filter((p) => p.date === date).map((p) =>
+      `<a class="ev${conflicts.has(p.id) ? " conf" : ""}" href="/event/analysis?id=${p.id}" title="${esc(p.message)}">${esc(p.venue !== "없음" ? p.venue : p.label)} · <span class="st">${esc(p.status)}</span>${conflicts.has(p.id) ? '<span class="tag">장소 겹침</span>' : ""}</a>`).join("");
+    html += `<div class="day${date === todayStr ? " today" : ""}"><div class="num">${d}</div>${list}</div>`;
+  }
+  $("#cal").innerHTML = `<div class="grid">${html}</div>`;
+  const undated = data.items.filter((p) => !p.date);
+  $("#undated").innerHTML = undated.length
+    ? undated.map((p) => `<a class="item" href="/event/analysis?id=${p.id}"><span>${esc(p.schedule_text || "일정 없음")}</span><span>${esc(p.message)}</span><span class="st">${esc(p.status)}</span></a>`).join("")
+    : '<p class="empty">날짜 미정 제안이 없습니다.</p>';
+}
+
+// ---------- 장소 ----------
+function renderVenues() {
+  const venues = data.venues;
+  const byVenue = {};
+  Object.keys(venues).forEach((v) => (byVenue[v] = []));
+  const unassigned = [];
+  data.items.forEach((p) => {
+    if (!p.venue || p.venue === "없음") unassigned.push(p);
+    else (byVenue[p.venue] = byVenue[p.venue] || []).push(p);
+  });
+  const dup = {};
+  data.items.forEach((p) => {
+    if (!p.date || !p.venue || p.venue === "없음") return;
+    dup[p.date + "|" + p.venue] = (dup[p.date + "|" + p.venue] || 0) + 1;
+  });
+  const rows = Object.keys(byVenue).map((name) => {
+    const info = venues[name] || {};
+    const booked = info.booked_dates || [];
+    const list = byVenue[name].slice().sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+    const items = list.length
+      ? list.map((p) => {
+          const bookedClash = p.date && booked.includes(p.date);
+          const dupClash = p.date && dup[p.date + "|" + p.venue] > 1;
+          const tag = bookedClash ? '<span class="booked">예약 중복</span>' : (dupClash ? '<span class="booked">같은 날 겹침</span>' : "");
+          return `<a class="item${bookedClash || dupClash ? " conf" : ""}" href="/event/analysis?id=${p.id}"><span>${esc(p.date || "날짜 미정")}</span><span>${esc(p.message)}</span><span class="st">${esc(p.status)} ${tag}</span></a>`;
+        }).join("")
+      : '<p class="empty">이 장소에 들어온 제안이 없습니다.</p>';
+    return `<div class="venue-row"><div><h3>${esc(name)}</h3><div class="info">수용 인원 ${info.capacity ? esc(info.capacity) + "명" : "정보 없음"}<br>예약된 날짜 ${booked.length ? '<span class="booked">' + booked.map(esc).join(", ") + "</span>" : "없음"}${info.note ? "<br>" + esc(info.note) : ""}</div></div><div>${items}</div></div>`;
+  });
+  if (unassigned.length) {
+    rows.push(`<div class="venue-row"><div><h3>장소 미정</h3><div class="info">추출된 장소가 없는 제안입니다.</div></div><div>` +
+      unassigned.map((p) => `<a class="item" href="/event/analysis?id=${p.id}"><span>${esc(p.date || "날짜 미정")}</span><span>${esc(p.message)}</span><span class="st">${esc(p.status)}</span></a>`).join("") + `</div></div>`);
+  }
+  const bookings = (data.bookings || []).map((b) =>
+    `<a class="item" href="/event/analysis?id=${b.proposal_id}"><span>${esc(b.date)}</span><span>${esc(b.venue)}</span><span class="st">제안 ${esc(b.proposal_id)} · 확정</span></a>`).join("");
+  const ledger = `<div class="section"><h2>예약 장부</h2><div class="meta">확정된 제안이 잡은 장소와 날짜입니다. 확정할 때 기록되고, 확정을 풀면 지워집니다.</div>` +
+    (bookings || '<p class="empty">확정된 예약이 없습니다.</p>') + `</div>`;
+  $("#venues").innerHTML = ledger + (rows.join("") || '<p class="empty">장소 정보가 없습니다.</p>');
+}
+
+// ---------- 장비 ----------
+function renderEquipment() {
+  const stock = data.equipment;
+  const requests = {};   // 장비 이름 -> [{date, qty, p}]
+  const unregistered = [];
+  data.items.forEach((p) => {
+    (p.equipment || []).forEach((e) => {
+      if (e.name) (requests[e.name] = requests[e.name] || []).push({ date: p.date, qty: e.qty, p });
+      else unregistered.push({ raw: e.raw, p });
+    });
+  });
+  // 확정 예약: 날짜별로 확정 제안이 잡은 수량
+  const booked = {};
+  (data.equipment_bookings || []).forEach((b) => {
+    booked[b.name] = booked[b.name] || {};
+    booked[b.name][b.date] = (booked[b.name][b.date] || 0) + b.qty;
+  });
+  const blocks = Object.keys(stock).map((name) => {
+    const s = stock[name];
+    const list = requests[name] || [];
+    const byDate = {};
+    list.forEach((r) => {
+      const key = r.date || "";
+      (byDate[key] = byDate[key] || []).push(r);
+    });
+    const keys = Object.keys(byDate).sort((a, b) => (a || "9999").localeCompare(b || "9999"));
+    const rows = keys.length ? keys.map((k) => {
+      const reserved = k ? ((booked[name] || {})[k] || 0) : 0;
+      const remaining = Math.max(s.available - reserved, 0);
+      // 아직 확정되지 않은 요청 합계가 남은 수량을 넘으면 확정 시 막힌다.
+      const pending = byDate[k].filter((r) => r.p.status !== "확정").reduce((a, r) => a + r.qty, 0);
+      const who = byDate[k].map((r) => `<a href="/event/analysis?id=${r.p.id}">${esc(r.p.message.slice(0, 28))}${r.p.message.length > 28 ? "…" : ""}</a> (${r.qty}개, ${esc(r.p.status)})`).join("<br>");
+      const verdict = !k ? '<span class="ok">날짜 미정</span>' : (pending > remaining ? '<span class="over">확정하면 부족</span>' : '<span class="ok">여유</span>');
+      return `<tr><td>${k ? esc(k) : "날짜 미정"}</td><td class="n">${reserved}</td><td class="n">${remaining}</td><td>${verdict}</td><td class="eq-list">${who}</td></tr>`;
+    }).join("") : `<tr><td colspan="5" class="ok">이 장비를 요청한 제안이 없습니다.</td></tr>`;
+    return `<div class="eq-head"><h3>${esc(name)}</h3><span>보유 ${esc(s.total)} · 사용 가능 ${esc(s.available)}${s.note ? " · " + esc(s.note) : ""}</span></div>` +
+      `<table class="eq-table"><tr><th>날짜</th><th class="n">확정 예약</th><th class="n">남은 수량</th><th>판정</th><th>제안</th></tr>${rows}</table>`;
+  }).join("");
+  const unreg = unregistered.length
+    ? `<div class="eq-head"><h3>등록되지 않은 장비</h3><span>재고에 없어서 예약되지 않습니다. 확인이 필요합니다.</span></div>` +
+      unregistered.map((u) => `<a class="item" href="/event/analysis?id=${u.p.id}"><span>${esc(u.raw)}</span><span>${esc(u.p.message)}</span><span class="st">${esc(u.p.status)}</span></a>`).join("")
+    : "";
+  $("#equipment").innerHTML = blocks + unreg || '<p class="empty">장비 정보가 없습니다.</p>';
+}
+
+function render() {
+  if (current === "calendar") renderCalendar();
+  if (current === "venues") renderVenues();
+  if (current === "equipment") renderEquipment();
+}
+
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+function shift(n) {
+  view.m += n;
+  if (view.m < 1) { view.m = 12; view.y -= 1; }
+  if (view.m > 12) { view.m = 1; view.y += 1; }
+  render();
+}
+$("#prev").addEventListener("click", () => shift(-1));
+$("#next").addEventListener("click", () => shift(1));
+$("#today").addEventListener("click", () => { view = { y: today.getFullYear(), m: today.getMonth() + 1 }; render(); });
+
+(async function load() {
+  const token = sessionStorage.getItem("token");
+  const initial = new URLSearchParams(location.search).get("view");
+  setView(initial);
+  if (!token) { $("#login-needed").hidden = false; return; }
+  try {
+    const res = await fetch("/api/calendar", { headers: { "X-Session-Token": token } });
+    if (res.status === 401) { $("#login-needed").hidden = false; return; }
+    data = await res.json();
+    render();
+  } catch (e) {
+    $("#v-calendar").hidden = false;
+    $("#cal").innerHTML = '<p class="empty">일정 정보를 불러오지 못했습니다.</p>';
+  }
+})();
+</script>
+</body>
+</html>

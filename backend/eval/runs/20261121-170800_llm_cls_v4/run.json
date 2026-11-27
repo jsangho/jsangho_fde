@@ -1,0 +1,13 @@
+{
+  "run_id": "20261121-170800_llm_cls_v4",
+  "date": "2026-11-21 17:08:00",
+  "name": "llm_cls_v4",
+  "changes": "실험 4: v3 오분류 분석 반영. 권한 단서 규칙(403/401, 역할별 버튼 비활성화, 승인 필요)과 장애 구분 규칙, 기능 부재 요청은 기타, 두 출력 태그 필수, 권한 단서 예시와 기능 요청 예시 추가",
+  "model": "claude-haiku-5-5",
+  "prompt_hash": "87e1c6de6cc7",
+  "data_file": "/home/sangho/fde/it_web/eval/classify_eval.jsonl",
+  "limit": null,
+  "workers": 5,
+  "classifier": "v4",
+  "classifier_desc": "llm_cls_v4.py v3 개선판 (권한 단서 규칙과 예시, 기능 요청은 기타, 두 태그 필수), 질문 원문 그대로"
+}

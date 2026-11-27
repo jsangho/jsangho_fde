@@ -1,0 +1,37 @@
+{
+  "run_id": "20261126-124120_h45_llm_cls_abl_rules_r2",
+  "date": "2026-11-26",
+  "time": "12:41:20",
+  "name": "h45_llm_cls_abl_rules_r2",
+  "changes": "경계 2차 세트 45건, 반복 $r/3: llm_cls_abl_rules",
+  "module": "llm_cls_abl_rules",
+  "prompt_sha": "3b33185d",
+  "data": "cls_hard45.jsonl",
+  "metrics": {
+    "n": 45,
+    "correct": 43,
+    "unknown": 0,
+    "accuracy": 0.9555555555555556,
+    "macro_f1": 0.9555308367321715,
+    "per_class": {
+      "공연": {
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1": 0.967741935483871,
+        "support": 15
+      },
+      "체험": {
+        "precision": 0.9333333333333333,
+        "recall": 0.9333333333333333,
+        "f1": 0.9333333333333333,
+        "support": 15
+      },
+      "판매": {
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1": 0.9655172413793104,
+        "support": 15
+      }
+    }
+  }
+}

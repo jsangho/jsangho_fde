@@ -1,0 +1,32 @@
+{
+  "source_run": "20261124-122940_perf-ext-json",
+  "date": "2026-11-25",
+  "time": "10:05:57",
+  "name": "perf-ext-json-rescored",
+  "changes": "정답·채점 규칙 반영 재채점, API 재호출 없음",
+  "module": "llm_extract_v4_json",
+  "prompt_sha": "65ddc58e",
+  "accuracy_before": 0.9838129496402878,
+  "metrics": {
+    "n": 139,
+    "field_accuracy": 0.9820143884892086,
+    "presence_f1": 0.983221476510067,
+    "strict_f1": 0.983221476510067,
+    "field_accuracy_by_field": {
+      "인원": 1.0,
+      "예산": 0.9928057553956835,
+      "장비": 0.9568345323741008,
+      "일정": 0.9784172661870504
+    },
+    "matrix": {
+      "있음": {
+        "있음": 293,
+        "없음": 4
+      },
+      "없음": {
+        "있음": 6,
+        "없음": 253
+      }
+    }
+  }
+}

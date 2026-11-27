@@ -1,0 +1,32 @@
+{
+  "run_id": "20261126-135247_fill_retry_v8",
+  "date": "2026-11-26",
+  "time": "13:52:47",
+  "name": "fill_retry_v8",
+  "changes": "요약 빈칸 채우기 재실행 (429 오류)",
+  "module": "llm_extract_v8",
+  "prompt_sha": "f2acfed2",
+  "data": "extract_eval.jsonl",
+  "metrics": {
+    "n": 139,
+    "field_accuracy": 0.9802158273381295,
+    "presence_f1": 0.983221476510067,
+    "strict_f1": 0.9798657718120806,
+    "field_accuracy_by_field": {
+      "인원": 1.0,
+      "예산": 1.0,
+      "장비": 0.9496402877697842,
+      "일정": 0.9712230215827338
+    },
+    "matrix": {
+      "있음": {
+        "있음": 293,
+        "없음": 4
+      },
+      "없음": {
+        "있음": 6,
+        "없음": 253
+      }
+    }
+  }
+}

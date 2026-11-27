@@ -1,0 +1,32 @@
+{
+  "run_id": "20261124-112306_ho-v2",
+  "date": "2026-11-24",
+  "time": "11:23:06",
+  "name": "ho-v2",
+  "changes": "헬드아웃 40문항. v2",
+  "module": "llm_extract_v2",
+  "prompt_sha": "9a705746",
+  "data": "extract_heldout.jsonl",
+  "metrics": {
+    "n": 40,
+    "field_accuracy": 0.96875,
+    "presence_f1": 0.9789473684210526,
+    "strict_f1": 0.968421052631579,
+    "field_accuracy_by_field": {
+      "인원": 1.0,
+      "예산": 1.0,
+      "장비": 0.925,
+      "일정": 0.95
+    },
+    "matrix": {
+      "있음": {
+        "있음": 93,
+        "없음": 1
+      },
+      "없음": {
+        "있음": 3,
+        "없음": 63
+      }
+    }
+  }
+}

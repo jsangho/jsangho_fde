@@ -1,0 +1,31 @@
+# 비밀 정보
+.env
+.env.*
+
+# 가상환경과 빌드 결과
+venv/
+node_modules/
+__pycache__/
+*.pyc
+frontend/out/
+frontend/.next/
+frontend/next-env.d.ts
+
+# 실행 중 생기는 개인 데이터(세션, 사용자, 제안 DB, 요청 기록)
+backend/data/
+backend/logs/
+*.db
+*.sqlite
+
+# 원본 수집 데이터(공고 원문). 수집 스크립트(data/collect/)만 올린다.
+data/briefs.jsonl
+data/raw_notices.jsonl
+data/failed.jsonl
+
+# 도구 설정과 작업 기록
+.claude/
+.superpowers/
+.DS_Store
+
+# 원본 데이터셋(공개 데이터, 필요하면 다시 받는다)
+experiments/llm_W1_assignment/fewner/data/raw/

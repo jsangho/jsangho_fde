@@ -1,0 +1,91 @@
+{
+  "assets": {
+    "PC-1023": {
+      "model": "Dell Latitude 5440",
+      "os": "Windows 11 23H2",
+      "owner_dept": "재무팀",
+      "status": "장애",
+      "last_checked": "2026-11-20",
+      "known_issues": [
+        {
+          "id": "KI-2041",
+          "title": "23H2 누적 업데이트 설치 후 부팅 시 블루스크린 반복",
+          "affected_os": "Windows 11 23H2",
+          "status": "조사중",
+          "workaround": "안전 모드로 부팅한 뒤 2026-10 누적 업데이트를 제거합니다."
+        },
+        {
+          "id": "KI-1990",
+          "title": "배터리 소모량 증가",
+          "affected_os": "Windows 11 23H2",
+          "status": "해결됨",
+          "workaround": "BIOS 1.18 이상으로 업데이트하면 해결됩니다."
+        }
+      ]
+    },
+    "MB-0456": {
+      "model": "MacBook Pro 14",
+      "os": "macOS Sonoma 14.6",
+      "owner_dept": "마케팅팀",
+      "status": "정상",
+      "last_checked": "2026-11-19",
+      "known_issues": [
+        {
+          "id": "KI-1187",
+          "title": "VPN 클라이언트 2.3에서 연결이 자주 끊김",
+          "affected_os": "macOS Sonoma 14.6",
+          "status": "해결됨",
+          "workaround": "VPN 클라이언트 2.4.1 이상으로 업데이트합니다."
+        }
+      ]
+    },
+    "LAPTOP-77": {
+      "model": "Dell PowerEdge R650",
+      "os": "Ubuntu Server 22.04",
+      "owner_dept": "인프라팀",
+      "status": "경고",
+      "last_checked": "2026-11-21",
+      "known_issues": [
+        {
+          "id": "KI-2107",
+          "title": "로그 파일 누적으로 루트 디스크 사용량 증가",
+          "affected_os": "Ubuntu Server 22.04",
+          "status": "대응 중",
+          "workaround": "/var/log 용량을 정리하고 logrotate 설정을 점검합니다."
+        }
+      ]
+    },
+    "AD-220": {
+      "model": "Galaxy Tab Active5",
+      "os": "Android 14",
+      "owner_dept": "영업팀",
+      "status": "점검중",
+      "last_checked": "2026-11-18",
+      "known_issues": [
+        {
+          "id": "KI-1530",
+          "title": "메일 앱 4.8 실행 시 강제 종료",
+          "affected_os": "Android 14",
+          "status": "조사중",
+          "workaround": "메일 앱의 캐시를 삭제한 뒤 다시 실행합니다."
+        }
+      ]
+    },
+    "NB-310": {
+      "model": "MacBook Air 13",
+      "os": "macOS Ventura 13.7",
+      "owner_dept": "개발팀",
+      "status": "정상",
+      "last_checked": "2026-11-17",
+      "known_issues": [
+        {
+          "id": "KI-1602",
+          "title": "USB-C 허브 사용 시 외장 모니터 인식 실패",
+          "affected_os": "macOS Ventura 13.7",
+          "status": "해결됨",
+          "workaround": "macOS 13.7 이상으로 업데이트합니다."
+        }
+      ]
+    }
+  }
+}

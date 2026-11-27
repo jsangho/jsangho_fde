@@ -1,0 +1,37 @@
+{
+  "source_run": "20261124-105129_v2-139",
+  "date": "2026-11-24",
+  "time": "10:57:36",
+  "name": "v2-139-rescored",
+  "changes": "파서 개선: 결론 문장 우선, API 재호출 없음",
+  "module": "llm_cls_v2",
+  "prompt_sha": "f6b538dc",
+  "accuracy_before": 0.9784172661870504,
+  "metrics": {
+    "n": 139,
+    "correct": 138,
+    "unknown": 0,
+    "accuracy": 0.9928057553956835,
+    "macro_f1": 0.9928282244071718,
+    "per_class": {
+      "공연": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 46
+      },
+      "체험": {
+        "precision": 0.9791666666666666,
+        "recall": 1.0,
+        "f1": 0.9894736842105264,
+        "support": 47
+      },
+      "판매": {
+        "precision": 1.0,
+        "recall": 0.9782608695652174,
+        "f1": 0.989010989010989,
+        "support": 46
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "run_id": "20261126-164048_dev_v3b_cls_contested30",
+  "date": "2026-11-26",
+  "time": "16:40:48",
+  "name": "dev_v3b_cls_contested30",
+  "changes": "v3 규칙 5 수정안 개발 세트 비교: cls_contested30",
+  "module": "llm_cls_v3",
+  "prompt_sha": "b91b0b7b",
+  "data": "cls_contested30.jsonl",
+  "metrics": {
+    "n": 30,
+    "correct": 19,
+    "unknown": 0,
+    "accuracy": 0.6333333333333333,
+    "macro_f1": 0.539068849413677,
+    "per_class": {
+      "공연": {
+        "precision": 1.0,
+        "recall": 0.6111111111111112,
+        "f1": 0.7586206896551725,
+        "support": 18
+      },
+      "체험": {
+        "precision": 0.25,
+        "recall": 0.2,
+        "f1": 0.22222222222222224,
+        "support": 5
+      },
+      "판매": {
+        "precision": 0.4666666666666667,
+        "recall": 1.0,
+        "f1": 0.6363636363636364,
+        "support": 7
+      }
+    }
+  }
+}

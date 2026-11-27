@@ -1,0 +1,32 @@
+{
+  "run_id": "20261125-173024_fresh64_ext_v7",
+  "date": "2026-11-25",
+  "time": "17:30:24",
+  "name": "fresh64_ext_v7",
+  "changes": "새 세트 64건(hu). v7 기준선",
+  "module": "llm_extract_v7",
+  "prompt_sha": "6c14cdee",
+  "data": "extract_fresh64.jsonl",
+  "metrics": {
+    "n": 64,
+    "field_accuracy": 0.953125,
+    "presence_f1": 0.9768637532133677,
+    "strict_f1": 0.961439588688946,
+    "field_accuracy_by_field": {
+      "인원": 0.96875,
+      "예산": 1.0,
+      "장비": 0.84375,
+      "일정": 1.0
+    },
+    "matrix": {
+      "있음": {
+        "있음": 190,
+        "없음": 8
+      },
+      "없음": {
+        "있음": 1,
+        "없음": 57
+      }
+    }
+  }
+}

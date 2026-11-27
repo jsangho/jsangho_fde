@@ -1,0 +1,23 @@
+{
+  "run_id": "20261124-123123_perf-score-json",
+  "date": "2026-11-24",
+  "time": "12:31:23",
+  "name": "perf-score-json",
+  "changes": "성능 비교: Structured Outputs(JSON Schema), 기본 effort",
+  "module": "llm_scoring_plan_v5_json",
+  "prompt_sha": "86676476",
+  "data": "scoring_eval.jsonl",
+  "metrics": {
+    "n": 60,
+    "unknown": 0,
+    "f1_macro": 0.9687619391967219,
+    "계획완성도": {
+      "accuracy": 0.9833333333333333,
+      "macro_f1": 0.9610256410256411
+    },
+    "운영위험": {
+      "accuracy": 0.9833333333333333,
+      "macro_f1": 0.9764982373678026
+    }
+  }
+}

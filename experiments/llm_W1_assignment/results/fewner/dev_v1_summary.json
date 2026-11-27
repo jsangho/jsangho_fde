@@ -1,0 +1,31 @@
+{
+  "name": "dev_v1",
+  "prompt": "v1",
+  "split": "dev",
+  "model": "claude-haiku-5-5",
+  "n": 200,
+  "exact_micro": {
+    "precision": 0.6293,
+    "recall": 0.6546,
+    "f1": 0.6417,
+    "tp": 326,
+    "fp": 192,
+    "fn": 172
+  },
+  "boundary_only": {
+    "precision": 0.7896,
+    "recall": 0.8213,
+    "f1": 0.8051,
+    "tp": 409,
+    "fp": 109,
+    "fn": 89
+  },
+  "type_acc_on_boundary_match": 0.7971,
+  "errors": 0,
+  "parse_fail": 0,
+  "schema_invalid_entities": 0,
+  "usage": {
+    "input_tokens": 182832,
+    "output_tokens": 71081
+  }
+}

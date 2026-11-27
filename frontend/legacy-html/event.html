@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>행사 콜 데스크</title>
+<style>
+:root {
+  --ink: #101820; --bg: #eceef1; --surface: #ffffff; --fg: #15202b; --muted: #5a6573;
+  --line: #d3d9e0; --line-strong: #aab4c0; --spot: #f0b429; --spot-soft: #fbf0cf;
+  --err: #b42318; --warn: #a86400; --ok: #1d7f5a;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+button { padding: 9px 16px; border: 1px solid var(--line-strong); border-radius: 4px; background: transparent; cursor: pointer; }
+button:hover { border-color: var(--fg); }
+button.primary { background: var(--spot); border-color: var(--spot); color: var(--ink); font-weight: 700; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--spot); outline-offset: 2px; }
+input, textarea { width: 100%; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px; padding: 9px 12px; }
+
+.topbar { background: var(--ink); height: 52px; display: flex; align-items: center; padding: 0 20px; }
+.brand { color: #eef2f6; font-weight: 700; font-size: 15px; text-decoration: none; }
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 로그인 */
+#login { min-height: calc(100vh - 52px); display: grid; place-items: center; }
+.login-box { width: min(380px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 28px; }
+.login-box h1 { font-size: 22px; margin: 0 0 6px; }
+.login-box p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+.login-box form { display: grid; gap: 10px; }
+.err { color: var(--err); font-size: 13px; min-height: 1.4em; margin: 0; }
+
+/* 홈 */
+#home { display: grid; grid-template-columns: 232px minmax(0, 1fr) 300px; min-height: calc(100vh - 52px); }
+.rail { background: var(--surface); border-right: 1px solid var(--line); padding: 20px 18px; display: grid; align-content: start; gap: 22px; }
+.rail .who { font-size: 13px; color: var(--muted); }
+.rail .who b { display: block; color: var(--fg); font-size: 14px; }
+.rail h3 { font-size: 12px; color: var(--muted); font-weight: 500; margin: 0 0 6px; }
+.rail nav { display: grid; }
+.rail nav a { padding: 8px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 14px; }
+.rail nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rail button { width: 100%; font-size: 13px; padding: 7px 10px; }
+
+main { padding: 32px 36px 56px; min-width: 0; }
+.aside { background: var(--surface); border-left: 1px solid var(--line); padding: 28px 22px; display: grid; align-content: start; gap: 24px; min-width: 0; }
+.aside h2 { font-size: 15px; margin: 0 0 6px; }
+.aside .sub { font-size: 12px; color: var(--muted); margin: 0 0 8px; }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; }
+.tile .k { font-size: 12px; color: var(--muted); }
+:root { --err-soft: #fbe9e7; }
+.tile .v { font-size: 24px; font-weight: 700; margin-top: 2px; }
+.bk { display: grid; gap: 0; }
+.bk a { display: grid; gap: 2px; padding: 9px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 13px; }
+.bk a:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.bk .d { font-weight: 700; }
+.bk .v { color: var(--muted); }
+.aside .more { font-size: 13px; font-weight: 600; }
+.q { display: grid; gap: 0; }
+.q a { display: grid; gap: 3px; padding: 9px 10px; margin-bottom: 6px; border-left: 3px solid var(--line-strong); background: var(--bg); text-decoration: none; font-size: 13px; }
+.q a.bad { border-left-color: var(--err); background: var(--err-soft); }
+.q a:hover span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.q .tag { font-size: 12px; font-weight: 700; }
+.q .tag.bad { color: var(--err); }
+.q .tag.warn { color: var(--warn); }
+.q .why { color: var(--muted); font-size: 12px; }
+main h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+.lede { color: var(--muted); font-size: 13px; margin: 4px 0 18px; }
+
+.composer { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px; padding: 16px; }
+.composer textarea { min-height: 120px; resize: vertical; border: 0; padding: 4px 2px; background: transparent; font-size: 15px; }
+.composer textarea:focus-visible { outline: none; }
+.composer .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 8px; }
+.composer .status { font-size: 13px; color: var(--muted); }
+.composer .status.bad { color: var(--err); }
+details.form { margin-top: 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+details.form summary { padding: 10px 14px; cursor: pointer; font-weight: 600; font-size: 13px; }
+details.form .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 14px 14px; }
+details.form button { margin: 0 14px 14px; }
+
+.recent { margin-top: 32px; }
+.recent-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; border-bottom: 1px solid var(--line-strong); padding-bottom: 8px; margin-bottom: 4px; }
+.recent-head h2 { font-size: 16px; margin: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 4px; }
+.filters select { padding: 6px 9px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface); font: inherit; color: inherit; }
+.filters button { padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 4px; background: transparent; cursor: pointer; font: inherit; color: inherit; }
+.filters .count { font-size: 12px; color: var(--muted); margin-left: auto; }
+.recent-head input { width: 220px; padding: 6px 10px; font-size: 13px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 160px 110px; gap: 14px; padding: 12px 4px; border-bottom: 1px solid var(--line); text-decoration: none; align-items: center; }
+.row:hover .msg { text-decoration: underline; text-underline-offset: 3px; }
+.ptable { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 13px; }
+.ptable th, .ptable td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.ptable th { color: var(--muted); font-weight: 500; font-size: 12px; background: var(--bg); white-space: nowrap; }
+.ptable td.msgcell { max-width: 340px; }
+.ptable td.msgcell a { color: var(--fg); text-decoration: none; font-weight: 600; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ptable td.msgcell a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ptable tr:hover td { background: #f7f8fa; }
+.chip { display: inline-block; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 999px; white-space: nowrap; }
+.chip.st-confirm { border-color: var(--ink); background: var(--ink); color: #eef2f6; }
+.chip.st-hold { border-color: var(--warn); color: var(--warn); }
+.chip.st-reject { border-color: var(--err); color: var(--err); }
+.ptable td.dim { color: var(--muted); white-space: nowrap; }
+.row .msg { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .meta { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .st { font-size: 13px; font-weight: 600; text-align: right; }
+.row.hold .st { color: var(--warn); }
+.empty { color: var(--muted); font-size: 13px; padding: 14px 4px; }
+@media (max-width: 860px) {
+  #home { grid-template-columns: minmax(0, 1fr); }
+  .rail { border-right: 0; border-bottom: 1px solid var(--line); }
+  .aside { border-left: 0; border-top: 1px solid var(--line); }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main { padding: 20px 16px 40px; }
+  .row { grid-template-columns: minmax(0, 1fr) 100px; }
+  .row .meta { display: none; }
+}
+
+/* 대시보드와 같은 시각 규칙 (공용 색, 카드, 버튼) */
+body { background: linear-gradient(180deg, #EEF3FA 0%, #F7F9FC 320px); }
+.topbar { background: linear-gradient(90deg, #0B2540 0%, #0F4C5C 100%); height: 58px; box-shadow: 0 2px 10px rgba(11,37,64,.25); }
+.brand { color: #FFFFFF; }
+main h1 { color: #0B2540; font-size: 26px; }
+.lede { color: #5B6B7F; }
+.rail { background: #FFFFFF; border-right: none; box-shadow: 4px 0 18px rgba(11,37,64,.06); }
+.rail .who b { color: #0B2540; }
+.rail nav a { color: #0B2540; border-bottom: 1px solid #E8EEF5; }
+.rail nav a:hover { color: #0F766E; }
+.aside { background: #FFFFFF; border-left: none; box-shadow: -4px 0 18px rgba(11,37,64,.06); }
+.aside h2 { color: #0B2540; position: relative; padding-left: 12px; }
+.aside h2::before { content: ""; position: absolute; left: 0; top: 3px; bottom: 3px; width: 4px; border-radius: 2px; background: #0F766E; }
+.tile { border: none; border-radius: 14px; padding: 18px 20px; box-shadow: 0 6px 18px rgba(11,37,64,.08); border-top: 5px solid #0F766E; background: #FFFFFF; }
+.tile:nth-child(2) { border-top-color: #4F46E5; }
+.tile:nth-child(3) { border-top-color: #D97706; }
+.tile:nth-child(4) { border-top-color: #0284C7; }
+.tile .k { color: #5B6B7F; font-weight: 600; }
+.tile .v { color: #0B2540; font-size: 30px; letter-spacing: -.5px; }
+.composer { border: none; border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.08); background: #FFFFFF; padding: 20px; }
+.composer textarea { font-size: 15px; }
+button { border-radius: 8px; font-weight: 600; }
+button.primary { background: linear-gradient(90deg, #0F766E, #14B8A6); border-color: transparent; color: #FFFFFF; }
+button.primary:hover { border-color: transparent; filter: brightness(1.05); }
+input, textarea { border-radius: 8px; }
+.q a { border-radius: 10px; background: #F5F8FC; }
+.q a.bad { background: #FFF1F2; }
+.bk a { border-bottom: 1px solid #E8EEF5; }
+</style>
+<link rel="stylesheet" href="/static/theme.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/event">행사 콜 데스크</a>
+</header>
+
+<!-- 로그인 -->
+<section id="login" hidden>
+  <div class="login-box">
+    <h1>행사 콜 데스크</h1>
+    <p>사용자 ID로 로그인하면 그 사용자의 장소와 장비 기준으로 제안을 검토합니다. 예: 1, 2</p>
+    <form id="login-form">
+      <input id="uid" placeholder="사용자 ID" autocomplete="off" inputmode="numeric" required>
+      <input id="upw" type="password" placeholder="비밀번호" autocomplete="current-password" required>
+      <button class="primary" type="submit">로그인</button>
+      <p class="err" id="login-err"></p>
+    </form>
+  </div>
+</section>
+
+<!-- 홈 -->
+<section id="home" hidden>
+  <aside class="rail">
+    <div class="who">사용자<b id="user-name">-</b></div>
+    <div>
+      <h3>화면</h3>
+      <nav>
+        <a href="/event/schedule">일정과 장비</a>
+        <a href="/event/analysis">검토 분석 보기</a>
+        <a href="/event/resources">자원 관리</a>
+        <a href="/event/customers">고객 관리</a>
+        <a href="/event/dashboard">대시보드</a>
+        <a href="/event/tasks">할 일과 담당자</a>
+        <a href="/event/approvals">손님 승인</a>
+        <a href="/event/evaluation">평가표</a>
+      </nav>
+    </div>
+    <button type="button" id="logout">로그아웃</button>
+  </aside>
+
+  <main>
+    <div class="tiles" id="tiles"></div>
+    <h1>새 행사 제안</h1>
+    <p class="lede">제안 내용을 그대로 적으세요. 보내면 분류, 조건 검사(장소와 장비), 채점 결과를 보여 줍니다.</p>
+
+    <div class="composer">
+      <textarea id="input" placeholder="예: 12월 5일 대강당에서 참가자 150명 규모의 재즈 공연을 열고 싶습니다. 무선 마이크 4개가 필요합니다." maxlength="1000"></textarea>
+      <div class="foot">
+        <span class="status" id="status"></span>
+        <div style="display:flex;gap:8px">
+          <button type="button" id="upload-btn">제안서 파일 올리기</button>
+          <input type="file" id="file" accept=".txt,.md,.csv,.xlsx,.pdf" hidden>
+          <button class="primary" type="button" id="send">보내기</button>
+        </div>
+      </div>
+    </div>
+
+    <details class="form" id="form">
+      <summary>제안서 양식으로 작성</summary>
+      <div class="grid">
+        <input id="p-purpose" placeholder="행사 목적 (예: 재즈 공연)">
+        <input id="p-date" placeholder="일시 (예: 12월 5일 오후 2시)">
+        <input id="p-venue" placeholder="장소 (예: 대강당)">
+        <input id="p-people" placeholder="인원 (예: 참가자 200명)">
+        <input id="p-budget" placeholder="예산 (예: 300만 원)">
+        <input id="p-equip" placeholder="장비 (예: 무선 마이크 4개)">
+        <input id="p-contact" placeholder="주최·연락처">
+      </div>
+      <button class="primary" type="button" id="p-submit">양식 내용 보내기</button>
+    </details>
+
+    <section class="recent">
+      <div class="recent-head">
+        <h2>최근 제안</h2>
+        <input id="search" placeholder="제안 내용 검색" autocomplete="off">
+      </div>
+      <div class="filters">
+        <select id="f-status"><option value="">모든 상태</option></select>
+        <select id="f-label"><option value="">모든 분류</option><option value="공연">공연</option><option value="체험">체험</option><option value="판매">판매</option><option value="판단 어려움">판단 어려움</option></select>
+        <select id="f-customer"><option value="">모든 고객</option></select>
+        <button type="button" id="f-reset">필터 지우기</button>
+        <span class="count" id="f-count"></span>
+      </div>
+      <div id="list"><p class="empty">불러오는 중입니다.</p></div>
+    </section>
+  </main>
+
+  <aside class="aside">
+    <div>
+      <h2>확인 필요 <span id="q-count" class="muted" style="font-weight:400"></span></h2>
+      <p class="sub">위반이나 부족이 있어서 확정 전에 확인해야 하는 제안입니다.</p>
+      <div class="q" id="queue"><p class="empty">불러오는 중입니다.</p></div>
+    </div>
+    <div>
+      <h2>확정된 예약</h2>
+      <p class="sub">확정하면 장소와 날짜가 여기에 올라갑니다.</p>
+      <div class="bk" id="bookings"><p class="empty">아직 확정된 예약이 없습니다.</p></div>
+      <p style="margin:10px 0 0"><a class="more" href="/event/schedule?view=venues">장소와 장비 일정 보기</a></p>
+    </div>
+  </aside>
+</section>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let token = sessionStorage.getItem("token");
+let busy = false;
+const LIMIT = 10;
+let shown = LIMIT;
+const STATUS_LIST = ["접수", "검토 중", "조건 확인 완료", "확정", "보류", "반려"];
+
+async function api(path, options = {}) {
+  const headers = { "Content-Type": "application/json" };
+  if (token) headers["X-Session-Token"] = token;
+  const res = await fetch(path, { ...options, headers });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.detail || "요청에 실패했습니다."); e.status = res.status; throw e; }
+  return data;
+}
+
+function showLogin(message) {
+  token = null;
+  sessionStorage.removeItem("token");
+  $("#home").hidden = true;
+  $("#login").hidden = false;
+  $("#login-err").textContent = message || "";
+  $("#uid").focus();
+}
+
+function showHome(me) {
+  $("#login").hidden = true;
+  $("#home").hidden = false;
+  $("#user-name").textContent = me.name;
+  loadFilterOptions();
+  loadList();
+  loadQueue();
+  loadBookings();
+  loadCopy();
+  $("#input").focus();
+}
+
+// 제안 복제: 기존 제안의 문장을 입력창에 채워 두고, 날짜나 장소를 고쳐서 새로 보내게 한다.
+async function loadCopy() {
+  const id = new URLSearchParams(location.search).get("copy");
+  if (!id) return;
+  try {
+    const p = await api(`/api/proposals/${id}`);
+    $("#input").value = p.message;
+    $("#input").focus();
+    setStatus(`제안 ${p.id}을(를) 복제했습니다. 날짜, 장소, 인원을 고쳐서 보내세요.`);
+    history.replaceState(null, "", "/event");
+  } catch (e) { setStatus("복제할 제안을 찾지 못했습니다.", true); }
+}
+
+function setStatus(text, bad) {
+  $("#status").textContent = text || "";
+  $("#status").classList.toggle("bad", !!bad);
+}
+
+// 제안을 보내면 분석 페이지로 바로 넘어간다.
+async function send(text) {
+  const message = text.trim();
+  if (busy || !message) return;
+  busy = true;
+  $("#send").disabled = true;
+  setStatus("분석 중입니다. 잠시만 기다려 주세요.");
+  try {
+    const data = await api("/api/chat", { method: "POST", body: JSON.stringify({ message, domain: "event" }) });
+    if (data.proposal_id) {
+      location.href = `/event/analysis?id=${data.proposal_id}`;
+      return;
+    }
+    setStatus("저장하지 못했습니다. 다시 시도해 주세요.", true);
+  } catch (e) {
+    if (e.status === 401) return showLogin("세션이 만료되었습니다. 다시 로그인해 주세요.");
+    setStatus(e.message, true);
+  } finally {
+    busy = false;
+    $("#send").disabled = false;
+  }
+}
+
+let allItems = [];
+
+// 목록은 한 번만 받고, 검색과 요약은 받은 목록으로 계산한다.
+async function loadList() {
+  try {
+    const data = await api("/api/proposals");
+    allItems = data.items;
+    renderTiles();
+    renderList();
+  } catch (e) {
+    if (e.status === 401) return showLogin("세션이 만료되었습니다. 다시 로그인해 주세요.");
+    $("#list").innerHTML = '<p class="empty">목록을 불러오지 못했습니다.</p>';
+  }
+}
+
+function renderTiles() {
+  const count = (pred) => allItems.filter(pred).length;
+  const tiles = [
+    ["전체 제안", allItems.length],
+    ["검토 중", count((p) => ["접수", "검토 중", "조건 확인 완료"].includes(p.status))],
+    ["확정", count((p) => p.status === "확정")],
+    ["보류·반려", count((p) => ["보류", "반려"].includes(p.status))],
+  ];
+  $("#tiles").innerHTML = tiles.map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+}
+
+function renderList() {
+  const q = $("#search").value.trim();
+  const st = $("#f-status").value;
+  const lb = $("#f-label").value;
+  const cu = $("#f-customer").value;
+  const matched = allItems.filter((p) =>
+    (!q || p.message.includes(q) || (p.assignee || "").includes(q)) &&
+    (!st || p.status === st) &&
+    (!lb || p.label === lb) &&
+    (!cu || String(p.customer_id) === cu));
+  const items = matched.slice(0, shown);
+  $("#f-count").textContent = `${matched.length}건`;
+  const chipClass = (st) => ({ "확정": "st-confirm", "보류": "st-hold", "반려": "st-reject" })[st] || "";
+  const filtered = q || st || lb || cu;
+  if (!items.length) {
+    $("#list").innerHTML = `<p class="empty">${filtered ? "조건에 맞는 제안이 없습니다." : "아직 보낸 제안이 없습니다. 위에서 첫 제안을 보내 보세요."}</p>`;
+    return;
+  }
+  const fmt = (ts) => new Date(ts * 1000).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" });
+  $("#list").innerHTML =
+    `<table class="ptable"><thead><tr><th>제안</th><th>상태</th><th>분류</th><th>고객</th><th>담당</th><th>접수</th></tr></thead><tbody>` +
+    items.map((p) =>
+      `<tr><td class="msgcell"><a href="/event/analysis?id=${p.id}" title="${esc(p.message)}">${esc(p.message)}</a></td>` +
+      `<td><span class="chip ${chipClass(p.status)}">${esc(p.status)}</span></td>` +
+      `<td class="dim">${esc(p.label || "빈값")}</td>` +
+      `<td class="dim">${esc(customerNames[p.customer_id] || p.source_label || "-")}</td>` +
+      `<td class="dim">${esc(p.assignee || "-")}</td>` +
+      `<td class="dim">${fmt(p.created_at)}</td></tr>`).join("") +
+    `</tbody></table>` +
+    (matched.length > shown ? `<p style="margin:10px 0 0"><button type="button" id="more">더 보기 (${matched.length - shown}건)</button></p>` : "");
+}
+
+let customerNames = {};
+
+// 필터 칸 채우기: 상태와 고객 목록
+async function loadFilterOptions() {
+  $("#f-status").innerHTML = '<option value="">모든 상태</option>' + STATUS_LIST.map((x) => `<option value="${x}">${x}</option>`).join("");
+  try {
+    const data = await api("/api/customers");
+    customerNames = Object.fromEntries(data.items.map((c) => [c.id, c.name]));
+    renderList();
+    const cur = $("#f-customer").value;
+    $("#f-customer").innerHTML = '<option value="">모든 고객</option>' + data.items.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+    $("#f-customer").value = cur;
+  } catch (e) { /* 고객 목록 실패는 필터만 막는다 */ }
+}
+
+["#f-status", "#f-label", "#f-customer"].forEach((sel) => $(sel).addEventListener("change", () => { shown = LIMIT; renderList(); }));
+$("#f-reset").addEventListener("click", () => {
+  $("#search").value = "";
+  $("#f-status").value = "";
+  $("#f-label").value = "";
+  $("#f-customer").value = "";
+  shown = LIMIT;
+  renderList();
+});
+$("#list").addEventListener("click", (ev) => {
+  if (ev.target.id !== "more") return;
+  shown += LIMIT;
+  renderList();
+});
+
+async function loadQueue() {
+  try {
+    const data = await api("/api/queue");
+    $("#q-count").textContent = data.items.length ? `${data.items.length}건` : "";
+    $("#queue").innerHTML = data.items.length
+      ? data.items.map((p) => {
+          const bad = p.issues.some((i) => i.구분 === "위반");
+          const first = p.issues[0];
+          const more = p.issues.length > 1 ? ` 외 ${p.issues.length - 1}건` : "";
+          return `<a class="${bad ? "bad" : ""}" href="/event/analysis?id=${p.id}">` +
+            `<span>${esc(p.message.slice(0, 40))}${p.message.length > 40 ? "…" : ""}</span>` +
+            `<span class="tag ${bad ? "bad" : "warn"}">${bad ? "위반" : "부족"} · ${esc(first.항목)}${more}</span>` +
+            `<span class="why">${esc(first.내용)}</span></a>`;
+        }).join("")
+      : '<p class="empty">확인이 필요한 제안이 없습니다.</p>';
+  } catch (e) { /* 대기열 실패는 메인 기능을 막지 않는다 */ }
+}
+
+async function loadBookings() {
+  try {
+    const data = await api("/api/calendar");
+    const list = (data.bookings || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+    $("#bookings").innerHTML = list.length
+      ? list.map((b) => `<a href="/event/analysis?id=${b.proposal_id}"><span class="d">${esc(b.date)}</span><span>${esc(b.venue)}</span><span class="v">제안 ${esc(b.proposal_id)}</span></a>`).join("")
+      : '<p class="empty">아직 확정된 예약이 없습니다.</p>';
+  } catch (e) { /* 예약 목록 실패는 메인 기능을 막지 않는다 */ }
+}
+
+$("#login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("#login-err").textContent = "";
+  try {
+    const data = await api("/api/login", { method: "POST", body: JSON.stringify({ user_id: $("#uid").value, password: $("#upw").value }) });
+    token = data.token;
+    sessionStorage.setItem("token", token);
+    showHome(data);
+  } catch (err) {
+    $("#login-err").textContent = err.message;
+  }
+});
+
+$("#send").addEventListener("click", () => send($("#input").value));
+$("#input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send($("#input").value); }
+});
+
+// 제안서 파일(txt, md, csv, xlsx, pdf)을 서버가 글자로 읽어 같은 흐름으로 분석한다.
+$("#upload-btn").addEventListener("click", () => $("#file").click());
+$("#file").addEventListener("change", async () => {
+  const file = $("#file").files[0];
+  $("#file").value = "";
+  if (!file || busy) return;
+  if (file.size > 5 * 1024 * 1024) { setStatus("파일이 5MB보다 큽니다.", true); return; }
+  busy = true;
+  $("#send").disabled = true;
+  setStatus(`${file.name} 파일을 읽고 분석하는 중입니다.`);
+  try {
+    const res = await fetch("/api/proposals/upload", {
+      method: "POST",
+      headers: { "Content-Type": "application/octet-stream", "X-Session-Token": token || "", "X-Filename": encodeURIComponent(file.name) },
+      body: await file.arrayBuffer(),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) return showLogin("세션이 만료되었습니다. 다시 로그인해 주세요.");
+    if (!res.ok) { setStatus(data.detail || "파일을 읽지 못했습니다.", true); return; }
+    location.href = `/event/analysis?id=${data.proposal_id}`;
+  } catch (e) {
+    setStatus("파일을 보내지 못했습니다: " + e.message, true);
+  } finally {
+    busy = false;
+    $("#send").disabled = false;
+  }
+});
+
+$("#p-submit").addEventListener("click", () => {
+  const rows = [["행사 목적", "#p-purpose"], ["일시", "#p-date"], ["장소", "#p-venue"], ["인원", "#p-people"], ["예산", "#p-budget"], ["장비", "#p-equip"], ["주최·연락처", "#p-contact"]];
+  const text = rows.map(([label, sel]) => [label, $(sel).value.trim()]).filter(([, v]) => v).map(([l, v]) => `${l}: ${v}`).join("\n");
+  if (!text) { setStatus("양식에 내용을 하나 이상 적어 주세요.", true); return; }
+  send(text);
+});
+
+let searchTimer = null;
+$("#search").addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { shown = LIMIT; renderList(); }, 150);
+});
+
+$("#logout").addEventListener("click", async () => {
+  try { await api("/api/logout", { method: "POST" }); } catch (e) { /* 이미 만료된 경우에도 로그인 화면으로 */ }
+  showLogin("");
+});
+
+(async function boot() {
+  if (!token) return showLogin("");
+  try {
+    const me = await api("/api/me");
+    showHome(me);
+  } catch (e) {
+    showLogin(e.status === 401 ? "" : "로그인 상태를 확인하지 못했습니다.");
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "n": 40,
+  "asset_id_acc": 1.0,
+  "os_acc": 1.0,
+  "symptom_acc": 0.85,
+  "full_match_acc": 0.85,
+  "hard_n": 7,
+  "hard_full_match_acc": 0.5714285714285714,
+  "hallucination_count": 0,
+  "hallucination_rate": 0.0,
+  "error_count": 0
+}

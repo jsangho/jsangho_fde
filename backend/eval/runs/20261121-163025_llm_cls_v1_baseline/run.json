@@ -1,0 +1,13 @@
+{
+  "run_id": "20261121-163025_llm_cls_v1_baseline",
+  "date": "2026-11-21 16:30:25",
+  "name": "llm_cls_v1_baseline",
+  "changes": "실험 1 (베이스라인): llm_cls.py 원본 프롬프트, 질문 원문 그대로 입력, 자연어 응답에서 범주명 추출. 빈값 선택지 없음",
+  "model": "claude-haiku-5-5",
+  "prompt_hash": "bb8637035c6a",
+  "data_file": "/home/sangho/fde/it_web/eval/classify_eval.jsonl",
+  "limit": null,
+  "workers": 5,
+  "classifier": "v1",
+  "classifier_desc": "llm_cls.py 원본 프롬프트, 질문 원문 그대로, 자연어 응답에서 범주명 추출"
+}

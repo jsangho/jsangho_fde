@@ -1,0 +1,23 @@
+{
+  "run_id": "20261126-144943_fill_llm_scoring_plan_v6_scoring_hard90",
+  "date": "2026-11-26",
+  "time": "14:49:43",
+  "name": "fill_llm_scoring_plan_v6_scoring_hard90",
+  "changes": "요약 빈칸 채우기 (채점 llm_scoring_plan_v6 / scoring_hard90.jsonl)",
+  "module": "llm_scoring_plan_v6",
+  "prompt_sha": "64113191",
+  "data": "scoring_hard90.jsonl",
+  "metrics": {
+    "n": 90,
+    "unknown": 0,
+    "f1_macro": 0.9819304388422037,
+    "계획완성도": {
+      "accuracy": 0.9777777777777777,
+      "macro_f1": 0.9837301587301588
+    },
+    "운영위험": {
+      "accuracy": 0.9888888888888889,
+      "macro_f1": 0.9801307189542484
+    }
+  }
+}

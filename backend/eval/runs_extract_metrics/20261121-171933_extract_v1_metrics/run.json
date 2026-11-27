@@ -1,0 +1,15 @@
+{
+  "run_id": "20261121-171933_extract_v1_metrics",
+  "date": "2026-11-21 17:19:33",
+  "name": "extract_v1_metrics",
+  "changes": "추출 실험 1: llm_extract.py 원본 프롬프트, 자연어 응답에서 값과 증상 추출",
+  "extractor": "v1",
+  "model": "claude-haiku-5-5",
+  "prompt_hash": "d0edbc2ae054",
+  "classifier_prompt_hash": null,
+  "data_file": "/home/sangho/fde/it_web/eval/extract_eval.jsonl",
+  "limit": null,
+  "judge_used": true,
+  "judge_model": "claude-haiku-5-5",
+  "rescored_from": null
+}

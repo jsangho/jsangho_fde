@@ -1,0 +1,32 @@
+{
+  "run_id": "20261124-112318_ho-v4",
+  "date": "2026-11-24",
+  "time": "11:23:18",
+  "name": "ho-v4",
+  "changes": "헬드아웃 40문항. v4 (v2 정성평가와 v3 과추출 수정 반영)",
+  "module": "llm_extract_v4",
+  "prompt_sha": "65ddc58e",
+  "data": "extract_heldout.jsonl",
+  "metrics": {
+    "n": 40,
+    "field_accuracy": 0.99375,
+    "presence_f1": 0.9947089947089947,
+    "strict_f1": 0.9947089947089947,
+    "field_accuracy_by_field": {
+      "인원": 1.0,
+      "예산": 1.0,
+      "장비": 0.975,
+      "일정": 1.0
+    },
+    "matrix": {
+      "있음": {
+        "있음": 94,
+        "없음": 0
+      },
+      "없음": {
+        "있음": 1,
+        "없음": 65
+      }
+    }
+  }
+}

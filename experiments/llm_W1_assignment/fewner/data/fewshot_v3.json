@@ -1,0 +1,407 @@
+[
+  {
+    "id": "48311",
+    "tokens": [
+      "After",
+      "hearing",
+      "of",
+      "this",
+      "action",
+      "Safdarjung",
+      "fell",
+      "ill",
+      "and",
+      "died",
+      "."
+    ],
+    "entities": [
+      {
+        "start": 5,
+        "end": 6,
+        "type": "person-politician",
+        "text": "Safdarjung"
+      }
+    ]
+  },
+  {
+    "id": "68169",
+    "tokens": [
+      "It",
+      "took",
+      "three",
+      "spacewalks",
+      "to",
+      "outfit",
+      "and",
+      "activate",
+      "the",
+      "new",
+      "component",
+      ",",
+      "during",
+      "which",
+      "Melroy",
+      "acted",
+      "as",
+      "internal",
+      "spacewalk",
+      "choreographer",
+      "."
+    ],
+    "entities": [
+      {
+        "start": 14,
+        "end": 15,
+        "type": "person-other",
+        "text": "Melroy"
+      }
+    ]
+  },
+  {
+    "id": "9078",
+    "tokens": [
+      "His",
+      "classmates",
+      "included",
+      "Sam",
+      "Johnson",
+      ",",
+      "who",
+      "later",
+      "became",
+      "a",
+      "prisoner",
+      "of",
+      "war",
+      "in",
+      "Vietnam",
+      ";",
+      "the",
+      "two",
+      "became",
+      "friends",
+      "."
+    ],
+    "entities": [
+      {
+        "start": 3,
+        "end": 5,
+        "type": "person-soldier",
+        "text": "Sam Johnson"
+      },
+      {
+        "start": 14,
+        "end": 15,
+        "type": "location-GPE",
+        "text": "Vietnam"
+      }
+    ]
+  },
+  {
+    "id": "125794",
+    "tokens": [
+      "Having",
+      "graduated",
+      "from",
+      "training",
+      "in",
+      "February",
+      ",",
+      "Nedbaylo",
+      "arrived",
+      "at",
+      "the",
+      "Eastern",
+      "Front",
+      "of",
+      "World",
+      "War",
+      "II",
+      "in",
+      "March",
+      "."
+    ],
+    "entities": [
+      {
+        "start": 7,
+        "end": 8,
+        "type": "person-athlete",
+        "text": "Nedbaylo"
+      },
+      {
+        "start": 14,
+        "end": 17,
+        "type": "event-attack/battle/war/militaryconflict",
+        "text": "World War II"
+      }
+    ]
+  },
+  {
+    "id": "119270",
+    "tokens": [
+      "In",
+      "2004",
+      "MIT",
+      "decided",
+      "not",
+      "to",
+      "renew",
+      "its",
+      "affiliation",
+      ",",
+      "and",
+      "the",
+      "Dibner",
+      "family",
+      "began",
+      "looking",
+      "for",
+      "a",
+      "new",
+      "location",
+      "to",
+      "house",
+      "the",
+      "collection",
+      "."
+    ],
+    "entities": [
+      {
+        "start": 2,
+        "end": 3,
+        "type": "organization-education",
+        "text": "MIT"
+      },
+      {
+        "start": 12,
+        "end": 13,
+        "type": "person-scholar",
+        "text": "Dibner"
+      }
+    ]
+  },
+  {
+    "id": "99499",
+    "tokens": [
+      "They",
+      "were",
+      "engraved",
+      "by",
+      "Louis",
+      "Le",
+      "Grand",
+      "."
+    ],
+    "entities": [
+      {
+        "start": 4,
+        "end": 7,
+        "type": "person-artist/author",
+        "text": "Louis Le Grand"
+      }
+    ]
+  },
+  {
+    "id": "32280",
+    "tokens": [
+      "Another",
+      "definition",
+      "is",
+      "in",
+      "the",
+      "DFID",
+      "guidance",
+      "manual",
+      "on",
+      "water",
+      "supply",
+      "and",
+      "sanitation",
+      "programmes",
+      "from",
+      "1998",
+      ":"
+    ],
+    "entities": [
+      {
+        "start": 5,
+        "end": 6,
+        "type": "organization-government/governmentagency",
+        "text": "DFID"
+      }
+    ]
+  },
+  {
+    "id": "64409",
+    "tokens": [
+      "A",
+      "necropolis",
+      "with",
+      "burials",
+      ",",
+      "ceramics",
+      "and",
+      "metal",
+      "items",
+      "dating",
+      "to",
+      "8th",
+      "century",
+      "BC",
+      "was",
+      "unearthed",
+      "at",
+      "the",
+      "Vajuga",
+      "locality",
+      "."
+    ],
+    "entities": [
+      {
+        "start": 18,
+        "end": 19,
+        "type": "location-GPE",
+        "text": "Vajuga"
+      }
+    ]
+  },
+  {
+    "id": "119238",
+    "tokens": [
+      "It",
+      "is",
+      "found",
+      "in",
+      "the",
+      "Samoan",
+      "Islands",
+      "and",
+      "Cook",
+      "Island",
+      "."
+    ],
+    "entities": [
+      {
+        "start": 5,
+        "end": 7,
+        "type": "location-island",
+        "text": "Samoan Islands"
+      },
+      {
+        "start": 8,
+        "end": 10,
+        "type": "location-island",
+        "text": "Cook Island"
+      }
+    ]
+  },
+  {
+    "id": "60724",
+    "tokens": [
+      "The",
+      "name",
+      "'",
+      "Touran",
+      "'",
+      "derives",
+      "from",
+      "the",
+      "combination",
+      "of",
+      "'Tour",
+      "'",
+      "and",
+      "'Sharan",
+      "'",
+      "."
+    ],
+    "entities": [
+      {
+        "start": 3,
+        "end": 4,
+        "type": "product-car",
+        "text": "Touran"
+      }
+    ]
+  },
+  {
+    "id": "51049",
+    "tokens": [
+      "In",
+      "1988",
+      ",",
+      "the",
+      "Los",
+      "Angeles",
+      "Lazers",
+      "selected",
+      "Eise",
+      "in",
+      "the",
+      "Major",
+      "Indoor",
+      "Soccer",
+      "League",
+      "draft",
+      "."
+    ],
+    "entities": [
+      {
+        "start": 4,
+        "end": 7,
+        "type": "organization-sportsteam",
+        "text": "Los Angeles Lazers"
+      },
+      {
+        "start": 11,
+        "end": 15,
+        "type": "organization-sportsleague",
+        "text": "Major Indoor Soccer League"
+      }
+    ]
+  },
+  {
+    "id": "129172",
+    "tokens": [
+      "In",
+      "November",
+      "2007",
+      ",",
+      "the",
+      "indie",
+      "film",
+      "``",
+      "Holly",
+      "``",
+      "told",
+      "the",
+      "story",
+      "of",
+      "a",
+      "Vietnamese",
+      "girl",
+      "trafficked",
+      "into",
+      "the",
+      "sex",
+      "trade",
+      "in",
+      "Cambodia",
+      "."
+    ],
+    "entities": [
+      {
+        "start": 8,
+        "end": 9,
+        "type": "art-film",
+        "text": "Holly"
+      },
+      {
+        "start": 23,
+        "end": 24,
+        "type": "location-GPE",
+        "text": "Cambodia"
+      }
+    ]
+  }
+]

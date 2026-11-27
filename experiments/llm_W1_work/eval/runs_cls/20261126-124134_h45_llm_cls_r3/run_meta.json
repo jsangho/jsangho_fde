@@ -1,0 +1,37 @@
+{
+  "run_id": "20261126-124134_h45_llm_cls_r3",
+  "date": "2026-11-26",
+  "time": "12:41:34",
+  "name": "h45_llm_cls_r3",
+  "changes": "경계 2차 세트 45건, 반복 $r/3: llm_cls",
+  "module": "llm_cls",
+  "prompt_sha": "25c7bcf7",
+  "data": "cls_hard45.jsonl",
+  "metrics": {
+    "n": 45,
+    "correct": 45,
+    "unknown": 0,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_class": {
+      "공연": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 15
+      },
+      "체험": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 15
+      },
+      "판매": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 15
+      }
+    }
+  }
+}

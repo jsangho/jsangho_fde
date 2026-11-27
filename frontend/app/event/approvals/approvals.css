@@ -1,0 +1,26 @@
+:root { --ink:#0B2540; --muted:#5B6B7F; --line:#D8E0EA; --surface:#FFFFFF; --teal:#0F766E; --err:#B91C1C; }
+* { box-sizing: border-box; }
+body { margin:0; font: 15px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", system-ui, sans-serif; color:#15202b;
+  background: linear-gradient(180deg,#EEF3FA 0%,#F7F9FC 320px); min-height:100vh; }
+.topbar { background: linear-gradient(90deg,#0B2540 0%,#0F4C5C 100%); color:#fff; height:58px; display:flex; align-items:center; justify-content:space-between; padding:0 20px; }
+.topbar a { color:#eef2f6; text-decoration:none; font-size:14px; }
+.topbar .brand { font-weight:700; }
+main { max-width: 900px; margin: 0 auto; padding: 28px 16px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { color: var(--ink); font-size: 24px; margin: 0 0 6px; }
+.lede { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+.card { background: var(--surface); border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.08); padding: 18px 20px; margin-bottom: 16px; }
+label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+input { width: 100%; font: inherit; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; }
+button { font: inherit; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+button.primary { background: var(--teal); color:#fff; border:0; font-weight:700; margin-top: 12px; }
+button.ok { background: var(--teal); color:#fff; border:0; }
+button.no { background:#fff; color: var(--err); border:1px solid #F2C4C4; }
+button:disabled { opacity:.5; cursor: default; }
+.msg { font-size: 13px; margin-top: 10px; min-height: 18px; }
+.msg.err { color: var(--err); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 9px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+td.act { white-space: nowrap; }
+td.act button + button { margin-left: 6px; }
+.hidden { display: none !important; }

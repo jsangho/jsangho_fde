@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대시보드 · 행사 콜 데스크</title>
+<style>
+:root {
+  --ink: #101820; --bg: #eceef1; --surface: #ffffff; --fg: #15202b; --muted: #5a6573;
+  --line: #d3d9e0; --line-strong: #aab4c0; --spot: #f0b429; --err: #b42318; --ok: #1d7f5a; --warn: #a86400;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+.topbar { background: var(--ink); height: 52px; display: flex; align-items: center; padding: 0 20px; gap: 22px; }
+.topbar a { color: #eef2f6; text-decoration: none; font-size: 13px; }
+.topbar .brand { font-weight: 700; font-size: 15px; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1120px; margin: 0 auto; padding: 26px 24px 56px; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+.lede { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0 22px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); padding: 14px 16px; min-width: 0; }
+.kpi .k { font-size: 12px; color: var(--muted); }
+.kpi .v { font-size: 28px; font-weight: 700; margin-top: 2px; }
+.kpi .s { font-size: 12px; color: var(--muted); }
+.kpi.bad .v { color: var(--err); }
+.kpi.warn .v { color: var(--warn); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+.panel { background: var(--surface); border: 1px solid var(--line); padding: 16px 18px; min-width: 0; }
+.bar-row { display: grid; grid-template-columns: 110px minmax(0, 1fr) 40px; gap: 10px; align-items: center; font-size: 13px; margin-bottom: 8px; }
+.bar { height: 14px; background: var(--bg); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--ink); }
+.bar.spot i { background: var(--spot); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 10px; align-items: center; font-size: 13px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.row .n { text-align: right; color: var(--muted); }
+.note { font-size: 12px; color: var(--warn); margin: 10px 0 0; }
+.empty { color: var(--muted); font-size: 13px; }
+@media (max-width: 860px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+</style>
+<link rel="stylesheet" href="/static/theme.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/event">행사 콜 데스크</a>
+  <a href="/event/schedule">일정과 장비</a>
+  <a href="/event/tasks">할 일과 담당자</a>
+  <a href="/event/customers">고객 관리</a>
+</header>
+
+<main>
+  <p id="login-needed" class="lede" hidden>먼저 제안 화면에서 로그인해 주세요.</p>
+  <div id="body" hidden>
+    <h1>대시보드</h1>
+    <p class="lede" id="sub"></p>
+
+    <div class="kpis">
+      <div class="kpi"><div class="k">전체 제안</div><div class="v" id="k-total">-</div><div class="s" id="k-month"></div></div>
+      <div class="kpi"><div class="k">확정률</div><div class="v" id="k-rate">-</div><div class="s">반려를 뺀 제안 기준</div></div>
+      <div class="kpi" id="kpi-check"><div class="k">확인 필요</div><div class="v" id="k-check">-</div><div class="s">위반이나 부족이 있는 제안</div></div>
+      <div class="kpi" id="kpi-late"><div class="k">할 일</div><div class="v" id="k-tasks">-</div><div class="s" id="k-late"></div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h2>제안 상태</h2>
+        <div id="donut" class="donutwrap"></div>
+        <div id="statuses"></div>
+        <h2 style="margin-top:18px">확정 제안 예상 금액</h2>
+        <div class="row" style="border-bottom:0"><span>확정 <span id="k-confirmed"></span>건의 합계 (부가세 포함)</span><b id="k-expected"></b></div>
+        <p class="note" id="sample-note" hidden>예시 단가로 계산한 금액입니다.</p>
+      </div>
+
+      <div class="panel">
+        <h2>장소 예약</h2>
+        <div class="row" style="border-bottom:0"><span>앞으로 예약된 날짜 (확정 예약)</span><b id="k-bookings"></b></div>
+        <div class="row" style="border-bottom:0"><span>앞으로 막힌 날짜 (사내 예약)</span><b id="k-internal"></b></div>
+        <div id="venues" style="margin-top:10px"></div>
+        <h2 style="margin-top:18px">장비 확정 예약 (앞으로)</h2>
+        <div id="equipment"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h2>보고서</h2>
+      <p class="lede" style="margin:0 0 10px">제안, 장소 예약, 장비 예약, 미완료 할 일을 시트 네 장짜리 엑셀로 받습니다.</p>
+      <button type="button" id="report-btn" style="padding:8px 14px;border:1px solid var(--line-strong);border-radius:4px;background:transparent;cursor:pointer">보고서 엑셀 내려받기</button>
+      <span class="note" id="report-err" style="margin-left:10px"></span>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <h2>데모 초기화</h2>
+      <p class="lede" style="margin:0 0 10px">제안, 예약, 고객, 할 일, 담당자를 모두 지우고 처음 예시 상태로 되돌립니다. 되돌리기 전 데이터는 data/backup에 복사해 둡니다. 확인하려면 아래 칸에 <b>초기화</b>라고 입력하세요.</p>
+      <div class="row" style="grid-template-columns:minmax(0,200px) auto auto;border-bottom:0">
+        <input id="reset-word" placeholder="초기화" autocomplete="off" style="padding:7px 10px;border:1px solid var(--line-strong);border-radius:4px">
+        <button type="button" id="reset-btn" style="padding:8px 14px;border:1px solid var(--err);border-radius:4px;background:transparent;color:var(--err);cursor:pointer">데모 초기화</button>
+        <span class="note" id="reset-msg" style="margin:0"></span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const won = (v) => Number(v).toLocaleString("ko-KR") + "원";
+const token = sessionStorage.getItem("token");
+
+async function api(path) {
+  const res = await fetch(path, { headers: { "X-Session-Token": token || "" } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.detail || "요청에 실패했습니다."); e.status = res.status; throw e; }
+  return data;
+}
+
+function render(d) {
+  $("#sub").textContent = `${d.month.replace("-", "년 ")}월 기준. 모든 수치는 지금 저장된 제안, 예약, 할 일에서 계산합니다.`;
+  $("#k-total").textContent = d.total;
+  $("#k-month").textContent = `이번 달 접수 ${d.this_month}건`;
+  $("#k-rate").textContent = d.confirm_rate + "%";
+  $("#k-check").textContent = d.needs_check;
+  $("#kpi-check").classList.toggle("bad", d.needs_check > 0);
+  $("#k-tasks").textContent = d.tasks_open;
+  $("#k-late").textContent = d.tasks_late ? `기한 지난 항목 ${d.tasks_late}건` : "기한 지난 항목 없음";
+  $("#kpi-late").classList.toggle("warn", d.tasks_late > 0);
+
+  const palette = ["#0F766E", "#4F46E5", "#0284C7", "#D97706", "#7C3AED", "#E11D48", "#64748B"];
+  const stEntries = Object.entries(d.statuses);
+  const stTotal = stEntries.reduce((a, [, n]) => a + n, 0) || 1;
+  let acc = 0;
+  const stops = stEntries.map(([, n], i) => {
+    const from = (acc / stTotal) * 100; acc += n; const to = (acc / stTotal) * 100;
+    return `${palette[i % palette.length]} ${from}% ${to}%`;
+  }).join(", ");
+  $("#donut").innerHTML = `<div class="donut" style="background:conic-gradient(${stops || "#E6EDF5 0% 100%"})"><div class="hole"><b>${d.total}</b><span>전체 제안</span></div></div>` +
+    `<ul class="legend">${stEntries.map(([st, n], i) => `<li><i style="background:${palette[i % palette.length]}"></i>${esc(st)}<b>${n}</b></li>`).join("")}</ul>`;
+  const max = Math.max(1, ...Object.values(d.statuses));
+  $("#statuses").innerHTML = Object.entries(d.statuses).map(([st, n]) =>
+    `<div class="bar-row"><span>${esc(st)}</span><div class="bar${st === "확정" ? " spot" : ""}"><i style="width:${(n / max) * 100}%"></i></div><b>${n}</b></div>`).join("");
+
+  $("#k-confirmed").textContent = d.confirmed;
+  $("#k-expected").textContent = won(d.expected_total);
+  $("#sample-note").hidden = !d.expected_is_sample;
+
+  $("#k-bookings").textContent = d.upcoming_bookings + "건";
+  $("#k-internal").textContent = d.internal_blocks + "일";
+  $("#venues").innerHTML = d.venues.map((v) =>
+    `<div class="row"><span>${esc(v.name)}</span><span class="n">막힌 날 ${v.booked_days}일</span></div>`).join("") || '<p class="empty">장소가 없습니다.</p>';
+
+  const maxEq = Math.max(1, ...d.equipment.map((e) => e.available));
+  $("#equipment").innerHTML = d.equipment.map((e) =>
+    `<div class="bar-row"><span>${esc(e.name)}</span><div class="bar"><i style="width:${Math.min(100, (e.booked / maxEq) * 100)}%"></i></div><b>${e.booked}</b></div>`).join("") || '<p class="empty">장비가 없습니다.</p>';
+}
+
+$("#report-btn").addEventListener("click", async () => {
+  $("#report-err").textContent = "";
+  try {
+    const res = await fetch("/api/report.xlsx", { headers: { "X-Session-Token": token || "" } });
+    if (!res.ok) { const d = await res.json().catch(() => ({})); throw new Error(d.detail || "내려받지 못했습니다."); }
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement("a");
+    a.href = url; a.download = "report.xlsx";
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+  } catch (e) { $("#report-err").textContent = e.message; }
+});
+
+$("#reset-btn").addEventListener("click", async () => {
+  const msg = $("#reset-msg");
+  msg.style.color = "";
+  try {
+    const res = await fetch("/api/demo/reset", { method: "POST", headers: { "Content-Type": "application/json", "X-Session-Token": token || "" }, body: JSON.stringify({ confirm: $("#reset-word").value }) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || "초기화하지 못했습니다.");
+    sessionStorage.removeItem("token");
+    msg.textContent = "초기화했습니다. 다시 로그인해 주세요.";
+    msg.style.color = "var(--ok)";
+    setTimeout(() => (location.href = "/event"), 1200);
+  } catch (e) { msg.textContent = e.message; msg.style.color = "var(--err)"; }
+});
+
+(async function boot() {
+  if (!token) { $("#login-needed").hidden = false; return; }
+  try {
+    const d = await api("/api/dashboard");
+    $("#body").hidden = false;
+    render(d);
+  } catch (e) {
+    if (e.status === 401) { $("#login-needed").hidden = false; return; }
+    $("#sub").textContent = "대시보드를 불러오지 못했습니다: " + e.message;
+    $("#body").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

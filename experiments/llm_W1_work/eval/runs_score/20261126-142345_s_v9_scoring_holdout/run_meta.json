@@ -1,0 +1,23 @@
+{
+  "run_id": "20261126-142345_s_v9_scoring_holdout",
+  "date": "2026-11-26",
+  "time": "14:23:45",
+  "name": "s_v9_scoring_holdout",
+  "changes": "검증 세트 확인: v9",
+  "module": "llm_scoring_plan_v9",
+  "prompt_sha": "8380caa0",
+  "data": "scoring_holdout150.jsonl",
+  "metrics": {
+    "n": 150,
+    "unknown": 0,
+    "f1_macro": 0.9765020394122562,
+    "계획완성도": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9639844709813751
+    },
+    "운영위험": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9890196078431374
+    }
+  }
+}

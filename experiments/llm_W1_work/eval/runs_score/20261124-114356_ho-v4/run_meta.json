@@ -1,0 +1,23 @@
+{
+  "run_id": "20261124-114356_ho-v4",
+  "date": "2026-11-24",
+  "time": "11:43:56",
+  "name": "ho-v4",
+  "changes": "독립 헬드아웃 30문항. v4 (원문에 항목 없으면 미정)",
+  "module": "llm_scoring_plan_v4",
+  "prompt_sha": "a0ff7908",
+  "data": "scoring_heldout.jsonl",
+  "metrics": {
+    "n": 30,
+    "unknown": 0,
+    "f1_macro": 0.8586339586339586,
+    "계획완성도": {
+      "accuracy": 0.9666666666666667,
+      "macro_f1": 0.9449735449735449
+    },
+    "운영위험": {
+      "accuracy": 0.8333333333333334,
+      "macro_f1": 0.7722943722943723
+    }
+  }
+}

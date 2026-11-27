@@ -1,0 +1,37 @@
+{
+  "source_run": "20261124-104744_baseline",
+  "date": "2026-11-24",
+  "time": "10:57:27",
+  "name": "baseline-rescored",
+  "changes": "파서 개선: 결론 문장 우선, API 재호출 없음",
+  "module": "llm_cls",
+  "prompt_sha": "25c7bcf7",
+  "accuracy_before": 1.0,
+  "metrics": {
+    "n": 100,
+    "correct": 100,
+    "unknown": 0,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_class": {
+      "공연": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 34
+      },
+      "체험": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 33
+      },
+      "판매": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 33
+      }
+    }
+  }
+}

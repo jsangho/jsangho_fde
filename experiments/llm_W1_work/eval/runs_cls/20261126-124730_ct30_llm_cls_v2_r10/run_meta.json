@@ -1,0 +1,37 @@
+{
+  "run_id": "20261126-124730_ct30_llm_cls_v2_r10",
+  "date": "2026-11-26",
+  "time": "12:47:30",
+  "name": "ct30_llm_cls_v2_r10",
+  "changes": "쟁점 문항 안정성 측정, 반복 $r/10: llm_cls_v2",
+  "module": "llm_cls_v2",
+  "prompt_sha": "f6b538dc",
+  "data": "cls_contested30.jsonl",
+  "metrics": {
+    "n": 30,
+    "correct": 20,
+    "unknown": 0,
+    "accuracy": 0.6666666666666666,
+    "macro_f1": 0.562962962962963,
+    "per_class": {
+      "공연": {
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "support": 18
+      },
+      "체험": {
+        "precision": 0.25,
+        "recall": 0.2,
+        "f1": 0.22222222222222224,
+        "support": 5
+      },
+      "판매": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "support": 7
+      }
+    }
+  }
+}

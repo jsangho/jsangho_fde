@@ -1,0 +1,78 @@
+date,time,run_id,name,changes,module,prompt_sha,n,field_accuracy,strict_f1,presence_f1,acc_인원,acc_예산,acc_장비,acc_일정
+2026-11-24,14:27:26,20261124-110204_baseline_rescored,baseline-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract,b01bb987,100,0.9750,0.9786,0.9786,0.9800,0.9900,0.9500,0.9800
+2026-11-24,14:27:28,20261124-110241_v2_rescored,v2-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract_v2,9a705746,100,0.9725,0.9757,0.9757,1.0000,0.9900,0.9400,0.9600
+2026-11-24,14:27:31,20261124-110911_baseline-139_rescored,baseline-139-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract,b01bb987,139,0.9550,0.9560,0.9625,0.9784,0.9712,0.8993,0.9712
+2026-11-24,14:27:33,20261124-111000_v2-139_rescored,v2-139-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract_v2,9a705746,139,0.9766,0.9780,0.9780,1.0000,0.9928,0.9353,0.9784
+2026-11-24,14:27:36,20261124-111445_v3-139_rescored,v3-139-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract_v3,1aa3189f,139,0.9748,0.9750,0.9784,0.9928,0.9856,0.9424,0.9784
+2026-11-24,14:27:39,20261124-111541_v4-139_rescored,v4-139-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,139,0.9820,0.9816,0.9849,0.9928,1.0000,0.9640,0.9712
+2026-11-24,14:27:41,20261124-112250_ho-baseline_rescored,ho-baseline-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract,b01bb987,40,0.9812,0.9841,0.9841,1.0000,1.0000,0.9250,1.0000
+2026-11-24,14:27:44,20261124-112306_ho-v2_rescored,ho-v2-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract_v2,9a705746,40,0.9688,0.9684,0.9789,1.0000,1.0000,0.9250,0.9500
+2026-11-24,14:27:46,20261124-112318_ho-v4_rescored,ho-v4-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,40,0.9938,0.9947,0.9947,1.0000,1.0000,0.9750,1.0000
+2026-11-24,14:27:49,20261124-122602_perf-ext-text_rescored,perf-ext-text-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,139,0.9820,0.9816,0.9849,0.9928,1.0000,0.9640,0.9712
+2026-11-24,14:27:52,20261124-122752_perf-ext-text-low_rescored,perf-ext-text-low-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,139,0.9784,0.9782,0.9815,0.9928,0.9928,0.9568,0.9712
+2026-11-24,14:27:54,20261124-122940_perf-ext-json_rescored,perf-ext-json-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract_v4_json,65ddc58e,139,0.9838,0.9849,0.9849,1.0000,0.9928,0.9640,0.9784
+2026-11-24,14:27:57,20261124-142302_tiered200_ext_v4_rescored,tiered200_ext_v4-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,200,0.9925,0.9917,1.0000,1.0000,1.0000,0.9700,1.0000
+2026-11-25,09:53:35,20261125-095335_sonnet55_ext_v4,sonnet55_ext_v4,모델 claude-sonnet-5-5 (비교: 20261124-142302는 haiku-5-5),llm_extract_v4,65ddc58e,200,0.9912,0.9903,1.0000,1.0000,1.0000,0.9650,1.0000
+2026-11-25,09:58:58,20261125-095858_haiku_ext_v4_fixed,haiku_ext_v4_fixed,"조사 수정(N장가->N장이, 17+1건), ext-091 장비 무대->없음 반영한 세트. 모델 haiku-5-5",llm_extract_v4,65ddc58e,200,0.9925,0.9917,1.0000,1.0000,1.0000,0.9700,1.0000
+2026-11-25,10:03:13,20261124-111541_v4-139_rescored,v4-139-rescored,"채점 규칙 개선 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,139,0.9820,0.9816,0.9849,0.9928,1.0000,0.9640,0.9712
+2026-11-25,10:03:32,20261124-111541_v4-139_rescored,v4-139-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,139,0.9802,0.9799,0.9832,0.9928,1.0000,0.9568,0.9712
+2026-11-25,10:05:38,20261124-110204_baseline_rescored,baseline-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract,b01bb987,100,0.9725,0.9764,0.9764,0.9800,0.9900,0.9400,0.9800
+2026-11-25,10:05:41,20261124-110241_v2_rescored,v2-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v2,9a705746,100,0.9750,0.9779,0.9779,1.0000,0.9900,0.9500,0.9600
+2026-11-25,10:05:44,20261124-110911_baseline-139_rescored,baseline-139-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract,b01bb987,139,0.9532,0.9542,0.9608,0.9784,0.9712,0.8921,0.9712
+2026-11-25,10:05:46,20261124-111000_v2-139_rescored,v2-139-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v2,9a705746,139,0.9784,0.9797,0.9797,1.0000,0.9928,0.9424,0.9784
+2026-11-25,10:05:49,20261124-111445_v3-139_rescored,v3-139-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v3,1aa3189f,139,0.9730,0.9733,0.9767,0.9928,0.9856,0.9353,0.9784
+2026-11-25,10:05:52,20261124-122602_perf-ext-text_rescored,perf-ext-text-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,139,0.9802,0.9799,0.9832,0.9928,1.0000,0.9568,0.9712
+2026-11-25,10:05:54,20261124-122752_perf-ext-text-low_rescored,perf-ext-text-low-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,139,0.9766,0.9764,0.9798,0.9928,0.9928,0.9496,0.9712
+2026-11-25,10:05:57,20261124-122940_perf-ext-json_rescored,perf-ext-json-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v4_json,65ddc58e,139,0.9820,0.9832,0.9832,1.0000,0.9928,0.9568,0.9784
+2026-11-25,16:43:55,20261125-164355_hard120_ext_v4,hard120_ext_v4,"합성 어려운 추출 세트 120건 (없음 판단, 직접 가져옴, 간접 표현, 행사장 장비 사용). 모델 .env의 haiku",llm_extract_v4,65ddc58e,120,0.8812,0.8896,0.9306,0.9250,1.0000,0.6583,0.9417
+2026-11-25,16:44:50,20261125-164355_hard120_ext_v4_rescored,hard120_ext_v4-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,120,0.8938,0.9085,0.9306,0.9583,1.0000,0.6750,0.9417
+2026-11-25,16:50:08,20261125-164355_hard120_ext_v4_rescored,hard120_ext_v4-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,120,0.9021,0.9154,0.9373,0.9583,1.0000,0.6750,0.9750
+2026-11-25,16:53:02,20261125-165302_hard120_ext_v5,hard120_ext_v5,"v5: 장비(가져오기·행사장 것 사용 포함), 무대 설치 비용은 장비 아님, 시간대·기념일은 일정 규칙 추가. 같은 120건, haiku",llm_extract_v5,6e4c4faf,120,0.9250,0.9262,0.9631,0.9333,1.0000,0.7917,0.9750
+2026-11-25,17:00:25,20261125-170025_new110_ext_v5,new110_ext_v5,새 세트 110건 (v5 규칙을 보지 않고 작성). v5 프롬프트 평가,llm_extract_v5,6e4c4faf,110,0.9341,0.9279,0.9812,0.9091,0.9909,0.8455,0.9909
+2026-11-25,17:00:47,20261125-170047_new110_ext_v4,new110_ext_v4,새 세트 110건. v4 기준선 비교,llm_extract_v4,65ddc58e,110,0.8773,0.8846,0.9398,0.8909,0.9909,0.6364,0.9909
+2026-11-25,17:08:21,20261125-170025_new110_ext_v5_rescored,new110_ext_v5-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v5,6e4c4faf,110,0.9432,0.9404,0.9812,0.9273,0.9909,0.8545,1.0000
+2026-11-25,17:08:28,20261125-165302_hard120_ext_v5_rescored,hard120_ext_v5-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v5,6e4c4faf,120,0.9208,0.9200,0.9631,0.9333,1.0000,0.7750,0.9750
+2026-11-25,17:08:31,20261125-164355_hard120_ext_v4_rescored,hard120_ext_v4-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,120,0.9000,0.9122,0.9373,0.9583,1.0000,0.6667,0.9750
+2026-11-25,17:08:34,20261125-170047_new110_ext_v4_rescored,new110_ext_v4-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,110,0.8795,0.8878,0.9398,0.8909,0.9909,0.6364,1.0000
+2026-11-25,17:09:01,20261125-164355_hard120_ext_v4_rescored,hard120_ext_v4-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,120,0.9021,0.9154,0.9373,0.9583,1.0000,0.6750,0.9750
+2026-11-25,17:09:04,20261125-165302_hard120_ext_v5_rescored,hard120_ext_v5-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v5,6e4c4faf,120,0.9250,0.9262,0.9631,0.9333,1.0000,0.7917,0.9750
+2026-11-25,17:09:08,20261125-170047_new110_ext_v4_rescored,new110_ext_v4-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v4,65ddc58e,110,0.8864,0.8976,0.9398,0.9182,0.9909,0.6364,1.0000
+2026-11-25,17:09:11,20261125-170025_new110_ext_v5_rescored,new110_ext_v5-rescored,"정답·채점 규칙 반영 재채점, API 재호출 없음",llm_extract_v5,6e4c4faf,110,0.9500,0.9498,0.9812,0.9545,0.9909,0.8545,1.0000
+2026-11-25,17:13:55,20261125-171355_verify65_ext_v5,verify65_ext_v5,새 검증 세트 65건. v5 기준선,llm_extract_v5,6e4c4faf,65,0.9231,0.9394,0.9596,0.9692,1.0000,0.7231,1.0000
+2026-11-25,17:14:10,20261125-171410_verify65_ext_v6,verify65_ext_v6,"v6: 준비 주체 무관 물품=장비, 제외 범위 한정, 반복 단위 곱하기, 무대 크기 제외. 검증 세트 65건",llm_extract_v6,cef615dd,65,0.9538,0.9652,0.9751,0.9692,1.0000,0.8462,1.0000
+2026-11-25,17:18:14,20261125-171814_hard120_ext_v6,hard120_ext_v6,v6 회귀 확인: hard120 120건,llm_extract_v6,cef615dd,120,0.9583,0.9624,0.9774,0.9500,1.0000,0.9250,0.9583
+2026-11-25,17:18:39,20261125-171839_new110_ext_v6,new110_ext_v6,v6 회귀 확인: new110 110건,llm_extract_v6,cef615dd,110,0.9659,0.9625,0.9906,0.9364,0.9909,0.9364,1.0000
+2026-11-25,17:26:29,20261125-172629_blind64_ext_v6,blind64_ext_v6,규칙을 보지 않고 쓴 새 세트 64건. v6 기준선,llm_extract_v6,cef615dd,64,0.9414,0.9565,0.9668,0.9688,1.0000,0.7969,1.0000
+2026-11-25,17:26:47,20261125-172647_blind64_ext_v7,blind64_ext_v7,"v7: 주체·동사 무관 물품=장비, 판매 물품과 나눠 줌 제외 명확화. 같은 64건",llm_extract_v7,6c14cdee,64,0.9453,0.9543,0.9746,0.9688,1.0000,0.8125,1.0000
+2026-11-25,17:30:24,20261125-173024_fresh64_ext_v7,fresh64_ext_v7,새 세트 64건(hu). v7 기준선,llm_extract_v7,6c14cdee,64,0.9531,0.9614,0.9769,0.9688,1.0000,0.8438,1.0000
+2026-11-25,17:30:44,20261125-173044_fresh64_ext_v8,fresh64_ext_v8,"v8: 장비 판단 3단계, 예시 보강. 같은 64건",llm_extract_v8,f2acfed2,64,0.9297,0.9449,0.9606,0.9688,1.0000,0.7500,1.0000
+2026-11-25,17:33:01,20261125-173301_fresh60b_ext_v7,fresh60b_ext_v7,새 세트 60건(hy). v7 기준선,llm_extract_v7,6c14cdee,60,0.9833,0.9864,0.9918,0.9833,1.0000,0.9500,1.0000
+2026-11-25,17:33:20,20261125-173320_fresh60b_ext_v9,fresh60b_ext_v9,v9: v7 규칙 + v8 예시. 같은 60건,llm_extract_v9,cdbfe1a2,60,0.9625,0.9670,0.9835,0.9500,1.0000,0.9000,1.0000
+2026-11-25,17:35:44,20261125-173544_sonnet_fresh64_v7,sonnet_fresh64_v7,소넷 비교: v7을 fresh64에 소넷(환경변수)으로. haiku 기준 장비 0.844,llm_extract_v7,6c14cdee,64,0.9844,0.9823,0.9975,0.9688,1.0000,0.9688,1.0000
+2026-11-25,17:36:07,20261125-173607_sonnet_fresh60b_v7,sonnet_fresh60b_v7,소넷 비교: v7을 fresh60b에 소넷(환경변수). haiku 기준 장비 0.950,llm_extract_v7,6c14cdee,60,0.9833,0.9810,0.9973,0.9667,1.0000,0.9667,1.0000
+2026-11-26,13:44:22,20261126-134422_fill_llm_extract_extract_fresh64,fill_llm_extract_extract_fresh64,요약 빈칸 채우기: llm_extract / extract_fresh64.jsonl,llm_extract,b01bb987,64,0.9453,0.9444,0.9848,0.8906,1.0000,0.9062,0.9844
+2026-11-26,13:44:22,20261126-134422_fill_llm_extract_extract_fresh60b,fill_llm_extract_extract_fresh60b,요약 빈칸 채우기: llm_extract / extract_fresh60b.jsonl,llm_extract,b01bb987,60,0.9583,0.9589,0.9863,0.9167,1.0000,0.9333,0.9833
+2026-11-26,13:44:22,20261126-134422_fill_llm_extract_v2_extract_hard120,fill_llm_extract_v2_extract_hard120,요약 빈칸 채우기: llm_extract_v2 / extract_hard120.jsonl,llm_extract_v2,9a705746,120,0.9062,0.9144,0.9480,0.9083,0.9750,0.8417,0.9000
+2026-11-26,13:44:22,20261126-134422_fill_llm_extract_extract_hard120,fill_llm_extract_extract_hard120,요약 빈칸 채우기: llm_extract / extract_hard120.jsonl,llm_extract,b01bb987,120,0.9292,0.9347,0.9644,0.9083,0.9583,0.9250,0.9250
+2026-11-26,13:44:49,20261126-134449_fill_llm_extract_v2_extract_fresh64,fill_llm_extract_v2_extract_fresh64,요약 빈칸 채우기: llm_extract_v2 / extract_fresh64.jsonl,llm_extract_v2,9a705746,64,0.8555,0.8770,0.9251,0.8594,0.9844,0.6719,0.9062
+2026-11-26,13:44:48,20261126-134448_fill_llm_extract_v2_extract_fresh60b,fill_llm_extract_v2_extract_fresh60b,요약 빈칸 채우기: llm_extract_v2 / extract_fresh60b.jsonl,llm_extract_v2,9a705746,60,0.9167,0.9218,0.9665,0.8833,1.0000,0.8333,0.9500
+2026-11-26,13:45:06,20261126-134506_fill_llm_extract_v3_extract_fresh60b,fill_llm_extract_v3_extract_fresh60b,요약 빈칸 채우기: llm_extract_v3 / extract_fresh60b.jsonl,llm_extract_v3,1aa3189f,60,0.8583,0.8915,0.9091,0.9667,1.0000,0.4667,1.0000
+2026-11-26,13:45:15,20261126-134515_fill_llm_extract_v3_extract_fresh64,fill_llm_extract_v3_extract_fresh64,요약 빈칸 채우기: llm_extract_v3 / extract_fresh64.jsonl,llm_extract_v3,1aa3189f,64,0.8594,0.8913,0.9130,0.9531,1.0000,0.4844,1.0000
+2026-11-26,13:45:05,20261126-134505_fill_llm_extract_v3_extract_hard120,fill_llm_extract_v3_extract_hard120,요약 빈칸 채우기: llm_extract_v3 / extract_hard120.jsonl,llm_extract_v3,1aa3189f,120,0.8958,0.9094,0.9344,0.9583,0.9833,0.7000,0.9417
+2026-11-26,13:45:17,20261126-134517_fill_llm_extract_v4_extract_fresh60b,fill_llm_extract_v4_extract_fresh60b,요약 빈칸 채우기: llm_extract_v4 / extract_fresh60b.jsonl,llm_extract_v4,65ddc58e,60,0.8958,0.9249,0.9306,0.9833,1.0000,0.6000,1.0000
+2026-11-26,13:45:27,20261126-134527_fill_llm_extract_v4_extract_fresh64,fill_llm_extract_v4_extract_fresh64,요약 빈칸 채우기: llm_extract_v4 / extract_fresh64.jsonl,llm_extract_v4,65ddc58e,64,0.8594,0.8986,0.9041,0.9844,1.0000,0.4531,1.0000
+2026-11-26,13:45:38,20261126-134538_fill_llm_extract_v5_extract_fresh60b,fill_llm_extract_v5_extract_fresh60b,요약 빈칸 채우기: llm_extract_v5 / extract_fresh60b.jsonl,llm_extract_v5,6e4c4faf,60,0.9083,0.9261,0.9489,0.9333,1.0000,0.7000,1.0000
+2026-11-26,13:45:36,20261126-134536_fill_llm_extract_v5_extract_eval,fill_llm_extract_v5_extract_eval,요약 빈칸 채우기: llm_extract_v5 / extract_eval.jsonl,llm_extract_v5,6e4c4faf,139,0.9766,0.9782,0.9782,0.9928,1.0000,0.9424,0.9712
+2026-11-26,13:45:48,20261126-134548_fill_llm_extract_v6_extract_fresh60b,fill_llm_extract_v6_extract_fresh60b,요약 빈칸 채우기: llm_extract_v6 / extract_fresh60b.jsonl,llm_extract_v6,cef615dd,60,0.9417,0.9500,0.9722,0.9500,1.0000,0.8167,1.0000
+2026-11-26,13:45:46,20261126-134546_fill_llm_extract_v6_extract_eval,fill_llm_extract_v6_extract_eval,요약 빈칸 채우기: llm_extract_v6 / extract_eval.jsonl,llm_extract_v6,cef615dd,139,0.9730,0.9713,0.9781,0.9928,0.9928,0.9353,0.9712
+2026-11-26,13:46:05,20261126-134605_fill_llm_extract_v6_extract_fresh64,fill_llm_extract_v6_extract_fresh64,요약 빈칸 채우기: llm_extract_v6 / extract_fresh64.jsonl,llm_extract_v6,cef615dd,64,0.9297,0.9501,0.9554,0.9844,1.0000,0.7500,0.9844
+2026-11-26,13:46:16,20261126-134616_fill_llm_extract_v7_extract_eval,fill_llm_extract_v7_extract_eval,요약 빈칸 채우기: llm_extract_v7 / extract_eval.jsonl,llm_extract_v7,6c14cdee,139,0.9748,0.9748,0.9782,0.9928,0.9928,0.9424,0.9712
+2026-11-26,13:46:17,20261126-134617_fill_llm_extract_v7_extract_hard120,fill_llm_extract_v7_extract_hard120,요약 빈칸 채우기: llm_extract_v7 / extract_hard120.jsonl,llm_extract_v7,6c14cdee,120,0.9542,0.9610,0.9730,0.9417,0.9917,0.9250,0.9583
+2026-11-26,13:46:37,20261126-134637_fill_llm_extract_v8_extract_fresh60b,fill_llm_extract_v8_extract_fresh60b,요약 빈칸 채우기: llm_extract_v8 / extract_fresh60b.jsonl,llm_extract_v8,f2acfed2,60,0.9333,0.9494,0.9607,0.9667,1.0000,0.7667,1.0000
+2026-11-26,13:46:31,20261126-134631_fill_llm_extract_v8_extract_hard120,fill_llm_extract_v8_extract_hard120,요약 빈칸 채우기: llm_extract_v8 / extract_hard120.jsonl,llm_extract_v8,f2acfed2,120,0.9250,0.9304,0.9583,0.9250,1.0000,0.8000,0.9750
+2026-11-26,13:47:01,20261126-134701_fill_llm_extract_v9_extract_fresh64,fill_llm_extract_v9_extract_fresh64,요약 빈칸 채우기: llm_extract_v9 / extract_fresh64.jsonl,llm_extract_v9,cdbfe1a2,64,0.9766,0.9846,0.9846,1.0000,1.0000,0.9062,1.0000
+2026-11-26,13:46:58,20261126-134658_fill_llm_extract_v9_extract_hard120,fill_llm_extract_v9_extract_hard120,요약 빈칸 채우기: llm_extract_v9 / extract_hard120.jsonl,llm_extract_v9,cdbfe1a2,120,0.9521,0.9577,0.9728,0.9417,0.9917,0.9083,0.9667
+2026-11-26,13:46:57,20261126-134657_fill_llm_extract_v9_extract_eval,fill_llm_extract_v9_extract_eval,요약 빈칸 채우기: llm_extract_v9 / extract_eval.jsonl,llm_extract_v9,cdbfe1a2,139,0.9766,0.9764,0.9798,1.0000,0.9928,0.9424,0.9712
+2026-11-26,13:52:10,20261126-135210_fill_retry_v5,fill_retry_v5,요약 빈칸 채우기 재실행 (429 오류),llm_extract_v5,6e4c4faf,64,0.8672,0.8967,0.9185,0.9375,1.0000,0.5312,1.0000
+2026-11-26,13:52:47,20261126-135247_fill_retry_v8,fill_retry_v8,요약 빈칸 채우기 재실행 (429 오류),llm_extract_v8,f2acfed2,139,0.9802,0.9799,0.9832,1.0000,1.0000,0.9496,0.9712
+2026-11-26,15:29:58,20261126-152958_new300_llm_extract_v7,new300_llm_extract_v7,새 300건 최종 평가: 채택 추출 v7,llm_extract_v7,6c14cdee,300,0.9950,0.9960,0.9972,1.0000,1.0000,0.9800,1.0000

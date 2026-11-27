@@ -1,0 +1,37 @@
+{
+  "run_id": "20261126-122553_hard120_llm_cls",
+  "date": "2026-11-26",
+  "time": "12:25:53",
+  "name": "hard120_llm_cls",
+  "changes": "hard120 비교: llm_cls",
+  "module": "llm_cls",
+  "prompt_sha": "25c7bcf7",
+  "data": "cls_hard_mixed30.jsonl",
+  "metrics": {
+    "n": 120,
+    "correct": 119,
+    "unknown": 0,
+    "accuracy": 0.9916666666666667,
+    "macro_f1": 0.991665364379851,
+    "per_class": {
+      "공연": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 40
+      },
+      "체험": {
+        "precision": 0.975609756097561,
+        "recall": 1.0,
+        "f1": 0.9876543209876543,
+        "support": 40
+      },
+      "판매": {
+        "precision": 1.0,
+        "recall": 0.975,
+        "f1": 0.9873417721518987,
+        "support": 40
+      }
+    }
+  }
+}

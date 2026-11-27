@@ -1,0 +1,23 @@
+{
+  "run_id": "20261125-174756_hard150b_score_v5",
+  "date": "2026-11-25",
+  "time": "17:47:56",
+  "name": "hard150b_score_v5",
+  "changes": "어려운 채점 세트 150건 v2: 생성기 버그 수정(기간 일시·예약 예정 장소를 신호로 세던 것, 외부 함정 문장의 숫자 제거). haiku",
+  "module": "llm_scoring_plan_v5",
+  "prompt_sha": "86676476",
+  "data": "scoring_hard150.jsonl",
+  "metrics": {
+    "n": 150,
+    "unknown": 0,
+    "f1_macro": 0.9130201575520955,
+    "계획완성도": {
+      "accuracy": 0.9333333333333333,
+      "macro_f1": 0.9126874377578602
+    },
+    "운영위험": {
+      "accuracy": 0.92,
+      "macro_f1": 0.9133528773463307
+    }
+  }
+}

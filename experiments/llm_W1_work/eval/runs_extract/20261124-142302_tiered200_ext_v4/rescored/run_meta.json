@@ -1,0 +1,32 @@
+{
+  "source_run": "20261124-142302_tiered200_ext_v4",
+  "date": "2026-11-24",
+  "time": "14:27:57",
+  "name": "tiered200_ext_v4-rescored",
+  "changes": "채점 규칙 개선 재채점, API 재호출 없음",
+  "module": "llm_extract_v4",
+  "prompt_sha": "65ddc58e",
+  "accuracy_before": 0.9025,
+  "metrics": {
+    "n": 200,
+    "field_accuracy": 0.9925,
+    "presence_f1": 1.0,
+    "strict_f1": 0.9916550764951322,
+    "field_accuracy_by_field": {
+      "인원": 1.0,
+      "예산": 1.0,
+      "장비": 0.97,
+      "일정": 1.0
+    },
+    "matrix": {
+      "있음": {
+        "있음": 719,
+        "없음": 0
+      },
+      "없음": {
+        "있음": 0,
+        "없음": 81
+      }
+    }
+  }
+}

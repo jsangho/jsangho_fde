@@ -1,0 +1,32 @@
+{
+  "run_id": "20261125-173320_fresh60b_ext_v9",
+  "date": "2026-11-25",
+  "time": "17:33:20",
+  "name": "fresh60b_ext_v9",
+  "changes": "v9: v7 규칙 + v8 예시. 같은 60건",
+  "module": "llm_extract_v9",
+  "prompt_sha": "cdbfe1a2",
+  "data": "extract_fresh60b.jsonl",
+  "metrics": {
+    "n": 60,
+    "field_accuracy": 0.9625,
+    "presence_f1": 0.9835164835164836,
+    "strict_f1": 0.9670329670329672,
+    "field_accuracy_by_field": {
+      "인원": 0.95,
+      "예산": 1.0,
+      "장비": 0.9,
+      "일정": 1.0
+    },
+    "matrix": {
+      "있음": {
+        "있음": 179,
+        "없음": 6
+      },
+      "없음": {
+        "있음": 0,
+        "없음": 55
+      }
+    }
+  }
+}

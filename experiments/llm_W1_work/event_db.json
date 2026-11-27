@@ -1,0 +1,31 @@
+{
+  "equipment": {
+    "무선 마이크": {"total": 8, "available": 5, "note": "배터리 충전 완료 상태"},
+    "음향 믹서": {"total": 2, "available": 1, "note": "1세트는 12월 중순까지 외부 대여 중"},
+    "빔프로젝터": {"total": 3, "available": 3, "note": "해상도 1920x1080"},
+    "VR 기기": {"total": 6, "available": 6, "note": "헤드셋과 컨트롤러 포함"},
+    "무대 조명 세트": {"total": 2, "available": 1, "note": "1세트는 점검 중"}
+  },
+  "venues": {
+    "대강당": {
+      "capacity": 300,
+      "booked_dates": ["2026-12-05"],
+      "note": "12월 5일은 사내 행사로 예약되어 있습니다"
+    },
+    "야외 광장": {
+      "capacity": 500,
+      "booked_dates": ["2026-12-12"],
+      "note": "우천 시 실내 대체 장소 없음"
+    },
+    "소극장": {
+      "capacity": 80,
+      "booked_dates": [],
+      "note": "무대 조명 세트를 함께 사용"
+    },
+    "실내 체육관": {
+      "capacity": 200,
+      "booked_dates": ["2026-12-05", "2026-12-06"],
+      "note": "12월 5일과 6일은 전체 예약되어 있습니다"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "20261126-141803_s_v8_scoring_eval",
+  "date": "2026-11-26",
+  "time": "14:18:03",
+  "name": "s_v8_scoring_eval",
+  "changes": "승인 결정 반영: 목적(모임 제외), 펜션 신호 제외, sc-039 정답 1",
+  "module": "llm_scoring_plan_v8",
+  "prompt_sha": "4e906bb7",
+  "data": "scoring_eval.jsonl",
+  "metrics": {
+    "n": 60,
+    "unknown": 0,
+    "f1_macro": 0.949946605644546,
+    "계획완성도": {
+      "accuracy": 0.9833333333333333,
+      "macro_f1": 0.9632850241545894
+    },
+    "운영위험": {
+      "accuracy": 0.95,
+      "macro_f1": 0.9366081871345028
+    }
+  }
+}

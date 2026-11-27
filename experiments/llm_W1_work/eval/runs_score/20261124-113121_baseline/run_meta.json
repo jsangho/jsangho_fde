@@ -1,0 +1,23 @@
+{
+  "run_id": "20261124-113121_baseline",
+  "date": "2026-11-24",
+  "time": "11:31:21",
+  "name": "baseline",
+  "changes": "채점 베이스라인: 기준 없이 두 점수만 요청 (v1)",
+  "module": "llm_scoring_plan_v1",
+  "prompt_sha": "14a50578",
+  "data": "scoring_eval.jsonl",
+  "metrics": {
+    "n": 60,
+    "unknown": 0,
+    "f1_macro": 0.23223905723905724,
+    "계획완성도": {
+      "accuracy": 0.23333333333333334,
+      "macro_f1": 0.2792929292929293
+    },
+    "운영위험": {
+      "accuracy": 0.23333333333333334,
+      "macro_f1": 0.1851851851851852
+    }
+  }
+}

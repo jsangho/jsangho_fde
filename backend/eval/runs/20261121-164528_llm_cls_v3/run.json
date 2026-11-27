@@ -1,0 +1,13 @@
+{
+  "run_id": "20261121-164528_llm_cls_v3",
+  "date": "2026-11-21 16:45:28",
+  "name": "llm_cls_v3",
+  "changes": "실험 3: llm_cls_v2 대비 프롬프트 완화. 빈값은 문제와 요청이 모두 없을 때만, 기타 범위에 IT 범위 밖 문의 포함, 두 라벨이 그럴듯하면 주된 요청 기준으로 선택, 권한형 단서 인정",
+  "model": "claude-haiku-5-5",
+  "prompt_hash": "999fcb2b2f6c",
+  "data_file": "/home/sangho/fde/it_web/eval/classify_eval.jsonl",
+  "limit": null,
+  "workers": 5,
+  "classifier": "v3",
+  "classifier_desc": "llm_cls_v3.py 완화 프롬프트 (빈값 축소, 기타 범위 확대), 질문 원문 그대로, 태그 파싱"
+}

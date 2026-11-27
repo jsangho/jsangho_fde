@@ -1,0 +1,37 @@
+{
+  "source_run": "20261125-100610_haiku_cls_v2_187",
+  "date": "2026-11-25",
+  "time": "10:13:56",
+  "name": "haiku_cls_v2_187-rescored",
+  "changes": "파서 개선: 결론 문장 우선, API 재호출 없음",
+  "module": "llm_cls_v2",
+  "prompt_sha": "f6b538dc",
+  "accuracy_before": 1.0,
+  "metrics": {
+    "n": 187,
+    "correct": 187,
+    "unknown": 0,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_class": {
+      "공연": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 64
+      },
+      "체험": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 70
+      },
+      "판매": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 53
+      }
+    }
+  }
+}

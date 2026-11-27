@@ -1,0 +1,37 @@
+{
+  "run_id": "20261126-163106_dev_llm_cls_v3_cls_contested30",
+  "date": "2026-11-26",
+  "time": "16:31:06",
+  "name": "dev_llm_cls_v3_cls_contested30",
+  "changes": "v2 vs v3 개발 세트 비교: llm_cls_v3 / cls_contested30",
+  "module": "llm_cls_v3",
+  "prompt_sha": "91b16c71",
+  "data": "cls_contested30.jsonl",
+  "metrics": {
+    "n": 30,
+    "correct": 13,
+    "unknown": 0,
+    "accuracy": 0.43333333333333335,
+    "macro_f1": 0.4187719298245614,
+    "per_class": {
+      "공연": {
+        "precision": 0.8571428571428571,
+        "recall": 0.3333333333333333,
+        "f1": 0.48,
+        "support": 18
+      },
+      "체험": {
+        "precision": 0.18181818181818182,
+        "recall": 0.4,
+        "f1": 0.25000000000000006,
+        "support": 5
+      },
+      "판매": {
+        "precision": 0.4166666666666667,
+        "recall": 0.7142857142857143,
+        "f1": 0.5263157894736842,
+        "support": 7
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "run_id": "20261125-172647_blind64_ext_v7",
+  "date": "2026-11-25",
+  "time": "17:26:47",
+  "name": "blind64_ext_v7",
+  "changes": "v7: 주체·동사 무관 물품=장비, 판매 물품과 나눠 줌 제외 명확화. 같은 64건",
+  "module": "llm_extract_v7",
+  "prompt_sha": "6c14cdee",
+  "data": "extract_blind64.jsonl",
+  "metrics": {
+    "n": 64,
+    "field_accuracy": 0.9453125,
+    "presence_f1": 0.9746192893401014,
+    "strict_f1": 0.9543147208121827,
+    "field_accuracy_by_field": {
+      "인원": 0.96875,
+      "예산": 1.0,
+      "장비": 0.8125,
+      "일정": 1.0
+    },
+    "matrix": {
+      "있음": {
+        "있음": 192,
+        "없음": 9
+      },
+      "없음": {
+        "있음": 1,
+        "없음": 54
+      }
+    }
+  }
+}

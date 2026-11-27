@@ -1,0 +1,23 @@
+{
+  "run_id": "20261126-142648_s_v9_scoring_eval_r3",
+  "date": "2026-11-26",
+  "time": "14:26:48",
+  "name": "s_v9_scoring_eval_r3",
+  "changes": "기준 세트 v9 반복 3/3 (안정성)",
+  "module": "llm_scoring_plan_v9",
+  "prompt_sha": "8380caa0",
+  "data": "scoring_eval.jsonl",
+  "metrics": {
+    "n": 60,
+    "unknown": 0,
+    "f1_macro": 0.9496699080032414,
+    "계획완성도": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "운영위험": {
+      "accuracy": 0.9166666666666666,
+      "macro_f1": 0.8993398160064827
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "run_id": "20261124-110241_v2",
+  "date": "2026-11-24",
+  "time": "11:02:41",
+  "name": "v2",
+  "changes": "v2: 마크다운 섹션 구조, 항목 정의, 원문만 사용, 근거 인용, 없음 처리 규칙 (Grounding·Abstention)",
+  "module": "llm_extract_v2",
+  "prompt_sha": "9a705746",
+  "data": "extract_eval.jsonl",
+  "metrics": {
+    "n": 100,
+    "field_accuracy": 0.8425,
+    "presence_f1": 0.8436724565756824,
+    "strict_f1": 0.8436724565756824,
+    "field_accuracy_by_field": {
+      "인원": 0.76,
+      "예산": 0.94,
+      "장비": 0.84,
+      "일정": 0.83
+    },
+    "matrix": {
+      "있음": {
+        "있음": 170,
+        "없음": 61
+      },
+      "없음": {
+        "있음": 2,
+        "없음": 167
+      }
+    }
+  }
+}

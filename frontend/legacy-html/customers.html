@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고객 관리 · 행사 콜 데스크</title>
+<style>
+:root {
+  --ink: #101820; --bg: #eceef1; --surface: #ffffff; --fg: #15202b; --muted: #5a6573;
+  --line: #d3d9e0; --line-strong: #aab4c0; --spot: #f0b429; --err: #b42318; --ok: #1d7f5a;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; color: inherit; }
+button { padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 4px; background: transparent; cursor: pointer; }
+button:hover { border-color: var(--fg); }
+button.primary { background: var(--spot); border-color: var(--spot); color: var(--ink); font-weight: 700; }
+input, textarea { width: 100%; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px; padding: 7px 10px; }
+textarea { min-height: 70px; resize: vertical; }
+a { color: var(--fg); }
+.topbar { background: var(--ink); height: 52px; display: flex; align-items: center; padding: 0 20px; gap: 22px; }
+.topbar a { color: #eef2f6; text-decoration: none; font-size: 13px; }
+.topbar .brand { font-weight: 700; font-size: 15px; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1120px; margin: 0 auto; padding: 26px 24px 56px; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+.lede { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+.msg { font-size: 13px; min-height: 1.4em; margin: 8px 0 0; }
+.msg.bad { color: var(--err); }
+.msg.ok { color: var(--ok); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; margin-top: 18px; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; font-size: 13px; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; background: var(--bg); }
+td.n { text-align: right; }
+td a { font-weight: 700; text-decoration: none; }
+td a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.panel { background: var(--surface); border: 1px solid var(--line); padding: 16px; display: grid; gap: 10px; }
+.panel label { font-size: 12px; color: var(--muted); display: grid; gap: 4px; }
+.plist a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 13px; }
+.plist a:hover span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.plist .st { color: var(--muted); }
+.empty { color: var(--muted); font-size: 13px; }
+.back { display: inline-block; margin-bottom: 12px; font-size: 13px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* 대시보드와 같은 시각 규칙 (공용 색, 카드, 버튼) */
+body { background: linear-gradient(180deg, #EEF3FA 0%, #F7F9FC 320px); }
+.topbar { background: linear-gradient(90deg, #0B2540 0%, #0F4C5C 100%); height: 58px; box-shadow: 0 2px 10px rgba(11,37,64,.25); }
+.brand { color: #FFFFFF; }
+h1 { color: #0B2540; font-size: 26px; }
+.lede, .sub { color: #5B6B7F; }
+h2 { color: #0B2540; }
+table { border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(11,37,64,.08); }
+th { background: #F5F8FC; color: #0B2540; font-weight: 700; }
+td { border-bottom: 1px solid #E8EEF5; }
+.panel { border: none; border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.08); background: #FFFFFF; }
+.tabs { border: none; border-radius: 10px; box-shadow: 0 4px 12px rgba(11,37,64,.08); }
+.tabs button.on { background: linear-gradient(90deg, #0F766E, #14B8A6); color: #FFFFFF; }
+.msg.ok { color: #0F766E; }
+button { border-radius: 8px; font-weight: 600; }
+button.primary { background: linear-gradient(90deg, #0F766E, #14B8A6); border-color: transparent; color: #FFFFFF; }
+button.primary:hover { border-color: transparent; filter: brightness(1.05); }
+input, select, textarea { border-radius: 8px; }
+</style>
+<link rel="stylesheet" href="/static/theme.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/event">행사 콜 데스크</a>
+  <a href="/event/schedule">일정과 장비</a>
+  <a href="/event/resources">자원 관리</a>
+</header>
+
+<main>
+  <p id="login-needed" class="lede" hidden>먼저 제안 화면에서 로그인해 주세요.</p>
+
+  <!-- 목록 -->
+  <section id="list-view" hidden>
+    <h1>고객 관리</h1>
+    <p class="lede">주최사별로 제안을 묶어 봅니다. 제안 상세 화면에서 고객을 연결할 수 있습니다.</p>
+    <h2 style="font-size:15px;margin:18px 0 8px">가입한 손님 (주최사)</h2>
+    <p class="lede" style="margin:0 0 8px">손님이 가입해 직접 낸 제안을 주최사별로 보여 줍니다. 여기서는 보기만 합니다.</p>
+    <table>
+      <thead><tr><th>주최사</th><th>담당자</th><th>연락처</th><th>승인</th><th class="n">제안</th><th>최근</th></tr></thead>
+      <tbody id="accounts"></tbody>
+    </table>
+    <p id="accounts-none" class="empty" hidden>가입한 손님이 아직 없습니다.</p>
+    <div class="grid2">
+      <div>
+        <table>
+          <thead><tr><th>고객</th><th>연락처</th><th class="n">제안</th><th class="n">확정</th><th>최근</th></tr></thead>
+          <tbody id="customers"></tbody>
+        </table>
+        <p id="none" class="empty" hidden>아직 고객이 없습니다. 오른쪽에서 추가하거나 제안 상세 화면에서 새 고객을 만들 수 있습니다.</p>
+      </div>
+      <div class="panel">
+        <h2>새 고객 추가</h2>
+        <label>고객 이름<input id="n-name" placeholder="예: 문화재단"></label>
+        <label>연락처<input id="n-contact" placeholder="예: 010-1234-5678"></label>
+        <label>이메일<input id="n-email" placeholder="예: contact@example.kr"></label>
+        <label>메모<textarea id="n-note" placeholder="선택"></textarea></label>
+        <div><button class="primary" type="button" id="n-save">고객 추가</button></div>
+        <p class="msg" id="n-msg"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 상세 -->
+  <section id="detail-view" hidden>
+    <a class="back" href="/event/customers">고객 목록으로</a>
+    <h1 id="d-title">고객</h1>
+    <div class="grid2">
+      <div>
+        <h2>제안</h2>
+        <div class="plist" id="d-proposals"></div>
+      </div>
+      <div class="panel">
+        <h2>고객 정보</h2>
+        <label>고객 이름<input id="e-name"></label>
+        <label>연락처<input id="e-contact"></label>
+        <label>이메일<input id="e-email"></label>
+        <label>메모<textarea id="e-note"></textarea></label>
+        <div><button class="primary" type="button" id="e-save">정보 저장</button></div>
+        <p class="msg" id="e-msg"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const token = sessionStorage.getItem("token");
+const params = new URLSearchParams(location.search);
+const customerId = params.get("id");
+
+async function api(path, options = {}) {
+  const res = await fetch(path, { ...options, headers: { "Content-Type": "application/json", "X-Session-Token": token || "" } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.detail || "요청에 실패했습니다."); e.status = res.status; throw e; }
+  return data;
+}
+
+function say(el, text, ok) { el.textContent = text || ""; el.className = "msg " + (ok ? "ok" : "bad"); }
+const day = (ts) => (ts ? new Date(ts * 1000).toLocaleDateString("ko-KR") : "-");
+
+async function loadAccounts() {
+  const acc = await api("/api/customer-accounts");
+  $("#accounts").innerHTML = acc.items.map((r) =>
+    `<tr><td>${esc(r.org_name)}</td><td>${esc(r.contact_name)}</td><td>${esc(r.contact_phone)}</td>` +
+    `<td>${esc({ approved: "승인됨", pending: "대기", rejected: "반려" }[r.status] || r.status)}</td>` +
+    `<td class="n">${r.proposal_count}</td><td>${day(r.last_at)}</td></tr>`).join("");
+  $("#accounts-none").hidden = acc.items.length > 0;
+}
+
+async function loadList() {
+  loadAccounts().catch(() => {});
+  const data = await api("/api/customers");
+  $("#customers").innerHTML = data.items.map((c) =>
+    `<tr><td><a href="/event/customers?id=${c.id}">${esc(c.name)}</a></td><td>${esc(c.contact || "-")}</td>` +
+    `<td class="n">${c.proposal_count}</td><td class="n">${c.confirmed_count}</td><td>${day(c.last_at)}</td></tr>`).join("");
+  $("#none").hidden = data.items.length > 0;
+}
+
+async function loadDetail(id) {
+  const c = await api(`/api/customers/${id}`);
+  $("#d-title").textContent = c.name;
+  $("#e-name").value = c.name;
+  $("#e-contact").value = c.contact;
+  $("#e-email").value = c.email;
+  $("#e-note").value = c.note;
+  $("#d-proposals").innerHTML = c.proposals.length
+    ? c.proposals.map((p) => `<a href="/event/analysis?id=${p.id}"><span>${esc(p.message)}</span><span class="st">${esc(p.status)} · ${esc(p.label || "빈값")}</span></a>`).join("")
+    : '<p class="empty">이 고객과 연결된 제안이 없습니다. 제안 상세 화면에서 고객을 연결하세요.</p>';
+}
+
+$("#n-save").addEventListener("click", async () => {
+  try {
+    const c = await api("/api/customers", { method: "POST", body: JSON.stringify({
+      name: $("#n-name").value, contact: $("#n-contact").value, email: $("#n-email").value, note: $("#n-note").value }) });
+    say($("#n-msg"), `${c.name} 고객을 추가했습니다.`, true);
+    ["#n-name", "#n-contact", "#n-email", "#n-note"].forEach((s) => ($(s).value = ""));
+    await loadList();
+  } catch (e) { say($("#n-msg"), e.message, false); }
+});
+
+$("#e-save").addEventListener("click", async () => {
+  try {
+    await api(`/api/customers/${customerId}`, { method: "PUT", body: JSON.stringify({
+      name: $("#e-name").value, contact: $("#e-contact").value, email: $("#e-email").value, note: $("#e-note").value }) });
+    say($("#e-msg"), "저장했습니다.", true);
+    await loadDetail(customerId);
+  } catch (e) { say($("#e-msg"), e.message, false); }
+});
+
+(async function boot() {
+  if (!token) { $("#login-needed").hidden = false; return; }
+  try {
+    if (customerId) {
+      $("#detail-view").hidden = false;
+      await loadDetail(customerId);
+    } else {
+      $("#list-view").hidden = false;
+      await loadList();
+    }
+  } catch (e) {
+    if (e.status === 401) { $("#login-needed").hidden = false; return; }
+    $("#list-view").hidden = customerId !== null;
+    $("#detail-view").hidden = customerId === null;
+    $("#d-proposals").innerHTML = `<p class="empty">${esc(e.message)}</p>`;
+  }
+})();
+</script>
+</body>
+</html>

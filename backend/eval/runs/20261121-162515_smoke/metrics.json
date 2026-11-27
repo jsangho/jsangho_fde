@@ -1,0 +1,43 @@
+{
+  "accuracy": 1.0,
+  "macro_f1": 0.2,
+  "per_class": {
+    "장애": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 5
+    },
+    "권한": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+    },
+    "사용법": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+    },
+    "기타": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+    },
+    "빈값": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 0
+    }
+  },
+  "hard_accuracy": null,
+  "hard_n": 0,
+  "error_count": 0,
+  "api_error_count": 0,
+  "invalid_count": 0,
+  "n": 5,
+  "prompt_hash": "d9971aa14f9c"
+}

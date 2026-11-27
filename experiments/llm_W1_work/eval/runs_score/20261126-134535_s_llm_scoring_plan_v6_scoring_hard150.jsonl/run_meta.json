@@ -1,0 +1,23 @@
+{
+  "run_id": "20261126-134535_s_llm_scoring_plan_v6_scoring_hard150.jsonl",
+  "date": "2026-11-26",
+  "time": "13:45:35",
+  "name": "s_llm_scoring_plan_v6_scoring_hard150.jsonl",
+  "changes": "0.95 목표 시도: llm_scoring_plan_v6 / scoring_hard150.jsonl",
+  "module": "llm_scoring_plan_v6",
+  "prompt_sha": "64113191",
+  "data": "scoring_hard150.jsonl",
+  "metrics": {
+    "n": 150,
+    "unknown": 0,
+    "f1_macro": 0.9832768741734148,
+    "계획완성도": {
+      "accuracy": 0.98,
+      "macro_f1": 0.9665537483468295
+    },
+    "운영위험": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    }
+  }
+}

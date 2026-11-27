@@ -1,0 +1,32 @@
+{
+  "run_id": "20261125-173301_fresh60b_ext_v7",
+  "date": "2026-11-25",
+  "time": "17:33:01",
+  "name": "fresh60b_ext_v7",
+  "changes": "새 세트 60건(hy). v7 기준선",
+  "module": "llm_extract_v7",
+  "prompt_sha": "6c14cdee",
+  "data": "extract_fresh60b.jsonl",
+  "metrics": {
+    "n": 60,
+    "field_accuracy": 0.9833333333333333,
+    "presence_f1": 0.9918256130790191,
+    "strict_f1": 0.9863760217983651,
+    "field_accuracy_by_field": {
+      "인원": 0.9833333333333333,
+      "예산": 1.0,
+      "장비": 0.95,
+      "일정": 1.0
+    },
+    "matrix": {
+      "있음": {
+        "있음": 182,
+        "없음": 3
+      },
+      "없음": {
+        "있음": 0,
+        "없음": 55
+      }
+    }
+  }
+}

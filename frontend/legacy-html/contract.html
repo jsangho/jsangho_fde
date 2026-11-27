@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>계약서 초안</title>
+<style>
+:root { --ink: #101820; --muted: #5a6573; --line: #c9d0d8; --err: #b42318; --warn: #a86400; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #eceef1; color: var(--ink); font: 14px/1.7 "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+.bar { background: var(--ink); color: #eef2f6; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+.bar a { color: #c9d4df; font-size: 13px; }
+.bar button { padding: 7px 14px; border: 1px solid #c9d4df; border-radius: 4px; background: transparent; color: #eef2f6; cursor: pointer; font: inherit; }
+.sheet { background: #fff; max-width: 820px; margin: 24px auto; padding: 48px 56px 56px; border: 1px solid var(--line); }
+h1 { font-size: 24px; text-align: center; margin: 0 0 6px; letter-spacing: -0.02em; }
+.sub { text-align: center; color: var(--muted); font-size: 13px; margin: 0 0 22px; }
+h2 { font-size: 15px; margin: 24px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; width: 130px; }
+td.n, th.n { text-align: right; }
+.fill { color: var(--muted); font-style: normal; }
+.warn { border: 1px solid var(--warn); background: #fdf6e7; padding: 10px 12px; font-size: 13px; color: var(--warn); margin-bottom: 14px; }
+.bad { color: var(--err); font-weight: 700; }
+.terms li { margin-bottom: 6px; }
+.sign { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; }
+.sign div { border-top: 1px solid var(--ink); padding-top: 8px; font-size: 13px; min-height: 120px; }
+.msg { text-align: center; padding: 60px 20px; color: var(--muted); }
+@media print {
+  body { background: #fff; }
+  .bar { display: none; }
+  .sheet { border: 0; margin: 0; padding: 0; max-width: none; }
+  @page { margin: 18mm; }
+}
+
+/* 대시보드와 같은 시각 규칙 (인쇄 문서 형태는 유지) */
+body { background: linear-gradient(180deg, #EEF3FA 0%, #F7F9FC 320px); }
+.bar { background: linear-gradient(90deg, #0B2540 0%, #0F4C5C 100%); height: 58px; box-shadow: 0 2px 10px rgba(11,37,64,.25); border-radius: 0; }
+.bar button { border-radius: 8px; }
+.sheet { border: none; border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.10); }
+h1 { color: #0B2540; }
+h2 { color: #0B2540; border-bottom: 2px solid #0F766E; }
+th { background: transparent; color: #5B6B7F; font-weight: 600; }
+td { border-bottom: 1px solid #E8EEF5; }
+.warn { border-radius: 10px; }
+</style>
+<link rel="stylesheet" href="/static/theme.css">
+</head>
+<body>
+<header class="bar">
+  <span>계약서 초안 · 확정된 제안만 만들 수 있습니다</span>
+  <span><button type="button" id="print">인쇄 또는 PDF로 저장</button> <a href="/event/analysis" id="back">검토 분석으로</a></span>
+</header>
+
+<main class="sheet" id="sheet" hidden></main>
+<p class="msg" id="msg">불러오는 중입니다.</p>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const won = (v) => Number(v).toLocaleString("ko-KR") + "원";
+const params = new URLSearchParams(location.search);
+const id = params.get("id");
+const token = sessionStorage.getItem("token");
+$("#back").href = id ? `/event/analysis?id=${id}` : "/event";
+
+function fillOrBlank(v) {
+  return v ? esc(v) : '<span class="fill">[입력 필요]</span>';
+}
+
+function render(c) {
+  const e = c.event;
+  const a = c.amounts;
+  const sample = a.sample_price;
+  const equip = e.equipment.length
+    ? e.equipment.map((x) => `${esc(x.name)} ${x.qty}개${x.date ? " (" + esc(x.date) + ")" : ""}`).join(", ")
+    : '<span class="fill">요청 장비 없음</span>';
+  const lineRows = a.lines.map((l) =>
+    `<tr><td>${esc(l.구분)}</td><td>${esc(l.항목)}</td><td>${esc(l.내용)}</td><td class="n">${l.수량}</td><td class="n">${l.단가 == null ? '<span class="bad">단가 없음</span>' : won(l.단가)}</td><td class="n">${l.금액 == null ? "-" : won(l.금액)}</td></tr>`).join("");
+  const warns = [];
+  if (sample) warns.push("예시 단가로 계산한 금액입니다. 실제 금액이 아니므로 확정 전에 실제 단가로 바꿔야 합니다.");
+  if (a.missing && a.missing.length) warns.push("계약 전 확인: " + a.missing.join(" / "));
+
+  $("#sheet").innerHTML = `
+    ${warns.length ? `<div class="warn">${warns.map(esc).join("<br>")}</div>` : ""}
+    <h1>행사 대행 계약서</h1>
+    <p class="sub">계약서 초안입니다. 법적 효력을 검토받은 양식이 아니므로, 발송이나 서명 전에 확인하세요.</p>
+
+    <h2>1. 당사자</h2>
+    <table>
+      <tr><th>갑 (주최)</th><td>${c.customer ? esc(c.customer.name) : '<span class="fill">[주최 기관명 입력]</span>'}</td></tr>
+      <tr><th>갑 연락처</th><td>${c.customer ? esc(c.customer.contact || "") + " " + esc(c.customer.email || "") : '<span class="fill">[입력 필요]</span>'}</td></tr>
+      <tr><th>을 (대행)</th><td><span class="fill">[대행사 명칭 입력]</span></td></tr>
+      <tr><th>을 담당자</th><td><span class="fill">[담당자 이름과 연락처 입력]</span></td></tr>
+    </table>
+
+    <h2>2. 행사 개요</h2>
+    <table>
+      <tr><th>행사 유형</th><td>${esc(e.purpose)}</td></tr>
+      <tr><th>일시</th><td>${fillOrBlank(e.date || e.schedule)}</td></tr>
+      <tr><th>장소</th><td>${fillOrBlank(e.venue)}</td></tr>
+      <tr><th>참가 인원</th><td>${fillOrBlank(e.people)}</td></tr>
+      <tr><th>필요 장비</th><td>${equip}</td></tr>
+      <tr><th>제안 내용</th><td>${esc(e.message)}</td></tr>
+    </table>
+
+    <h2>3. 계약 금액</h2>
+    <table>
+      <tr><th class="n" style="width:auto">구분</th><th>항목</th><th>내용</th><th class="n">수량</th><th class="n">단가</th><th class="n">금액</th></tr>
+      ${lineRows || '<tr><td colspan="6">계약 항목이 없습니다.</td></tr>'}
+    </table>
+    <table style="margin-top:10px">
+      <tr><th>소계</th><td class="n">${won(a.subtotal)}</td></tr>
+      <tr><th>할인 (${Number(a.discount_percent)}%)</th><td class="n">-${won(a.discount)}</td></tr>
+      <tr><th>공급가액</th><td class="n">${won(a.supply)}</td></tr>
+      <tr><th>부가세 (${Number(a.vat_percent)}%)</th><td class="n">${won(a.vat)}</td></tr>
+      <tr><th>계약 금액 (부가세 포함)</th><td class="n"><b>${won(a.total)}</b></td></tr>
+    </table>
+
+    <h2>4. 대금 지급과 취소</h2>
+    <ol class="terms">
+      <li>대금 지급 조건: <span class="fill">[입력 필요, 예: 계약 시 50%, 행사 전 50%]</span></li>
+      <li>계좌: <span class="fill">[입력 필요]</span></li>
+      <li>취소와 변경: <span class="fill">[입력 필요, 취소 시점별 위약금 기준]</span></li>
+      <li>장소와 장비는 확정 시점에 예약 장부에 기록되며, 이 계약 기간 동안 다른 제안에 쓰이지 않습니다.</li>
+    </ol>
+
+    <h2>5. 서명</h2>
+    <div class="sign">
+      <div>갑 (주최)<br>기관명: ${c.customer ? esc(c.customer.name) : ""}<br>서명 · 날짜</div>
+      <div>을 (대행)<br>기관명: <span class="fill">[입력]</span><br>서명 · 날짜</div>
+    </div>`;
+  $("#msg").hidden = true;
+  $("#sheet").hidden = false;
+}
+
+(async function boot() {
+  if (!token) { $("#msg").textContent = "먼저 제안 화면에서 로그인해 주세요."; return; }
+  if (!id) { $("#msg").textContent = "제안 번호가 없습니다. 검토 분석 화면에서 여세요."; return; }
+  try {
+    const res = await fetch(`/api/proposals/${id}/contract`, { headers: { "X-Session-Token": token } });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { $("#msg").textContent = data.detail || "계약서를 만들지 못했습니다."; return; }
+    render(data);
+  } catch (e) { $("#msg").textContent = "계약서를 불러오지 못했습니다."; }
+})();
+
+$("#print").addEventListener("click", () => window.print());
+</script>
+</body>
+</html>

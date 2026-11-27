@@ -1,0 +1,53 @@
+{
+  "n": 40,
+  "fields": {
+    "asset_id": {
+      "counts": {
+        "정답": 40,
+        "오답": 0,
+        "환각": 0,
+        "누락": 0
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "os": {
+      "counts": {
+        "정답": 40,
+        "오답": 0,
+        "환각": 0,
+        "누락": 0
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "symptom": {
+      "counts": {
+        "정답": 38,
+        "오답": 1,
+        "환각": 0,
+        "누락": 1
+      },
+      "accuracy": 0.95,
+      "precision": 0.972972972972973,
+      "recall": 0.9473684210526315,
+      "f1": 0.9599999999999999
+    }
+  },
+  "accuracy": 0.9833333333333334,
+  "macro_f1": 0.9866666666666667,
+  "full_match_acc": 0.95,
+  "hard_n": 7,
+  "hard_full_match_acc": 1.0,
+  "hallucination_count": 0,
+  "hallucination_by_field": {
+    "asset_id": 0,
+    "os": 0,
+    "symptom": 0
+  },
+  "error_count": 0
+}

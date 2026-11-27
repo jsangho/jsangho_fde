@@ -1,0 +1,39 @@
+:root { --ink: #101820; --muted: #5a6573; --line: #c9d0d8; --err: #b42318; --warn: #a86400; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #eceef1; color: var(--ink); font: 14px/1.7 "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+.bar { background: var(--ink); color: #eef2f6; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+.bar a { color: #c9d4df; font-size: 13px; }
+.bar button { padding: 7px 14px; border: 1px solid #c9d4df; border-radius: 4px; background: transparent; color: #eef2f6; cursor: pointer; font: inherit; }
+.sheet { background: #fff; max-width: 820px; margin: 24px auto; padding: 48px 56px 56px; border: 1px solid var(--line); }
+h1 { font-size: 24px; text-align: center; margin: 0 0 6px; letter-spacing: -0.02em; }
+.sub { text-align: center; color: var(--muted); font-size: 13px; margin: 0 0 22px; }
+h2 { font-size: 15px; margin: 24px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 500; width: 130px; }
+td.n, th.n { text-align: right; }
+.fill { color: var(--muted); font-style: normal; }
+.warn { border: 1px solid var(--warn); background: #fdf6e7; padding: 10px 12px; font-size: 13px; color: var(--warn); margin-bottom: 14px; }
+.bad { color: var(--err); font-weight: 700; }
+.terms li { margin-bottom: 6px; }
+.sign { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 36px; }
+.sign div { border-top: 1px solid var(--ink); padding-top: 8px; font-size: 13px; min-height: 120px; }
+.msg { text-align: center; padding: 60px 20px; color: var(--muted); }
+@media print {
+  body { background: #fff; }
+  .bar { display: none; }
+  .sheet { border: 0; margin: 0; padding: 0; max-width: none; }
+  @page { margin: 18mm; }
+}
+
+/* 대시보드와 같은 시각 규칙 (인쇄 문서 형태는 유지) */
+body { background: linear-gradient(180deg, #EEF3FA 0%, #F7F9FC 320px); }
+.bar { background: linear-gradient(90deg, #0B2540 0%, #0F4C5C 100%); height: 58px; box-shadow: 0 2px 10px rgba(11,37,64,.25); border-radius: 0; }
+.bar button { border-radius: 8px; }
+.sheet { border: none; border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.10); }
+h1 { color: #0B2540; }
+h2 { color: #0B2540; border-bottom: 2px solid #0F766E; }
+th { background: transparent; color: #5B6B7F; font-weight: 600; }
+td { border-bottom: 1px solid #E8EEF5; }
+.warn { border-radius: 10px; }

@@ -1,0 +1,23 @@
+{
+  "run_id": "20261126-153252_new300_llm_scoring_plan_v9",
+  "date": "2026-11-26",
+  "time": "15:32:52",
+  "name": "new300_llm_scoring_plan_v9",
+  "changes": "새 300건 최종 평가: 채택 채점 v9",
+  "module": "llm_scoring_plan_v9",
+  "prompt_sha": "8380caa0",
+  "data": "scoring_new300.jsonl",
+  "metrics": {
+    "n": 300,
+    "unknown": 0,
+    "f1_macro": 0.9774539823194931,
+    "계획완성도": {
+      "accuracy": 0.9833333333333333,
+      "macro_f1": 0.9656930832305662
+    },
+    "운영위험": {
+      "accuracy": 0.99,
+      "macro_f1": 0.98921488140842
+    }
+  }
+}

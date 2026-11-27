@@ -1,0 +1,32 @@
+{
+  "run_id": "20261124-122940_perf-ext-json",
+  "date": "2026-11-24",
+  "time": "12:29:40",
+  "name": "perf-ext-json",
+  "changes": "성능 비교: Structured Outputs(JSON Schema), 기본 effort",
+  "module": "llm_extract_v4_json",
+  "prompt_sha": "65ddc58e",
+  "data": "extract_eval.jsonl",
+  "metrics": {
+    "n": 139,
+    "field_accuracy": 0.9838129496402878,
+    "presence_f1": 0.9849246231155778,
+    "strict_f1": 0.9849246231155778,
+    "field_accuracy_by_field": {
+      "인원": 1.0,
+      "예산": 0.9928057553956835,
+      "장비": 0.9640287769784173,
+      "일정": 0.9784172661870504
+    },
+    "matrix": {
+      "있음": {
+        "있음": 294,
+        "없음": 4
+      },
+      "없음": {
+        "있음": 5,
+        "없음": 253
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "20261126-140506_v7_smoke",
+  "date": "2026-11-26",
+  "time": "14:05:06",
+  "name": "v7_smoke",
+  "changes": "",
+  "module": "llm_scoring_plan_v7",
+  "prompt_sha": "f4fd90ab",
+  "data": "scoring_eval.jsonl",
+  "metrics": {
+    "n": 2,
+    "unknown": 0,
+    "f1_macro": 0.3333333333333333,
+    "계획완성도": {
+      "accuracy": 1.0,
+      "macro_f1": 0.3333333333333333
+    },
+    "운영위험": {
+      "accuracy": 1.0,
+      "macro_f1": 0.3333333333333333
+    }
+  }
+}

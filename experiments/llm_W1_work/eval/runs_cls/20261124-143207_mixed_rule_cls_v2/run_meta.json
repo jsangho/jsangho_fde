@@ -1,0 +1,37 @@
+{
+  "run_id": "20261124-143207_mixed_rule_cls_v2",
+  "date": "2026-11-24",
+  "time": "14:32:07",
+  "name": "mixed_rule_cls_v2",
+  "changes": "혼합 문항 정답 규칙(요청 대상 기준) 적용 새 세트 202문항",
+  "module": "llm_cls_v2",
+  "prompt_sha": "f6b538dc",
+  "data": "cls_mixed_rule.jsonl",
+  "metrics": {
+    "n": 202,
+    "correct": 197,
+    "unknown": 0,
+    "accuracy": 0.9752475247524752,
+    "macro_f1": 0.9751450495976043,
+    "per_class": {
+      "공연": {
+        "precision": 1.0,
+        "recall": 0.9402985074626866,
+        "f1": 0.9692307692307692,
+        "support": 67
+      },
+      "체험": {
+        "precision": 0.9855072463768116,
+        "recall": 1.0,
+        "f1": 0.9927007299270074,
+        "support": 68
+      },
+      "판매": {
+        "precision": 0.9428571428571428,
+        "recall": 0.9850746268656716,
+        "f1": 0.9635036496350364,
+        "support": 67
+      }
+    }
+  }
+}

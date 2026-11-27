@@ -1,0 +1,15 @@
+{
+  "run_id": "20261121-171926_smoke",
+  "date": "2026-11-21 17:19:26",
+  "name": "smoke",
+  "changes": "smoke test (judge max_tokens 50 -> 1024 수정 후 재실행)",
+  "extractor": "v1",
+  "model": "claude-haiku-5-5",
+  "prompt_hash": "d0edbc2ae054",
+  "classifier_prompt_hash": null,
+  "data_file": "/home/sangho/fde/it_web/eval/extract_eval.jsonl",
+  "limit": 5,
+  "judge_used": true,
+  "judge_model": "claude-haiku-5-5",
+  "rescored_from": null
+}

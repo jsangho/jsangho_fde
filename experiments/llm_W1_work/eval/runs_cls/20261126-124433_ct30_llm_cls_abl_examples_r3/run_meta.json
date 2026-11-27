@@ -1,0 +1,37 @@
+{
+  "run_id": "20261126-124433_ct30_llm_cls_abl_examples_r3",
+  "date": "2026-11-26",
+  "time": "12:44:33",
+  "name": "ct30_llm_cls_abl_examples_r3",
+  "changes": "쟁점 문항 30건(allowed 기준 측정), 반복 $r/3: llm_cls_abl_examples",
+  "module": "llm_cls_abl_examples",
+  "prompt_sha": "69636323",
+  "data": "cls_contested30.jsonl",
+  "metrics": {
+    "n": 30,
+    "correct": 20,
+    "unknown": 0,
+    "accuracy": 0.6666666666666666,
+    "macro_f1": 0.6250678831323992,
+    "per_class": {
+      "공연": {
+        "precision": 0.9230769230769231,
+        "recall": 0.6666666666666666,
+        "f1": 0.7741935483870968,
+        "support": 18
+      },
+      "체험": {
+        "precision": 0.5,
+        "recall": 0.6,
+        "f1": 0.5454545454545454,
+        "support": 5
+      },
+      "판매": {
+        "precision": 0.45454545454545453,
+        "recall": 0.7142857142857143,
+        "f1": 0.5555555555555556,
+        "support": 7
+      }
+    }
+  }
+}

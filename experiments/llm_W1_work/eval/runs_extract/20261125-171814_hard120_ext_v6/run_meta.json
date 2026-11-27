@@ -1,0 +1,32 @@
+{
+  "run_id": "20261125-171814_hard120_ext_v6",
+  "date": "2026-11-25",
+  "time": "17:18:14",
+  "name": "hard120_ext_v6",
+  "changes": "v6 회귀 확인: hard120 120건",
+  "module": "llm_extract_v6",
+  "prompt_sha": "cef615dd",
+  "data": "extract_hard120.jsonl",
+  "metrics": {
+    "n": 120,
+    "field_accuracy": 0.9583333333333334,
+    "presence_f1": 0.9774436090225564,
+    "strict_f1": 0.9624060150375939,
+    "field_accuracy_by_field": {
+      "인원": 0.95,
+      "예산": 1.0,
+      "장비": 0.925,
+      "일정": 0.9583333333333334
+    },
+    "matrix": {
+      "있음": {
+        "있음": 325,
+        "없음": 8
+      },
+      "없음": {
+        "있음": 7,
+        "없음": 140
+      }
+    }
+  }
+}

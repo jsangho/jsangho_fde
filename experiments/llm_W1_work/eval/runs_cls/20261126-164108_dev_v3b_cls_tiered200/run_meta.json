@@ -1,0 +1,37 @@
+{
+  "run_id": "20261126-164108_dev_v3b_cls_tiered200",
+  "date": "2026-11-26",
+  "time": "16:41:08",
+  "name": "dev_v3b_cls_tiered200",
+  "changes": "v3 규칙 5 수정안 개발 세트 비교: cls_tiered200",
+  "module": "llm_cls_v3",
+  "prompt_sha": "b91b0b7b",
+  "data": "cls_tiered200.jsonl",
+  "metrics": {
+    "n": 187,
+    "correct": 184,
+    "unknown": 0,
+    "accuracy": 0.983957219251337,
+    "macro_f1": 0.985006993006993,
+    "per_class": {
+      "공연": {
+        "precision": 1.0,
+        "recall": 0.953125,
+        "f1": 0.976,
+        "support": 64
+      },
+      "체험": {
+        "precision": 0.958904109589041,
+        "recall": 1.0,
+        "f1": 0.9790209790209791,
+        "support": 70
+      },
+      "판매": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 53
+      }
+    }
+  }
+}

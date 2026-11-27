@@ -1,0 +1,32 @@
+{
+  "source_run": "20261125-165302_hard120_ext_v5",
+  "date": "2026-11-25",
+  "time": "17:09:04",
+  "name": "hard120_ext_v5-rescored",
+  "changes": "정답·채점 규칙 반영 재채점, API 재호출 없음",
+  "module": "llm_extract_v5",
+  "prompt_sha": "6e4c4faf",
+  "accuracy_before": 0.925,
+  "metrics": {
+    "n": 120,
+    "field_accuracy": 0.925,
+    "presence_f1": 0.963076923076923,
+    "strict_f1": 0.9261538461538461,
+    "field_accuracy_by_field": {
+      "인원": 0.9333333333333333,
+      "예산": 1.0,
+      "장비": 0.7916666666666666,
+      "일정": 0.975
+    },
+    "matrix": {
+      "있음": {
+        "있음": 313,
+        "없음": 20
+      },
+      "없음": {
+        "있음": 4,
+        "없음": 143
+      }
+    }
+  }
+}

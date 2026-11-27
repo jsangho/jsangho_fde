@@ -1,0 +1,32 @@
+{
+  "source_run": "20261124-112318_ho-v4",
+  "date": "2026-11-24",
+  "time": "14:27:46",
+  "name": "ho-v4-rescored",
+  "changes": "채점 규칙 개선 재채점, API 재호출 없음",
+  "module": "llm_extract_v4",
+  "prompt_sha": "65ddc58e",
+  "accuracy_before": 0.99375,
+  "metrics": {
+    "n": 40,
+    "field_accuracy": 0.99375,
+    "presence_f1": 0.9947089947089947,
+    "strict_f1": 0.9947089947089947,
+    "field_accuracy_by_field": {
+      "인원": 1.0,
+      "예산": 1.0,
+      "장비": 0.975,
+      "일정": 1.0
+    },
+    "matrix": {
+      "있음": {
+        "있음": 94,
+        "없음": 0
+      },
+      "없음": {
+        "있음": 1,
+        "없음": 65
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "20261126-150706_fill_llm_scoring_plan_v9_scoring_tiered200",
+  "date": "2026-11-26",
+  "time": "15:07:06",
+  "name": "fill_llm_scoring_plan_v9_scoring_tiered200",
+  "changes": "요약 빈칸 채우기 (채점 llm_scoring_plan_v9 / scoring_tiered200.jsonl)",
+  "module": "llm_scoring_plan_v9",
+  "prompt_sha": "8380caa0",
+  "data": "scoring_tiered200.jsonl",
+  "metrics": {
+    "n": 200,
+    "unknown": 0,
+    "f1_macro": 1.0,
+    "계획완성도": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "운영위험": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    }
+  }
+}

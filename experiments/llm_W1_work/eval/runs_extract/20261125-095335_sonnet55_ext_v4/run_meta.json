@@ -1,0 +1,32 @@
+{
+  "run_id": "20261125-095335_sonnet55_ext_v4",
+  "date": "2026-11-25",
+  "time": "09:53:35",
+  "name": "sonnet55_ext_v4",
+  "changes": "모델 claude-sonnet-5-5 (비교: 20261124-142302는 haiku-5-5)",
+  "module": "llm_extract_v4",
+  "prompt_sha": "65ddc58e",
+  "data": "extract_tiered200.jsonl",
+  "metrics": {
+    "n": 200,
+    "field_accuracy": 0.99125,
+    "presence_f1": 1.0,
+    "strict_f1": 0.9902642559109874,
+    "field_accuracy_by_field": {
+      "인원": 1.0,
+      "예산": 1.0,
+      "장비": 0.965,
+      "일정": 1.0
+    },
+    "matrix": {
+      "있음": {
+        "있음": 719,
+        "없음": 0
+      },
+      "없음": {
+        "있음": 0,
+        "없음": 81
+      }
+    }
+  }
+}

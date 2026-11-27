@@ -1,0 +1,23 @@
+{
+  "run_id": "20261126-142242_s_v9_scoring_eval",
+  "date": "2026-11-26",
+  "time": "14:22:42",
+  "name": "s_v9_scoring_eval",
+  "changes": "기준 세트 0.95: v9 (항목별 확인 절차 명시, 루브릭 기준 불변)",
+  "module": "llm_scoring_plan_v9",
+  "prompt_sha": "8380caa0",
+  "data": "scoring_eval.jsonl",
+  "metrics": {
+    "n": 60,
+    "unknown": 0,
+    "f1_macro": 0.9579214842372736,
+    "계획완성도": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0
+    },
+    "운영위험": {
+      "accuracy": 0.9333333333333333,
+      "macro_f1": 0.9158429684745474
+    }
+  }
+}

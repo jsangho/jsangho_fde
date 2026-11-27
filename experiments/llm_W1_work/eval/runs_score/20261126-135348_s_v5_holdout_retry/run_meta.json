@@ -1,0 +1,23 @@
+{
+  "run_id": "20261126-135348_s_v5_holdout_retry",
+  "date": "2026-11-26",
+  "time": "13:53:48",
+  "name": "s_v5_holdout_retry",
+  "changes": "0.95 목표 비교: v5 검증 세트 재실행 (429 오류)",
+  "module": "llm_scoring_plan_v5",
+  "prompt_sha": "86676476",
+  "data": "scoring_holdout150.jsonl",
+  "metrics": {
+    "n": 150,
+    "unknown": 0,
+    "f1_macro": 0.9296033073799985,
+    "계획완성도": {
+      "accuracy": 0.9666666666666667,
+      "macro_f1": 0.9194891991884472
+    },
+    "운영위험": {
+      "accuracy": 0.94,
+      "macro_f1": 0.9397174155715499
+    }
+  }
+}

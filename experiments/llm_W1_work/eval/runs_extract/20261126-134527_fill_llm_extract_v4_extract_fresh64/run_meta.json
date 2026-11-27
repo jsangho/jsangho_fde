@@ -1,0 +1,32 @@
+{
+  "run_id": "20261126-134527_fill_llm_extract_v4_extract_fresh64",
+  "date": "2026-11-26",
+  "time": "13:45:27",
+  "name": "fill_llm_extract_v4_extract_fresh64",
+  "changes": "요약 빈칸 채우기: llm_extract_v4 / extract_fresh64.jsonl",
+  "module": "llm_extract_v4",
+  "prompt_sha": "65ddc58e",
+  "data": "extract_fresh64.jsonl",
+  "metrics": {
+    "n": 64,
+    "field_accuracy": 0.859375,
+    "presence_f1": 0.9041095890410958,
+    "strict_f1": 0.8986301369863015,
+    "field_accuracy_by_field": {
+      "인원": 0.984375,
+      "예산": 1.0,
+      "장비": 0.453125,
+      "일정": 1.0
+    },
+    "matrix": {
+      "있음": {
+        "있음": 165,
+        "없음": 33
+      },
+      "없음": {
+        "있음": 2,
+        "없음": 56
+      }
+    }
+  }
+}

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자원 관리 · 행사 콜 데스크</title>
+<style>
+:root {
+  --ink: #101820; --bg: #eceef1; --surface: #ffffff; --fg: #15202b; --muted: #5a6573;
+  --line: #d3d9e0; --line-strong: #aab4c0; --spot: #f0b429; --err: #b42318; --ok: #1d7f5a;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; color: inherit; }
+button { padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 4px; background: transparent; cursor: pointer; }
+button:hover { border-color: var(--fg); }
+button.primary { background: var(--spot); border-color: var(--spot); color: var(--ink); font-weight: 700; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+input, textarea { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px; padding: 6px 9px; width: 100%; }
+input.num { width: 96px; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--spot); outline-offset: 2px; }
+.topbar { background: var(--ink); height: 52px; display: flex; align-items: center; padding: 0 20px; gap: 22px; }
+.topbar a { color: #eef2f6; text-decoration: none; font-size: 13px; }
+.topbar .brand { font-weight: 700; font-size: 15px; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1120px; margin: 0 auto; padding: 26px 24px 56px; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+.lede { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+h2 { font-size: 16px; margin: 30px 0 4px; }
+.sub { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13px; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; background: var(--bg); }
+td.n { text-align: right; }
+td .name { font-weight: 700; font-size: 14px; }
+.row-actions { white-space: nowrap; }
+.add { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; align-items: end; background: var(--surface); border: 1px solid var(--line); padding: 12px; margin-top: 10px; }
+.add label { font-size: 12px; color: var(--muted); display: grid; gap: 4px; }
+.msg { font-size: 13px; min-height: 1.4em; margin: 8px 0 0; }
+.msg.bad { color: var(--err); }
+.msg.ok { color: var(--ok); }
+.hint { font-size: 12px; color: var(--muted); }
+.tbl-wrap { overflow-x: auto; border: 1px solid var(--line); }
+tfoot td { background: var(--bg); border-bottom: 0; padding: 10px; vertical-align: middle; }
+tfoot input { width: 100%; }
+tfoot .hint { font-size: 12px; color: var(--muted); }
+td input { min-width: 0; }
+.chip { display: inline-block; font-size: 11px; padding: 1px 7px; border: 1px solid var(--warn); color: var(--warn); border-radius: 999px; vertical-align: middle; }
+@media (max-width: 800px) { main { padding: 18px 14px 40px; } }
+
+/* 대시보드와 같은 시각 규칙 (공용 색, 카드, 버튼) */
+body { background: linear-gradient(180deg, #EEF3FA 0%, #F7F9FC 320px); }
+.topbar { background: linear-gradient(90deg, #0B2540 0%, #0F4C5C 100%); height: 58px; box-shadow: 0 2px 10px rgba(11,37,64,.25); }
+.brand { color: #FFFFFF; }
+h1 { color: #0B2540; font-size: 26px; }
+.lede, .sub { color: #5B6B7F; }
+h2 { color: #0B2540; }
+table { border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(11,37,64,.08); }
+th { background: #F5F8FC; color: #0B2540; font-weight: 700; }
+td { border-bottom: 1px solid #E8EEF5; }
+.panel { border: none; border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.08); background: #FFFFFF; }
+.tabs { border: none; border-radius: 10px; box-shadow: 0 4px 12px rgba(11,37,64,.08); }
+.tabs button.on { background: linear-gradient(90deg, #0F766E, #14B8A6); color: #FFFFFF; }
+.msg.ok { color: #0F766E; }
+button { border-radius: 8px; font-weight: 600; }
+button.primary { background: linear-gradient(90deg, #0F766E, #14B8A6); border-color: transparent; color: #FFFFFF; }
+button.primary:hover { border-color: transparent; filter: brightness(1.05); }
+input, select, textarea { border-radius: 8px; }
+</style>
+<link rel="stylesheet" href="/static/theme.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/event">행사 콜 데스크</a>
+  <a href="/event/schedule">일정과 장비</a>
+  <a href="/event/analysis">검토 분석</a>
+</header>
+
+<main>
+  <div>
+    <h1>자원 관리</h1>
+    <p class="lede">장소와 장비의 기준 정보와 단가를 고칩니다. 단가가 비어 있으면 견적 초안에서 금액을 계산하지 않고 목록에 적습니다. 값을 바꾸고 행의 저장을 누르면 바로 반영됩니다. 사내 예약은 확정 제안과 별도로 막아 두는 날짜입니다.</p>
+  </div>
+  <p id="login-needed" class="lede" hidden>먼저 제안 화면에서 로그인해 주세요.</p>
+  <p class="msg" id="global"></p>
+
+  <div id="body" hidden>
+    <h2>장소</h2>
+    <p class="sub">수용 인원과 사내 예약 날짜(쉼표로 구분, 예: 2026-12-05, 2026-12-06)를 관리합니다.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>장소</th><th class="n">수용 인원</th><th>사내 예약 날짜</th><th class="n">대관료 (원/일)</th><th>메모</th><th></th></tr></thead>
+        <tbody id="venues"></tbody>
+        <tfoot>
+          <tr class="addrow">
+            <td><input id="va-name" placeholder="새 장소 이름, 예: 다목적홀"></td>
+            <td class="n"><input class="num" id="va-capacity" type="number" min="1" placeholder="명"></td>
+            <td class="hint">추가 후 날짜를 입력하세요</td>
+            <td class="n"><input class="num" id="va-price" type="number" min="0" placeholder="미등록"></td>
+            <td><input id="va-note" placeholder="선택"></td>
+            <td><button class="primary" type="button" id="va-save">장소 추가</button></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <h2>장비</h2>
+    <p class="sub">보유 수량과 사용 가능 수량을 관리합니다. 사용 가능 수량에서 확정 제안의 예약을 빼고 남은 수량으로 판정합니다.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>장비</th><th class="n">보유</th><th class="n">사용 가능</th><th class="n">대여료 (원/개/일)</th><th>메모</th><th></th></tr></thead>
+        <tbody id="equipment"></tbody>
+        <tfoot>
+          <tr class="addrow">
+            <td><input id="ea-name" placeholder="새 장비 이름, 예: 블루투스 스피커"></td>
+            <td class="n"><input class="num" id="ea-total" type="number" min="0" placeholder="개"></td>
+            <td class="n"><input class="num" id="ea-available" type="number" min="0" placeholder="개"></td>
+            <td class="n"><input class="num" id="ea-price" type="number" min="0" placeholder="미등록"></td>
+            <td><input id="ea-note" placeholder="선택"></td>
+            <td><button class="primary" type="button" id="ea-save">장비 추가</button></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <h2>견적 설정</h2>
+    <p class="sub">견적 초안의 부가세율입니다. 기본값은 10%이며, 실제 세율에 맞게 바꾸세요.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>항목</th><th class="n">값</th><th></th></tr></thead>
+        <tbody>
+          <tr>
+            <td>부가세율 (%)</td>
+            <td class="n"><input class="num" id="vat" type="number" min="0" max="100" step="0.5"></td>
+            <td><button class="primary" type="button" id="vat-save">부가세 저장</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:10px">장소와 장비는 삭제하지 않습니다. 이미 예약에 쓰인 항목을 지우면 기록이 어긋나기 때문입니다. 필요 없어지면 메모에 적어 두세요.</p>
+  </div>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const token = sessionStorage.getItem("token");
+const enc = encodeURIComponent;
+
+async function api(path, options = {}) {
+  const res = await fetch(path, { ...options, headers: { "Content-Type": "application/json", "X-Session-Token": token || "" } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.detail || "요청에 실패했습니다."); e.status = res.status; throw e; }
+  return data;
+}
+
+function say(text, ok) {
+  const el = $("#global");
+  el.textContent = text || "";
+  el.className = "msg " + (ok ? "ok" : "bad");
+}
+
+function venueRow(name, v) {
+  return `<tr data-name="${esc(name)}">
+    <td><div class="name">${esc(name)}</div></td>
+    <td class="n"><input class="num v-cap" type="number" min="1" value="${esc(v.capacity)}"></td>
+    <td><input class="v-dates" value="${esc((v.booked_dates || []).join(", "))}" placeholder="예: 2026-12-05"></td>
+    <td class="n"><input class="num v-price" type="number" min="0" value="${esc(v.day_price ?? "")}" placeholder="미등록">${v.price_is_sample ? ' <span class="chip sample">예시</span>' : ""}</td>
+    <td><input class="v-note" value="${esc(v.note || "")}"></td>
+    <td class="row-actions"><button type="button" class="v-save">저장</button></td>
+  </tr>`;
+}
+
+function equipRow(name, e) {
+  return `<tr data-name="${esc(name)}">
+    <td><div class="name">${esc(name)}</div></td>
+    <td class="n"><input class="num e-total" type="number" min="0" value="${esc(e.total)}"></td>
+    <td class="n"><input class="num e-avail" type="number" min="0" value="${esc(e.available)}"></td>
+    <td class="n"><input class="num e-price" type="number" min="0" value="${esc(e.unit_price ?? "")}" placeholder="미등록">${e.price_is_sample ? ' <span class="chip sample">예시</span>' : ""}</td>
+    <td><input class="e-note" value="${esc(e.note || "")}"></td>
+    <td class="row-actions"><button type="button" class="e-save">저장</button></td>
+  </tr>`;
+}
+
+async function load() {
+  try {
+    const d = await api("/api/resources");
+    $("#venues").innerHTML = Object.entries(d.venues).map(([n, v]) => venueRow(n, v)).join("");
+    $("#equipment").innerHTML = Object.entries(d.equipment).map(([n, e]) => equipRow(n, e)).join("");
+    const st = await api("/api/settings");
+    $("#vat").value = st.vat_percent;
+    $("#body").hidden = false;
+  } catch (e) {
+    if (e.status === 401) { $("#login-needed").hidden = false; return; }
+    say("자원 정보를 불러오지 못했습니다: " + e.message, false);
+  }
+}
+
+function priceOf(text) {
+  return text.trim() === "" ? null : Number(text);
+}
+
+function parseDates(text) {
+  return text.split(",").map((x) => x.trim()).filter(Boolean);
+}
+
+document.addEventListener("click", async (ev) => {
+  const btn = ev.target.closest("button");
+  if (!btn) return;
+  const row = btn.closest("tr");
+  try {
+    if (btn.classList.contains("v-save")) {
+      const name = row.dataset.name;
+      await api(`/api/resources/venues/${enc(name)}`, { method: "PUT", body: JSON.stringify({
+        capacity: Number(row.querySelector(".v-cap").value),
+        booked_dates: parseDates(row.querySelector(".v-dates").value),
+        day_price: priceOf(row.querySelector(".v-price").value),
+        note: row.querySelector(".v-note").value,
+      }) });
+      say(`${name} 저장했습니다.`, true);
+    } else if (btn.classList.contains("e-save")) {
+      const name = row.dataset.name;
+      await api(`/api/resources/equipment/${enc(name)}`, { method: "PUT", body: JSON.stringify({
+        total: Number(row.querySelector(".e-total").value),
+        available: Number(row.querySelector(".e-avail").value),
+        unit_price: priceOf(row.querySelector(".e-price").value),
+        note: row.querySelector(".e-note").value,
+      }) });
+      say(`${name} 저장했습니다.`, true);
+    } else if (btn.id === "vat-save") {
+      await api("/api/settings", { method: "PUT", body: JSON.stringify({ vat_percent: Number($("#vat").value) }) });
+      say("부가세율을 저장했습니다.", true);
+    } else if (btn.id === "va-save") {
+      await api("/api/resources/venues", { method: "POST", body: JSON.stringify({
+        name: $("#va-name").value, capacity: Number($("#va-capacity").value), note: $("#va-note").value, booked_dates: [], day_price: priceOf($("#va-price").value),
+      }) });
+      say("장소를 추가했습니다.", true);
+      ["#va-name", "#va-capacity", "#va-price", "#va-note"].forEach((s) => ($(s).value = ""));
+    } else if (btn.id === "ea-save") {
+      await api("/api/resources/equipment", { method: "POST", body: JSON.stringify({
+        name: $("#ea-name").value, total: Number($("#ea-total").value), available: Number($("#ea-available").value), note: $("#ea-note").value, unit_price: priceOf($("#ea-price").value),
+      }) });
+      say("장비를 추가했습니다.", true);
+      ["#ea-name", "#ea-total", "#ea-available", "#ea-price", "#ea-note"].forEach((s) => ($(s).value = ""));
+    } else {
+      return;
+    }
+    await load();
+  } catch (e) {
+    if (e.status === 401) { $("#login-needed").hidden = false; $("#body").hidden = true; return; }
+    say(e.message, false);
+  }
+});
+
+if (!token) { $("#login-needed").hidden = false; } else { load(); }
+</script>
+</body>
+</html>

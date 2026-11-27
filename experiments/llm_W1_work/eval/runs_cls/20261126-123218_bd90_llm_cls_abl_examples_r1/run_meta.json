@@ -1,0 +1,37 @@
+{
+  "run_id": "20261126-123218_bd90_llm_cls_abl_examples_r1",
+  "date": "2026-11-26",
+  "time": "12:32:18",
+  "name": "bd90_llm_cls_abl_examples_r1",
+  "changes": "경계 사례 90건 비교, 반복 $r/3: llm_cls_abl_examples",
+  "module": "llm_cls_abl_examples",
+  "prompt_sha": "69636323",
+  "data": "cls_boundary90.jsonl",
+  "metrics": {
+    "n": 90,
+    "correct": 90,
+    "unknown": 0,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "per_class": {
+      "공연": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30
+      },
+      "체험": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30
+      },
+      "판매": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30
+      }
+    }
+  }
+}

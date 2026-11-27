@@ -1,0 +1,60 @@
+:root {
+  --ink: #101820; --bg: #eceef1; --surface: #ffffff; --fg: #15202b; --muted: #5a6573;
+  --line: #d3d9e0; --line-strong: #aab4c0; --spot: #f0b429;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+a { color: inherit; }
+.topbar { background: var(--ink); height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+.topbar .brand { font-size: 15px; font-weight: 700; color: #eef2f6; text-decoration: none; }
+.topbar .back { font-size: 13px; color: #eef2f6; text-decoration: none; border: 1px solid #5a6573; padding: 6px 12px; border-radius: 8px; }
+.topbar .back:hover { border-color: #eef2f6; }
+#page { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: calc(100vh - 52px); }
+.rail { background: var(--surface); border-right: 1px solid var(--line); padding: 20px 18px; display: grid; align-content: start; gap: 22px; }
+.rail h3 { font-size: 12px; color: var(--muted); font-weight: 500; margin: 0 0 6px; }
+.rail nav { display: grid; }
+.rail nav a { padding: 8px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 14px; }
+.rail nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rail nav a.on { color: #0F766E; }
+main { padding: 32px 36px 56px; min-width: 0; }
+main h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+.lede { color: var(--muted); font-size: 13px; margin: 4px 0 18px; }
+.panel { background: var(--surface); border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.08); padding: 18px 20px; margin-bottom: 18px; }
+.panel h2 { font-size: 15px; font-weight: 700; margin: 0 0 6px; position: relative; padding-left: 12px; }
+.panel h2::before { content: ""; position: absolute; left: 0; top: 3px; bottom: 3px; width: 4px; border-radius: 2px; background: #0F766E; }
+.note { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: #0B2540; color: #FFFFFF; font-weight: 600; font-size: 12px; }
+td { overflow-wrap: anywhere; }
+@media (max-width: 900px) { #page { grid-template-columns: minmax(0, 1fr); } .rail { border-right: 0; border-bottom: 1px solid var(--line); } main { padding: 20px 16px 40px; } }
+
+
+/* 메인 화면과 같은 밝은 테마 */
+body { background: linear-gradient(180deg, #EEF3FA 0%, #F7F9FC 320px); }
+.topbar { background: linear-gradient(90deg, #0B2540 0%, #0F4C5C 100%); height: 58px; box-shadow: 0 2px 10px rgba(11,37,64,.25); }
+main h1 { color: #0B2540; font-size: 26px; }
+.lede { color: #5B6B7F; }
+.rail { background: #FFFFFF; border-right: none; box-shadow: 4px 0 18px rgba(11,37,64,.06); }
+.rail nav a { color: #0B2540; border-bottom: 1px solid #E8EEF5; }
+.rail nav a:hover { color: #0F766E; }
+.rail nav a.on { color: #0F766E; }
+.panel { border: none; border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.08); }
+.panel h2 { color: #0B2540; }
+td.up { background: #DCFCE7; color: #15803D; font-weight: 700; }
+td.down { background: #FEE2E2; color: #B91C1C; font-weight: 700; }
+td.same { color: #5B6B7F; }
+h3.sub { font-size: 14px; color: #0B2540; margin: 22px 0 8px; }
+td.na { color: #A0AAB8; text-align: center; }
+td .d { font-size: 12px; font-weight: 600; opacity: .85; }
+tr.adopted td { background: #E6F7F4; }
+tr.adopted td:first-child { box-shadow: inset 4px 0 0 #0F766E; }
+table.sets th, table.sets td { padding: 8px 10px; }
+table.sets tr.group td { background: #EEF3FA; color: #0B2540; font-weight: 700; font-size: 13px; border-bottom: 1px solid #C9D6E6; }
+table.sets td.num { text-align: center; white-space: nowrap; }
+table.sets td.warn { background: #FEF3C7; color: #92400E; font-weight: 700; }
+.badge { display: inline-block; font-size: 11px; font-weight: 700; color: #FFFFFF; background: #0F766E; padding: 1px 8px; border-radius: 999px; margin-left: 4px; vertical-align: 1px; }
+.reason { font-size: 13px; color: #0B2540; background: #E6F7F4; border-left: 4px solid #0F766E; padding: 8px 12px; margin: 12px 0 0; border-radius: 6px; }
+details.detail { margin-top: 8px; }
+details.detail > summary { cursor: pointer; font-weight: 700; color: #0B2540; padding: 10px 14px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 6px 18px rgba(11,37,64,.08); margin-bottom: 14px; }

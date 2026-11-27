@@ -1,0 +1,32 @@
+{
+  "run_id": "20261125-172629_blind64_ext_v6",
+  "date": "2026-11-25",
+  "time": "17:26:29",
+  "name": "blind64_ext_v6",
+  "changes": "규칙을 보지 않고 쓴 새 세트 64건. v6 기준선",
+  "module": "llm_extract_v6",
+  "prompt_sha": "cef615dd",
+  "data": "extract_blind64.jsonl",
+  "metrics": {
+    "n": 64,
+    "field_accuracy": 0.94140625,
+    "presence_f1": 0.9667519181585679,
+    "strict_f1": 0.9565217391304348,
+    "field_accuracy_by_field": {
+      "인원": 0.96875,
+      "예산": 1.0,
+      "장비": 0.796875,
+      "일정": 1.0
+    },
+    "matrix": {
+      "있음": {
+        "있음": 189,
+        "없음": 12
+      },
+      "없음": {
+        "있음": 1,
+        "없음": 54
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>행사 콜 데스크</title>
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+:root { --ink:#0B2540; --muted:#5B6B7F; --teal:#0F766E; --line:#D8E0EA; }
+* { box-sizing: border-box; }
+body { margin:0; font: 15px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", system-ui, sans-serif; color:#15202b;
+  background: linear-gradient(180deg,#EEF3FA 0%,#F7F9FC 320px); min-height:100vh; }
+.topbar { background: linear-gradient(90deg,#0B2540 0%,#0F4C5C 100%); color:#fff; height:58px; display:flex; align-items:center; padding:0 20px; font-weight:700; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 16px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { color: var(--ink); font-size: 26px; margin: 0 0 8px; }
+.lede { color: var(--muted); margin: 0 0 28px; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+a.choice { display:block; background:#fff; border-radius:14px; box-shadow: 0 6px 18px rgba(11,37,64,.08); padding: 22px 22px 20px; text-decoration:none; color: inherit; border-top: 5px solid var(--teal); }
+a.choice.staff { border-top-color: #4F46E5; }
+a.choice h2 { margin: 0 0 6px; font-size: 18px; color: var(--ink); }
+a.choice p { margin: 0; color: var(--muted); font-size: 14px; }
+a.choice span.go { display:inline-block; margin-top: 12px; color: var(--teal); font-weight: 700; }
+a.choice.staff span.go { color: #4F46E5; }
+.help { margin-top: 28px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header class="topbar">행사 콜 데스크</header>
+<main>
+  <h1>무엇을 하시나요?</h1>
+  <p class="lede">행사 제안을 내시는 분과 운영팀이 들어가는 곳이 다릅니다.</p>
+  <div class="choices">
+    <a class="choice" href="/my">
+      <h2>행사 제안하기</h2>
+      <p>처음이면 가입하고, 운영팀 승인 후 제안을 보냅니다. 보낸 제안의 진행 상태도 여기서 봅니다.</p>
+      <span class="go">손님 화면으로 →</span>
+    </a>
+    <a class="choice staff" href="/event">
+      <h2>운영팀 화면</h2>
+      <p>제안 검토, 장소와 장비 확인, 고객과 업무 관리에 쓰는 화면입니다. 운영 계정으로 로그인합니다.</p>
+      <span class="go">운영 화면으로 →</span>
+    </a>
+  </div>
+  <p class="help">손님이라면 이 페이지를 북마크해 두면 다음에도 바로 들어올 수 있습니다.</p>
+</main>
+</body>
+</html>

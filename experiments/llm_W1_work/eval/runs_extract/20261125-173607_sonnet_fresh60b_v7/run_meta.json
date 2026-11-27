@@ -1,0 +1,32 @@
+{
+  "run_id": "20261125-173607_sonnet_fresh60b_v7",
+  "date": "2026-11-25",
+  "time": "17:36:07",
+  "name": "sonnet_fresh60b_v7",
+  "changes": "소넷 비교: v7을 fresh60b에 소넷(환경변수). haiku 기준 장비 0.950",
+  "module": "llm_extract_v7",
+  "prompt_sha": "6c14cdee",
+  "data": "extract_fresh60b.jsonl",
+  "metrics": {
+    "n": 60,
+    "field_accuracy": 0.9833333333333333,
+    "presence_f1": 0.997289972899729,
+    "strict_f1": 0.981029810298103,
+    "field_accuracy_by_field": {
+      "인원": 0.9666666666666667,
+      "예산": 1.0,
+      "장비": 0.9666666666666667,
+      "일정": 1.0
+    },
+    "matrix": {
+      "있음": {
+        "있음": 184,
+        "없음": 1
+      },
+      "없음": {
+        "있음": 0,
+        "없음": 55
+      }
+    }
+  }
+}

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제안 조회 · 행사 콜 데스크</title>
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+:root { --ink:#0B2540; --muted:#5B6B7F; --line:#D8E0EA; --surface:#FFFFFF; --teal:#0F766E; --warn:#B45309; --err:#B91C1C; }
+* { box-sizing: border-box; }
+body { margin:0; font: 15px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", system-ui, sans-serif; color:#15202b;
+  background: linear-gradient(180deg,#EEF3FA 0%,#F7F9FC 320px); min-height:100vh; }
+.topbar { background: linear-gradient(90deg,#0B2540 0%,#0F4C5C 100%); color:#fff; height:58px; display:flex; align-items:center; justify-content:space-between; padding:0 20px; }
+.topbar .brand { font-weight:700; }
+.topbar button { background:transparent; color:#fff; border:1px solid #5a6573; border-radius:8px; padding:6px 12px; cursor:pointer; }
+main { max-width: 760px; margin: 0 auto; padding: 28px 16px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { color: var(--ink); font-size: 24px; margin: 0 0 6px; }
+.lede { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+.card { background: var(--surface); border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.08); padding: 18px 20px; margin-bottom: 16px; }
+.card h2 { font-size: 16px; color: var(--ink); margin: 0 0 10px; }
+label { display:block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+input, textarea { width: 100%; font: inherit; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background:#fff; }
+textarea { min-height: 110px; resize: vertical; }
+button.primary { background: var(--teal); color:#fff; border:0; border-radius:8px; padding:10px 16px; font-weight:700; cursor:pointer; margin-top: 12px; }
+button.ghost { background:#fff; color: var(--ink); border:1px solid var(--line); border-radius:8px; padding:8px 14px; cursor:pointer; margin-top:12px; }
+button:disabled { opacity: .5; cursor: default; }
+.msg { font-size: 13px; margin-top: 10px; min-height: 18px; }
+.msg.err { color: var(--err); } .msg.ok { color: var(--teal); }
+.notice { border-left: 4px solid var(--warn); background:#FFF7E6; padding: 10px 14px; border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+tr.row { cursor: pointer; } tr.row:hover td { background: #F3F8FF; }
+.badge { display:inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background:#E6F7F4; color: var(--teal); }
+.badge.hold { background:#FFF7E6; color: var(--warn); } .badge.bad { background:#FEE2E2; color: var(--err); }
+dl { display:grid; grid-template-columns: 96px 1fr; gap: 6px 12px; font-size: 14px; margin: 0; }
+dt { color: var(--muted); } dd { margin: 0; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">행사 콜 데스크 · 손님</span>
+  <button id="logout" class="hidden" type="button">로그아웃</button>
+</header>
+<main>
+
+<!-- 로그인과 가입 -->
+<section id="auth" class="hidden">
+  <h1>제안 조회</h1>
+  <p class="lede">행사 제안을 내고, 진행 상태를 확인합니다.</p>
+  <div class="card">
+    <h2>로그인</h2>
+    <form id="login-form">
+      <label for="login-id">로그인 ID</label>
+      <input id="login-id" autocomplete="username" required>
+      <label for="login-pw">비밀번호</label>
+      <input id="login-pw" type="password" autocomplete="current-password" required>
+      <button class="primary" type="submit">로그인</button>
+      <div id="login-msg" class="msg"></div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>처음 오셨나요?</h2>
+    <p class="lede" style="margin-bottom:8px">가입하면 주최사 정보가 저장되어 다음부터 편합니다. 정보를 저장하지 않고 ID와 비밀번호만 정해 바로 제안을 낼 수도 있습니다.</p>
+    <button class="ghost" id="show-signup" type="button">가입하기</button>
+    <button class="ghost" id="show-guest" type="button">가입 없이 제안하기</button>
+  </div>
+  <div id="guest-card" class="card hidden">
+    <h2>가입 없이 제안하기</h2>
+    <p class="lede" style="margin-bottom:8px">ID와 비밀번호를 정해 주세요. 나중에 같은 ID와 비밀번호로 로그인하면 진행 상태를 볼 수 있습니다.</p>
+    <form id="guest-form">
+      <label for="g-id">ID (영문, 숫자, 한글, _, - 2~20자)</label>
+      <input id="g-id" required>
+      <label for="g-pw">비밀번호 (8자 이상)</label>
+      <input id="g-pw" type="password" autocomplete="new-password" required>
+      <label for="g-msg">제안 내용 (연락처를 함께 적어 주세요. 연락처는 이 제안에만 저장되고 계정에는 남지 않습니다)</label>
+      <textarea id="g-msg" maxlength="1000" required placeholder="예: 12월 5일 대강당에서 참가자 150명 규모의 재즈 공연을 열고 싶습니다. 연락처도 함께 적어 주세요."></textarea>
+      <button class="primary" type="submit">제안 보내기</button>
+      <div id="guest-msg" class="msg"></div>
+    </form>
+  </div>
+  <div id="signup-card" class="card hidden">
+    <h2>가입</h2>
+    <form id="signup-form">
+      <label for="su-id">로그인 ID (영문, 숫자, 한글, _, - 2~20자)</label>
+      <input id="su-id" required>
+      <label for="su-pw">비밀번호 (8자 이상)</label>
+      <input id="su-pw" type="password" autocomplete="new-password" required>
+      <label for="su-org">주최사명</label>
+      <input id="su-org" required>
+      <label for="su-name">담당자 이름</label>
+      <input id="su-name" required>
+      <label for="su-phone">연락처 (010-1234-5678)</label>
+      <input id="su-phone" required>
+      <button class="primary" type="submit">가입 신청</button>
+      <div id="signup-msg" class="msg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- 목록 -->
+<section id="list-view" class="hidden">
+  <h1 id="greet">제안 목록</h1>
+  <p class="lede" id="approval-line"></p>
+  <div id="pending-notice" class="notice hidden">가입 승인을 기다리는 중입니다. 승인되면 여기에서 제안을 낼 수 있습니다.</div>
+  <div id="status-notice" class="notice hidden"></div>
+  <div id="inbox" class="card hidden">
+    <h2>새 알림</h2>
+    <div id="inbox-list" style="font-size:14px"></div>
+    <button class="ghost" id="inbox-read" type="button">확인했습니다</button>
+  </div>
+
+  <div id="submit-card" class="card">
+    <h2>새 제안</h2>
+    <p class="lede" style="margin-bottom:8px">날짜, 장소, 인원, 예산, 필요한 장비를 적어 주세요.</p>
+    <textarea id="proposal-text" maxlength="1000" placeholder="예: 12월 5일 대강당에서 참가자 150명 규모의 재즈 공연을 열고 싶습니다. 무선 마이크 4개가 필요합니다."></textarea>
+    <button class="primary" id="send-btn" type="button">보내기</button>
+    <div style="margin-top:14px">
+      <label for="file-in">제안서 파일로 보내기 (txt, md, csv, xlsx, 글자가 있는 pdf)</label>
+      <input id="file-in" type="file" accept=".txt,.md,.csv,.xlsx,.pdf">
+      <button class="ghost" id="file-btn" type="button">파일 보내기</button>
+    </div>
+    <div id="send-msg" class="msg"></div>
+  </div>
+
+  <div id="profile-card" class="card hidden">
+    <h2>주최사 정보 바꾸기</h2>
+    <form id="profile-form">
+      <label for="pf-org">주최사명</label>
+      <input id="pf-org" required>
+      <label for="pf-name">담당자 이름</label>
+      <input id="pf-name" required>
+      <label for="pf-phone">연락처 (010-1234-5678)</label>
+      <input id="pf-phone" required>
+      <button class="ghost" type="submit">저장</button>
+      <div id="pf-msg" class="msg"></div>
+    </form>
+  </div>
+
+  <div id="withdraw-card" class="card hidden">
+    <h2>회원 탈퇴</h2>
+    <p class="lede" style="margin-bottom:8px">탈퇴하면 계정과 로그인 정보가 지워집니다. 보낸 제안 기록은 운영팀 기록으로 남지만, 이 화면에서는 더 이상 보이지 않습니다.</p>
+    <form id="withdraw-form">
+      <label for="wd-pw">확인을 위해 비밀번호를 입력해 주세요</label>
+      <input id="wd-pw" type="password" autocomplete="current-password" required>
+      <button class="ghost" type="submit">탈퇴하기</button>
+      <div id="wd-msg" class="msg"></div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>비밀번호 바꾸기</h2>
+    <form id="pw-form">
+      <label for="pw-old">현재 비밀번호</label>
+      <input id="pw-old" type="password" autocomplete="current-password" required>
+      <label for="pw-new">새 비밀번호 (8자 이상)</label>
+      <input id="pw-new" type="password" autocomplete="new-password" required>
+      <button class="ghost" type="submit">바꾸기</button>
+      <div id="pw-msg" class="msg"></div>
+    </form>
+    <p class="lede" style="margin:10px 0 0">비밀번호를 잊었다면 운영팀에 연락해 새 비밀번호를 받으세요.</p>
+  </div>
+
+  <div class="card">
+    <h2>보낸 제안</h2>
+    <table>
+      <thead><tr><th>제목</th><th>분류</th><th>상태</th><th>접수일</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div id="empty" class="lede hidden" style="margin:12px 0 0">아직 보낸 제안이 없습니다.</div>
+  </div>
+</section>
+
+<!-- 상세 -->
+<section id="detail-view" class="hidden">
+  <p><button class="ghost" id="back" type="button" style="margin-top:0">← 목록으로</button></p>
+  <div class="card">
+    <h2 id="d-title">제안</h2>
+    <dl>
+      <dt>상태</dt><dd id="d-status"></dd>
+      <dt>분류</dt><dd id="d-label"></dd>
+      <dt>접수일</dt><dd id="d-created"></dd>
+      <dt>장소</dt><dd id="d-venue"></dd>
+      <dt>일정</dt><dd id="d-date"></dd>
+      <dt>인원</dt><dd id="d-guests"></dd>
+      <dt>예산</dt><dd id="d-budget"></dd>
+      <dt>장비</dt><dd id="d-equip"></dd>
+    </dl>
+    <div id="d-notices" class="hidden" style="margin-top:14px">
+      <h2 style="font-size:15px;color:var(--ink);margin:0 0 6px">운영팀 안내</h2>
+      <div id="d-notice-list" style="font-size:14px;white-space:pre-wrap"></div>
+    </div>
+    <p class="lede" style="margin:12px 0 0">이 화면의 내용은 제출하신 내용을 정리한 것입니다. 장소와 장비 가능 여부는 운영자가 확인해 연락드립니다.</p>
+    <button class="ghost hidden" id="cancel-btn" type="button">제안 취소</button>
+    <div id="detail-msg" class="msg"></div>
+  </div>
+</section>
+
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const KEY = "my_session_token";
+let token = sessionStorage.getItem(KEY) || "";
+let currentId = null;
+
+function show(view) {
+  for (const v of ["auth", "list-view", "detail-view"]) $(v).classList.toggle("hidden", v !== view);
+  $("logout").classList.toggle("hidden", view === "auth");
+}
+
+async function api(method, path, body, extra) {
+  const headers = Object.assign({ "Content-Type": "application/json" }, extra || {});
+  if (token) headers["X-Session-Token"] = token;
+  const res = await fetch(path, { method, headers, body: body === undefined ? undefined : (body instanceof Blob ? body : JSON.stringify(body)) });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (!res.ok) throw new Error(data.detail || ("오류 " + res.status));
+  return data;
+}
+
+function fmtDate(ts) {
+  if (!ts) return "";
+  const d = new Date(ts * 1000);
+  return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0");
+}
+
+function badgeFor(status) {
+  const cls = status === "보류" ? "badge hold" : status === "반려" ? "badge bad" : "badge";
+  return '<span class="' + cls + '">' + status + "</span>";
+}
+
+async function loadList() {
+  const me = await api("GET", "/api/me");
+  $("greet").textContent = (me.name || "손님") + "님의 제안";
+  const approved = me.approval === "approved";
+  const canSubmit = me.approval === "approved" || me.approval === "guest";
+  const notice = $("status-notice");
+  if (me.approval === "rejected") {
+    notice.textContent = "가입이 반려되었습니다. 사유: " + (me.decision_reason || "(사유 없음)") + " 정보를 고쳐 다시 문의해 주세요.";
+    notice.classList.remove("hidden");
+  } else if (me.approval === "suspended") {
+    notice.textContent = "이용이 일시 정지되었습니다." + (me.decision_reason ? " 사유: " + me.decision_reason : "") + " 운영팀에 연락해 주세요.";
+    notice.classList.remove("hidden");
+  } else {
+    notice.classList.add("hidden");
+  }
+  $("profile-card").classList.toggle("hidden", me.kind === "guest");
+  $("withdraw-card").classList.toggle("hidden", !me.user_id);
+  const unread = me.notices || [];
+  $("inbox").classList.toggle("hidden", unread.length === 0);
+  $("inbox-list").innerHTML = unread.map((n) => `<p style="margin:0 0 8px">${escapeHtml(n.text)} <span style="color:var(--muted);font-size:12px">${escapeHtml(n.at || "")}</span></p>`).join("");
+  if (me.kind !== "guest") {
+    $("pf-org").value = me.org_name || me.name || "";
+    $("pf-name").value = me.contact_name || "";
+    $("pf-phone").value = me.contact_phone || "";
+  }
+  $("approval-line").textContent = me.approval === "guest" ? "가입 없이 이용 중" : approved ? "승인됨" : "승인 대기 중";
+  $("pending-notice").classList.toggle("hidden", me.approval === "pending" || me.approval === "approved" || me.approval === "guest");
+  $("submit-card").classList.toggle("hidden", !canSubmit);
+  const data = await api("GET", "/api/my/proposals");
+  const rows = data.proposals || [];
+  $("empty").classList.toggle("hidden", rows.length > 0);
+  $("rows").innerHTML = rows.map((p) =>
+    '<tr class="row" data-id="' + p.id + '"><td>' + escapeHtml(p.title) + "</td><td>" + (p.label || "") +
+    "</td><td>" + badgeFor(p.status) + "</td><td>" + fmtDate(p.created_at) + "</td></tr>").join("");
+  document.querySelectorAll("tr.row").forEach((tr) => tr.addEventListener("click", () => openDetail(tr.dataset.id)));
+  show("list-view");
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+async function openDetail(id) {
+  currentId = id;
+  const p = await api("GET", "/api/my/proposals/" + id);
+  const ext = p.extraction || {};
+  $("d-title").textContent = p.title;
+  $("d-status").innerHTML = badgeFor(p.status);
+  $("d-label").textContent = p.label || "";
+  $("d-created").textContent = fmtDate(p.created_at);
+  $("d-venue").textContent = ext["장소"] || "-";
+  $("d-date").textContent = ext["일정"] || "-";
+  $("d-guests").textContent = ext["인원"] || "-";
+  $("d-budget").textContent = ext["예산"] || "-";
+  $("d-equip").textContent = (ext["장비목록"] || []).join(", ") || "-";
+  const notices = p.notices || [];
+  $("d-notices").classList.toggle("hidden", notices.length === 0);
+  $("d-notice-list").innerHTML = notices.map((n) => `<p style="margin:0 0 8px">${escapeHtml(n.text)}</p>`).join("");
+  $("cancel-btn").classList.toggle("hidden", p.status !== "접수됨");
+  $("detail-msg").textContent = "";
+  show("detail-view");
+}
+
+$("show-signup").addEventListener("click", () => $("signup-card").classList.toggle("hidden"));
+$("show-guest").addEventListener("click", () => $("guest-card").classList.toggle("hidden"));
+
+$("guest-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("guest-msg").textContent = "";
+  try {
+    const r = await api("POST", "/api/guest/proposal", {
+      login_id: $("g-id").value.trim(), password: $("g-pw").value, message: $("g-msg").value.trim(),
+    });
+    $("guest-msg").className = "msg ok";
+    $("guest-msg").textContent = r.message;
+    $("login-id").value = r.login_id;
+    e.target.reset();
+  } catch (err) {
+    $("guest-msg").className = "msg err";
+    $("guest-msg").textContent = err.message;
+  }
+});
+
+$("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("login-msg").textContent = "";
+  try {
+    const r = await api("POST", "/api/login", { user_id: $("login-id").value.trim(), password: $("login-pw").value });
+    if (r.role !== "customer") throw new Error("손님 계정으로 로그인해 주세요.");
+    token = r.token;
+    sessionStorage.setItem(KEY, token);
+    await loadList();
+  } catch (err) {
+    $("login-msg").className = "msg err";
+    $("login-msg").textContent = err.message;
+  }
+});
+
+$("signup-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("signup-msg").textContent = "";
+  try {
+    const r = await api("POST", "/api/customer/signup", {
+      login_id: $("su-id").value.trim(), password: $("su-pw").value, org_name: $("su-org").value.trim(),
+      contact_name: $("su-name").value.trim(), contact_phone: $("su-phone").value.trim(),
+    });
+    $("signup-msg").className = "msg ok";
+    $("signup-msg").textContent = r.message;
+    e.target.reset();
+  } catch (err) {
+    $("signup-msg").className = "msg err";
+    $("signup-msg").textContent = err.message;
+  }
+});
+
+$("send-btn").addEventListener("click", async () => {
+  const text = $("proposal-text").value.trim();
+  $("send-msg").textContent = "";
+  if (!text) { $("send-msg").className = "msg err"; $("send-msg").textContent = "제안 내용을 입력해 주세요."; return; }
+  $("send-btn").disabled = true;
+  try {
+    const r = await api("POST", "/api/chat", { message: text, domain: "event" });
+    $("send-msg").className = "msg ok";
+    $("send-msg").textContent = r.reply || "접수했습니다.";
+    $("proposal-text").value = "";
+    await loadList();
+  } catch (err) {
+    $("send-msg").className = "msg err";
+    $("send-msg").textContent = err.message;
+  } finally {
+    $("send-btn").disabled = false;
+  }
+});
+
+$("file-btn").addEventListener("click", async () => {
+  const f = $("file-in").files[0];
+  $("send-msg").textContent = "";
+  if (!f) { $("send-msg").className = "msg err"; $("send-msg").textContent = "파일을 골라 주세요."; return; }
+  $("file-btn").disabled = true;
+  try {
+    const res = await fetch("/api/proposals/upload", {
+      method: "POST",
+      headers: { "X-Session-Token": token, "X-Filename": encodeURIComponent(f.name), "Content-Type": "application/octet-stream" },
+      body: f,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.detail || ("오류 " + res.status));
+    $("send-msg").className = "msg ok";
+    $("send-msg").textContent = data.reply || "접수했습니다.";
+    $("file-in").value = "";
+    await loadList();
+  } catch (err) {
+    $("send-msg").className = "msg err";
+    $("send-msg").textContent = err.message;
+  } finally {
+    $("file-btn").disabled = false;
+  }
+});
+
+$("inbox-read").addEventListener("click", async () => {
+  try {
+    await api("POST", "/api/my/notices/read");
+    $("inbox").classList.add("hidden");
+  } catch (err) { /* 다음 로그인 때 다시 보인다 */ }
+});
+
+$("withdraw-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!confirm("정말 탈퇴할까요? 계정은 되돌릴 수 없습니다.")) return;
+  $("wd-msg").textContent = "";
+  try {
+    await api("POST", "/api/my/withdraw", { password: $("wd-pw").value });
+    token = "";
+    sessionStorage.removeItem(KEY);
+    show("auth");
+    alert("탈퇴가 끝났습니다.");
+  } catch (err) {
+    $("wd-msg").className = "msg err";
+    $("wd-msg").textContent = err.message;
+  }
+});
+
+$("profile-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("pf-msg").textContent = "";
+  try {
+    await api("POST", "/api/my/profile", { org_name: $("pf-org").value, contact_name: $("pf-name").value, contact_phone: $("pf-phone").value });
+    $("pf-msg").className = "msg ok";
+    $("pf-msg").textContent = "저장했습니다.";
+  } catch (err) {
+    $("pf-msg").className = "msg err";
+    $("pf-msg").textContent = err.message;
+  }
+});
+
+$("pw-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("pw-msg").textContent = "";
+  try {
+    await api("POST", "/api/my/password", { old_password: $("pw-old").value, new_password: $("pw-new").value });
+    $("pw-msg").className = "msg ok";
+    $("pw-msg").textContent = "비밀번호를 바꿨습니다. 다른 기기의 로그인은 끊겼습니다.";
+    e.target.reset();
+  } catch (err) {
+    $("pw-msg").className = "msg err";
+    $("pw-msg").textContent = err.message;
+  }
+});
+
+$("back").addEventListener("click", () => loadList());
+
+$("cancel-btn").addEventListener("click", async () => {
+  if (!confirm("이 제안을 취소할까요? 되돌릴 수 없습니다.")) return;
+  try {
+    await api("POST", "/api/my/proposals/" + currentId + "/cancel");
+    await loadList();
+  } catch (err) {
+    $("detail-msg").className = "msg err";
+    $("detail-msg").textContent = err.message;
+  }
+});
+
+$("logout").addEventListener("click", async () => {
+  try { await api("POST", "/api/logout"); } catch (e) {}
+  token = "";
+  sessionStorage.removeItem(KEY);
+  show("auth");
+});
+
+(async function start() {
+  if (!token) { show("auth"); return; }
+  try { await loadList(); } catch (e) { token = ""; sessionStorage.removeItem(KEY); show("auth"); }
+})();
+</script>
+</body>
+</html>

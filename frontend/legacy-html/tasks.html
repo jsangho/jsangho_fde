@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>할 일과 담당자 · 행사 콜 데스크</title>
+<style>
+:root {
+  --ink: #101820; --bg: #eceef1; --surface: #ffffff; --fg: #15202b; --muted: #5a6573;
+  --line: #d3d9e0; --line-strong: #aab4c0; --spot: #f0b429; --err: #b42318; --warn: #a86400;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.6 "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; }
+button { padding: 7px 13px; border: 1px solid var(--line-strong); border-radius: 4px; background: transparent; cursor: pointer; }
+button:hover { border-color: var(--fg); }
+button.primary { background: var(--spot); border-color: var(--spot); color: var(--ink); font-weight: 700; }
+input, select { background: var(--surface); border: 1px solid var(--line-strong); border-radius: 4px; padding: 6px 9px; }
+.topbar { background: var(--ink); height: 52px; display: flex; align-items: center; padding: 0 20px; gap: 22px; }
+.topbar a { color: #eef2f6; text-decoration: none; font-size: 13px; }
+.topbar .brand { font-weight: 700; font-size: 15px; }
+.topbar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1120px; margin: 0 auto; padding: 26px 24px 56px; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -0.02em; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+.lede { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; margin-top: 18px; }
+.tasks { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 13px; }
+.tasks th, .tasks td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.tasks th { color: var(--muted); font-weight: 500; font-size: 12px; background: var(--bg); white-space: nowrap; }
+.tasks td.text { font-weight: 600; }
+.tasks tr:hover td { background: #f7f8fa; }
+.tasks tr.done td.text { text-decoration: line-through; color: var(--muted); }
+.tasks td.nowrap { white-space: nowrap; }
+.tasks select { width: 100%; min-width: 120px; padding: 5px 8px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface); }
+.chip { display: inline-block; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 999px; white-space: nowrap; }
+.chip.late { border-color: var(--err); color: var(--err); font-weight: 700; }
+.chip.none { color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); padding: 16px; display: grid; gap: 10px; }
+.panel label { font-size: 12px; color: var(--muted); display: grid; gap: 4px; }
+.staff { display: grid; gap: 0; }
+.staff div { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.staff span.role { color: var(--muted); font-size: 12px; }
+.msg { font-size: 13px; min-height: 1.4em; margin: 6px 0 0; color: var(--err); }
+.empty { color: var(--muted); font-size: 13px; padding: 14px 4px; }
+a.pl { color: var(--fg); }
+@media (max-width: 860px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* 대시보드와 같은 시각 규칙 (공용 색, 카드, 버튼) */
+body { background: linear-gradient(180deg, #EEF3FA 0%, #F7F9FC 320px); }
+.topbar { background: linear-gradient(90deg, #0B2540 0%, #0F4C5C 100%); height: 58px; box-shadow: 0 2px 10px rgba(11,37,64,.25); }
+.brand { color: #FFFFFF; }
+h1 { color: #0B2540; font-size: 26px; }
+.lede, .sub { color: #5B6B7F; }
+h2 { color: #0B2540; }
+table { border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(11,37,64,.08); }
+th { background: #F5F8FC; color: #0B2540; font-weight: 700; }
+td { border-bottom: 1px solid #E8EEF5; }
+.panel { border: none; border-radius: 14px; box-shadow: 0 6px 18px rgba(11,37,64,.08); background: #FFFFFF; }
+.tabs { border: none; border-radius: 10px; box-shadow: 0 4px 12px rgba(11,37,64,.08); }
+.tabs button.on { background: linear-gradient(90deg, #0F766E, #14B8A6); color: #FFFFFF; }
+.msg.ok { color: #0F766E; }
+button { border-radius: 8px; font-weight: 600; }
+button.primary { background: linear-gradient(90deg, #0F766E, #14B8A6); border-color: transparent; color: #FFFFFF; }
+button.primary:hover { border-color: transparent; filter: brightness(1.05); }
+input, select, textarea { border-radius: 8px; }
+</style>
+<link rel="stylesheet" href="/static/theme.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/event">행사 콜 데스크</a>
+  <a href="/event/schedule">일정과 장비</a>
+  <a href="/event/customers">고객 관리</a>
+</header>
+
+<main>
+  <p id="login-needed" class="lede" hidden>먼저 제안 화면에서 로그인해 주세요.</p>
+  <div id="body" hidden>
+    <h1>할 일과 담당자</h1>
+    <p class="lede">확정된 제안의 현장 준비 항목입니다. 기한이 빠른 순서로 보여 주고, 담당자를 골라 배정합니다.</p>
+    <div class="grid2">
+      <div>
+        <div id="tasks"></div>
+        <p id="none" class="empty" hidden>아직 할 일이 없습니다. 제안을 확정하면 기본 체크리스트가 만들어집니다.</p>
+      </div>
+      <div style="display:grid;gap:18px">
+        <div class="panel">
+          <h2>담당자 추가</h2>
+          <label>이름<input id="s-name" placeholder="예: 김담당"></label>
+          <label>역할<input id="s-role" placeholder="예: 장비, 현장 안내"></label>
+          <div><button class="primary" type="button" id="s-add">담당자 추가</button></div>
+          <p class="msg" id="s-msg"></p>
+        </div>
+        <div class="panel">
+          <h2>담당자 명단</h2>
+          <div class="staff" id="staff"></div>
+          <p class="lede" style="margin:0">명단에서 빼도 이미 배정된 할 일의 담당자 이름은 그대로 남습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const token = sessionStorage.getItem("token");
+let staff = [];
+
+async function api(path, options = {}) {
+  const res = await fetch(path, { ...options, headers: { "Content-Type": "application/json", "X-Session-Token": token || "" } });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(data.detail || "요청에 실패했습니다."); e.status = res.status; throw e; }
+  return data;
+}
+
+function ownerOptions(current) {
+  const names = staff.map((s) => s.name);
+  if (current && !names.includes(current)) names.unshift(current);
+  return `<option value="">미배정</option>` + names.map((n) => `<option value="${esc(n)}" ${n === current ? "selected" : ""}>${esc(n)}</option>`).join("");
+}
+
+function today() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+async function load() {
+  const data = await api("/api/tasks");
+  staff = data.staff;
+  renderStaff();
+  const t = today();
+  $("#tasks").innerHTML = data.items.length
+    ? `<table class="tasks"><thead><tr><th>완료</th><th>할 일</th><th>제안</th><th>기한</th><th>담당</th></tr></thead><tbody>` +
+      data.items.map((x) => {
+        const late = x.due && x.due < t;
+        const due = x.due ? `<span class="chip ${late ? "late" : ""}">${esc(x.due)}${late ? " · 지남" : ""}</span>` : '<span class="chip none">기한 없음</span>';
+        return `<tr data-id="${x.id}">` +
+          `<td><input type="checkbox" class="done" title="완료"></td>` +
+          `<td class="text">${esc(x.text)}</td>` +
+          `<td><a class="pl" href="/event/analysis?id=${x.proposal_id}">${esc(x.message)}</a></td>` +
+          `<td class="nowrap">${due}</td>` +
+          `<td><select class="owner">${ownerOptions(x.owner)}</select></td></tr>`;
+      }).join("") +
+      `</tbody></table>`
+    : "";
+  $("#none").hidden = data.items.length > 0;
+}
+
+function renderStaff() {
+  $("#staff").innerHTML = staff.length
+    ? staff.map((s) => `<div><span>${esc(s.name)} <span class="role">${esc(s.role)}</span></span><button type="button" data-del="${s.id}">빼기</button></div>`).join("")
+    : '<p class="empty" style="padding:4px 0">담당자가 없습니다.</p>';
+}
+
+document.addEventListener("change", async (ev) => {
+  const row = ev.target.closest("tr[data-id]");
+  if (!row) return;
+  const id = row.dataset.id;
+  try {
+    if (ev.target.classList.contains("owner")) {
+      await api(`/api/checklist/${id}`, { method: "PUT", body: JSON.stringify({ owner: ev.target.value }) });
+    }
+    if (ev.target.classList.contains("done") && ev.target.checked) {
+      await api(`/api/checklist/${id}`, { method: "PUT", body: JSON.stringify({ done: true }) });
+      await load();
+    }
+  } catch (e) { $("#s-msg").textContent = e.message; }
+});
+
+$("#s-add").addEventListener("click", async () => {
+  $("#s-msg").textContent = "";
+  try {
+    const d = await api("/api/staff", { method: "POST", body: JSON.stringify({ name: $("#s-name").value, role: $("#s-role").value }) });
+    staff = d.items;
+    $("#s-name").value = "";
+    $("#s-role").value = "";
+    renderStaff();
+  } catch (e) { $("#s-msg").textContent = e.message; }
+});
+
+$("#staff").addEventListener("click", async (ev) => {
+  const id = ev.target.dataset.del;
+  if (!id) return;
+  try {
+    const d = await api(`/api/staff/${id}`, { method: "DELETE" });
+    staff = d.items;
+    renderStaff();
+  } catch (e) { $("#s-msg").textContent = e.message; }
+});
+
+(async function boot() {
+  if (!token) { $("#login-needed").hidden = false; return; }
+  try {
+    $("#body").hidden = false;
+    await load();
+  } catch (e) {
+    if (e.status === 401) { $("#body").hidden = true; $("#login-needed").hidden = false; return; }
+    $("#tasks").innerHTML = `<p class="empty">${esc(e.message)}</p>`;
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "score_baseline",
+  "changes": "점수 실험 1 (베이스라인): llm_scoring.py 원본 프롬프트, 정보 충분성 한 지표만 0~2점",
+  "date": "2026-11-21 17:30:30",
+  "run_id": "20261121-173030_score_baseline",
+  "scorer": "baseline",
+  "model": "claude-haiku-5-5",
+  "data_file": "/home/sangho/fde/it_web/eval/score_eval.jsonl",
+  "n": 40,
+  "prompt_hash": "93da71a143d7",
+  "prompt_hashes": {
+    "llm_scoring.SYSTEM_PROMPT": "b7dd8e73b9d3"
+  },
+  "metrics_evaluated": [
+    "정보 충분성"
+  ],
+  "metrics_not_evaluated": [
+    "증상 구체성",
+    "환경·조건 명시",
+    "영향 범위 명시",
+    "추출 정합성",
+    "분류 적합성"
+  ],
+  "pipeline": "llm_scoring.score_inquiry (문의 원문만)",
+  "notes": "베이스라인은 정보 충분성 지표만 예측한다. 나머지 5개 지표는 미평가이며 지표 계산에서 제외한다. MAE와 full_match는 6개 지표 기준이 아니므로 베이스라인에서 full_match는 비운다."
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "20261124-114337_ho-v3",
+  "date": "2026-11-24",
+  "time": "11:43:37",
+  "name": "ho-v3",
+  "changes": "독립 헬드아웃 30문항 (튜닝 미사용). v3",
+  "module": "llm_scoring_plan_v3",
+  "prompt_sha": "2a0bf284",
+  "data": "scoring_heldout.jsonl",
+  "metrics": {
+    "n": 30,
+    "unknown": 0,
+    "f1_macro": 0.8763747306300498,
+    "계획완성도": {
+      "accuracy": 0.9666666666666667,
+      "macro_f1": 0.926241134751773
+    },
+    "운영위험": {
+      "accuracy": 0.8666666666666667,
+      "macro_f1": 0.8265083265083265
+    }
+  }
+}

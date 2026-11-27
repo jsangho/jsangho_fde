@@ -1,0 +1,32 @@
+{
+  "source_run": "20261124-112250_ho-baseline",
+  "date": "2026-11-24",
+  "time": "14:27:41",
+  "name": "ho-baseline-rescored",
+  "changes": "채점 규칙 개선 재채점, API 재호출 없음",
+  "module": "llm_extract",
+  "prompt_sha": "b01bb987",
+  "accuracy_before": 0.98125,
+  "metrics": {
+    "n": 40,
+    "field_accuracy": 0.98125,
+    "presence_f1": 0.9841269841269842,
+    "strict_f1": 0.9841269841269842,
+    "field_accuracy_by_field": {
+      "인원": 1.0,
+      "예산": 1.0,
+      "장비": 0.925,
+      "일정": 1.0
+    },
+    "matrix": {
+      "있음": {
+        "있음": 93,
+        "없음": 1
+      },
+      "없음": {
+        "있음": 2,
+        "없음": 64
+      }
+    }
+  }
+}

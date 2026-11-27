@@ -1,0 +1,23 @@
+{
+  "run_id": "20261126-143300_fill_llm_scoring_plan_v1_scoring_holdout150",
+  "date": "2026-11-26",
+  "time": "14:33:00",
+  "name": "fill_llm_scoring_plan_v1_scoring_holdout150",
+  "changes": "요약 빈칸 채우기 (채점 llm_scoring_plan_v1 / scoring_holdout150.jsonl)",
+  "module": "llm_scoring_plan_v1",
+  "prompt_sha": "14a50578",
+  "data": "scoring_holdout150.jsonl",
+  "metrics": {
+    "n": 150,
+    "unknown": 0,
+    "f1_macro": 0.24748688150941173,
+    "계획완성도": {
+      "accuracy": 0.29333333333333333,
+      "macro_f1": 0.20619367325954152
+    },
+    "운영위험": {
+      "accuracy": 0.46,
+      "macro_f1": 0.28878008975928193
+    }
+  }
+}

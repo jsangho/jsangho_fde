@@ -1,0 +1,40 @@
+{"id": "E001", "question": "자산번호 PC-1023이 윈도우 11인데 부팅하면 파란 화면이 뜨고 재시작이 반복됩니다.", "asset_id": "PC-1023", "os_aliases": ["윈도우 11", "windows 11"], "symptom_keywords": ["파란 화면", "블루스크린", "재시작"], "difficulty": "일반"}
+{"id": "E002", "question": "맥북 프로(자산 MB-0456, macOS Sonoma)에서 VPN 연결이 자꾸 끊겨요.", "asset_id": "MB-0456", "os_aliases": ["macOS Sonoma", "macos"], "symptom_keywords": ["끊"], "difficulty": "일반"}
+{"id": "E003", "question": "사무실 프린터가 출력이 안 돼요.", "asset_id": "", "os_aliases": [], "symptom_keywords": ["출력"], "difficulty": "일반"}
+{"id": "E004", "question": "LAPTOP-77 리눅스 서버에서 디스크 용량이 꽉 찼다는 경고가 떠요.", "asset_id": "LAPTOP-77", "os_aliases": ["리눅스", "linux", "ubuntu"], "symptom_keywords": ["용량", "디스크"], "difficulty": "일반"}
+{"id": "E005", "question": "안드로이드 업무폰(자산 AD-220)에서 메일 앱이 실행되자마자 꺼집니다.", "asset_id": "AD-220", "os_aliases": ["안드로이드", "android"], "symptom_keywords": ["꺼집", "꺼짐", "종료"], "difficulty": "일반"}
+{"id": "E006", "question": "제 노트북 NB-310은 macOS Ventura 13.7인데 외장 모니터가 인식되지 않아요.", "asset_id": "NB-310", "os_aliases": ["macOS Ventura", "macos"], "symptom_keywords": ["인식"], "difficulty": "일반"}
+{"id": "E007", "question": "엑셀에서 피벗 테이블 만드는 방법을 알려주세요.", "asset_id": "", "os_aliases": [], "symptom_keywords": [], "difficulty": "일반"}
+{"id": "E008", "question": "윈도우 10 PC DEV-031에서 빌드가 자꾸 멈춰요.", "asset_id": "DEV-031", "os_aliases": ["윈도우 10", "windows 10"], "symptom_keywords": ["멈"], "difficulty": "일반"}
+{"id": "E009", "question": "맥북 쓰는데 화면이 자꾸 깜빡여요.", "asset_id": "", "os_aliases": ["macOS", "맥"], "symptom_keywords": ["깜빡"], "difficulty": "일반"}
+{"id": "E010", "question": "워크스테이션 WS-88에 Windows 11 24H2를 쓰는데 GPU 드라이버 설치 후 빌드가 멈춰요.", "asset_id": "WS-88", "os_aliases": ["Windows 11", "윈도우 11"], "symptom_keywords": ["멈"], "difficulty": "일반"}
+{"id": "E011", "question": "서버 SRV-07은 우분투 22.04인데 로그가 계속 쌓여요.", "asset_id": "SRV-07", "os_aliases": ["우분투", "ubuntu"], "symptom_keywords": ["쌓", "로그"], "difficulty": "일반"}
+{"id": "E012", "question": "회의실 빔프로젝터 화면이 안 나와요.", "asset_id": "", "os_aliases": [], "symptom_keywords": ["안 나와", "안나와", "화면"], "difficulty": "일반"}
+{"id": "E013", "question": "재무팀 PC-2201 Windows 10에서 엑셀이 응답 없음 상태가 됩니다.", "asset_id": "PC-2201", "os_aliases": ["windows 10", "윈도우 10"], "symptom_keywords": ["응답 없음", "응답없음"], "difficulty": "일반"}
+{"id": "E014", "question": "태블릿 TAB-12(안드로이드 13)에서 카메라 앱이 안 열려요.", "asset_id": "TAB-12", "os_aliases": ["안드로이드 13", "android 13"], "symptom_keywords": ["안 열", "안열"], "difficulty": "일반"}
+{"id": "E015", "question": "김 대리 노트북 NB-552, 윈도우 11인데 배터리가 금방 꺼져요.", "asset_id": "NB-552", "os_aliases": ["윈도우 11", "windows 11"], "symptom_keywords": ["배터리", "꺼져"], "difficulty": "일반"}
+{"id": "E016", "question": "VPN 연결이 안 돼요.", "asset_id": "", "os_aliases": [], "symptom_keywords": ["연결", "안 돼", "안돼"], "difficulty": "일반"}
+{"id": "E017", "question": "맥 미니 MM-09, macOS Sequoia 15에서 Teams 화면 공유가 검게 나와요.", "asset_id": "MM-09", "os_aliases": ["macOS Sequoia", "macos"], "symptom_keywords": ["검게", "검은", "까맣"], "difficulty": "일반"}
+{"id": "E018", "question": "자산 ZZ-999 상태만 확인 부탁드려요. 증상은 없습니다.", "asset_id": "ZZ-999", "os_aliases": [], "symptom_keywords": [], "difficulty": "일반"}
+{"id": "E019", "question": "서버에서 502 에러가 나요.", "asset_id": "", "os_aliases": [], "symptom_keywords": ["502"], "difficulty": "일반"}
+{"id": "E020", "question": "노트북 LT-33 Windows 11인데 한글이 중간에 안 쳐져요.", "asset_id": "LT-33", "os_aliases": ["Windows 11", "윈도우 11"], "symptom_keywords": ["한글", "안 쳐", "안쳐"], "difficulty": "일반"}
+{"id": "E021", "question": "프린터 PR-04에서 종이가 계속 걸려요.", "asset_id": "PR-04", "os_aliases": [], "symptom_keywords": ["걸"], "difficulty": "일반"}
+{"id": "E022", "question": "데스크탑 DT-18, 우분투 20.04에서 재부팅이 반복돼요.", "asset_id": "DT-18", "os_aliases": ["우분투 20.04", "ubuntu 20.04"], "symptom_keywords": ["재부팅"], "difficulty": "일반"}
+{"id": "E023", "question": "보안 프로그램 업데이트 후 업무 프로그램이 자꾸 종료돼요. 자산 DT-27, 윈도우 11입니다.", "asset_id": "DT-27", "os_aliases": ["윈도우 11", "windows 11"], "symptom_keywords": ["종료"], "difficulty": "일반"}
+{"id": "E024", "question": "출장용 노트북 LT-90(macOS Monterey 12)에서 인터넷이 가끔 끊겨요.", "asset_id": "LT-90", "os_aliases": ["macOS Monterey", "macos"], "symptom_keywords": ["끊"], "difficulty": "일반"}
+{"id": "E025", "question": "개발용 맥 DEV-M2, macOS 14에서 빌드가 실패해요.", "asset_id": "DEV-M2", "os_aliases": ["macOS 14", "macos"], "symptom_keywords": ["실패"], "difficulty": "일반"}
+{"id": "E026", "question": "발표용 PC가 켜지지 않아요.", "asset_id": "", "os_aliases": [], "symptom_keywords": ["켜지"], "difficulty": "일반"}
+{"id": "E027", "question": "연구실 장비 LAB-05 Windows Server 2019에서 백업이 실패해요.", "asset_id": "LAB-05", "os_aliases": ["Windows Server 2019", "windows"], "symptom_keywords": ["백업", "실패"], "difficulty": "일반"}
+{"id": "E028", "question": "지난주부터 PC-3305(윈도우 10 Pro)에서 파일 저장할 때 오류가 나요.", "asset_id": "PC-3305", "os_aliases": ["윈도우 10", "windows 10"], "symptom_keywords": ["저장", "오류"], "difficulty": "일반"}
+{"id": "E029", "question": "재택 근무 중인데 집 와이파이에서 사내 웹이 안 열려요.", "asset_id": "", "os_aliases": [], "symptom_keywords": ["안 열", "안열"], "difficulty": "일반"}
+{"id": "E030", "question": "맥북 MB-7781(macOS Sonoma)에서 사진 앱이 실행되자마자 꺼져요.", "asset_id": "MB-7781", "os_aliases": ["macOS Sonoma", "macos"], "symptom_keywords": ["꺼"], "difficulty": "일반"}
+{"id": "E031", "question": "자산번호는 모르겠고 윈도우 11 노트북에서 소리가 안 나요.", "asset_id": "", "os_aliases": ["윈도우 11", "windows 11"], "symptom_keywords": ["소리"], "difficulty": "일반"}
+{"id": "E032", "question": "PC를 바꿨는데 이전 자산 OLD-01 기록이 아직 남아 있어요.", "asset_id": "OLD-01", "os_aliases": [], "symptom_keywords": ["기록"], "difficulty": "일반"}
+{"id": "E033", "question": "키오스크 KI-02(Android 12)의 결제 화면이 멈춰 있어요.", "asset_id": "KI-02", "os_aliases": ["android 12", "안드로이드 12"], "symptom_keywords": ["멈"], "difficulty": "일반"}
+{"id": "E034", "question": "어제 PC 전원을 켜니 바로 파란 화면이 떠요.", "asset_id": "", "os_aliases": [], "symptom_keywords": ["파란 화면", "블루스크린"], "difficulty": "어려움"}
+{"id": "E035", "question": "그 노트북 인터넷이 안 돼요.", "asset_id": "", "os_aliases": [], "symptom_keywords": ["안 돼", "안돼"], "difficulty": "어려움"}
+{"id": "E036", "question": "DEV-031 말고 DEV-032(윈도우 11)에서 빌드가 멈춰요.", "asset_id": "DEV-032", "os_aliases": ["윈도우 11", "windows 11"], "symptom_keywords": ["멈"], "difficulty": "어려움"}
+{"id": "E037", "question": "LT-12(macOS 13)에서 VPN이 안 되는데, 윈도우 PC는 괜찮아요.", "asset_id": "LT-12", "os_aliases": ["macOS 13", "macos"], "symptom_keywords": ["안 되", "안되"], "difficulty": "어려움"}
+{"id": "E038", "question": "PC-10230 윈도우 11인데 부팅이 안 돼요.", "asset_id": "PC-10230", "os_aliases": ["윈도우 11", "windows 11"], "symptom_keywords": ["부팅"], "difficulty": "어려움"}
+{"id": "E039", "question": "1시간째 아무것도 안 되고 있어요.", "asset_id": "", "os_aliases": [], "symptom_keywords": ["안 되", "안되"], "difficulty": "어려움"}
+{"id": "E040", "question": "MB-0456 맥북 말고 데스크톱 DT-18 얘기예요. 재부팅이 계속돼요.", "asset_id": "DT-18", "os_aliases": [], "symptom_keywords": ["재부팅"], "difficulty": "어려움"}
