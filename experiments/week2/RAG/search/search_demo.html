@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약관 벡터 검색 데모</title>
+<style>
+  :root { --bg:#f5f6f8; --fg:#1c2430; --muted:#6a7482; --line:#dde2e9; --card:#ffffff; --accent:#1f6feb; --warn:#b42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans KR", system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:14px 20px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { margin:0; font-size:18px; }
+  header p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  .layout { display:grid; grid-template-columns: minmax(0, 1fr) 380px; gap:16px; padding:16px 20px; align-items:start; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:10px; }
+  .search { padding:14px; display:grid; gap:12px; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  input[type=text] { flex:1; min-width:220px; padding:10px 12px; font-size:15px; border:1px solid var(--line); border-radius:8px; }
+  select, button { font:inherit; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  label.slider { display:flex; gap:10px; align-items:center; font-size:14px; color:var(--muted); }
+  input[type=range] { width:220px; }
+  .val { min-width:48px; font-variant-numeric:tabular-nums; color:var(--fg); }
+  .qs { display:flex; gap:6px; flex-wrap:wrap; }
+  .qs button { font-size:13px; padding:6px 10px; border-radius:16px; }
+  .qs .out { border-style:dashed; color:var(--muted); }
+  .qs .out::after { content:" · 약관 밖"; font-size:11px; color:var(--warn); }
+  .results { margin-top:14px; display:grid; gap:10px; }
+  .empty { padding:24px; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:10px; background:var(--card); }
+  .card { padding:12px 14px; background:var(--card); border:1px solid var(--line); border-radius:10px; transition:opacity .15s; }
+  .card.dim { opacity:.3; }
+  .card .head { display:flex; gap:10px; flex-wrap:wrap; align-items:baseline; font-size:13px; color:var(--muted); margin-bottom:6px; }
+  .card .head b { color:var(--fg); }
+  .score { font-variant-numeric:tabular-nums; color:var(--accent); font-weight:600; }
+  .card pre { margin:0; white-space:pre-wrap; word-break:break-word; font-family:"Noto Sans KR", system-ui, sans-serif; font-size:14px; line-height:1.6; }
+  .status { font-size:13px; color:var(--muted); min-height:18px; }
+  aside.panel { position:sticky; top:12px; max-height:calc(100vh - 24px); display:flex; flex-direction:column; }
+  .tabs { display:flex; border-bottom:1px solid var(--line); }
+  .tabs button { border:none; border-radius:0; border-bottom:2px solid transparent; background:none; padding:12px 14px; }
+  .tabs button.on { border-bottom-color:var(--accent); color:var(--accent); font-weight:600; }
+  .chunks { overflow:auto; padding:6px 0; }
+  .chunk { padding:10px 14px; border-bottom:1px solid var(--line); }
+  .chunk .meta { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .chunk pre { margin:0; white-space:pre-wrap; word-break:break-word; font-family:"Noto Sans KR", system-ui, sans-serif; font-size:13px; line-height:1.55; }
+  @media (max-width: 980px) { .layout { grid-template-columns:1fr; } aside.panel { position:static; max-height:none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>약관 벡터 검색 데모</h1>
+  <p>policy.pdf 36~45쪽 청크 · multilingual-e5-small · Chroma (코사인) · <span id="dbinfo"></span></p>
+</header>
+
+<div class="layout">
+  <main>
+    <section class="panel search">
+      <div class="row">
+        <input id="q" type="text" placeholder="질문을 입력하세요 (예: 크라운치료란 무엇인가요?)" autocomplete="off">
+        <label class="row" style="font-size:14px;color:var(--muted)">Top-k
+          <select id="k">
+            <option value="1">1</option>
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="10">10</option>
+          </select>
+        </label>
+        <button class="primary" id="go">검색</button>
+      </div>
+      <div class="row">
+        <label class="slider">유사도 threshold
+          <input id="th" type="range" min="0" max="1" step="0.01" value="0">
+          <span class="val" id="thv">0.00</span>
+        </label>
+        <span class="status" id="status"></span>
+      </div>
+      <div>
+        <div class="status" style="margin-bottom:6px">테스트 질문 (누르면 바로 검색)</div>
+        <div class="qs" id="qs"></div>
+      </div>
+    </section>
+
+    <section class="results" id="results"></section>
+  </main>
+
+  <aside class="panel">
+    <div class="tabs">
+      <button class="on" id="tabChunks">DB 청크 <span id="chunkCount"></span></button>
+    </div>
+    <div class="chunks" id="chunkList"></div>
+  </aside>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const API = location.protocol === "file:" ? "http://127.0.0.1:8765" : "";
+let lastResults = null;   // 마지막 검색 결과 (threshold 바꿀 때 다시 요청하지 않는다)
+let lastQuery = "";
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function renderResults() {
+  const box = $("results");
+  box.innerHTML = "";
+  if (!lastResults) return;
+  const th = parseFloat($("th").value);
+  const allBelow = lastResults.length === 0 || lastResults.every(r => r.score < th);
+  if (allBelow) {
+    box.appendChild(el("div", "empty", "결과 없음"));
+    $("status").textContent = `"${lastQuery}" · 임계값 ${th.toFixed(2)} 이상 결과 0개`;
+    return;
+  }
+  const above = lastResults.filter(r => r.score >= th).length;
+  $("status").textContent = `"${lastQuery}" · 임계값 ${th.toFixed(2)} 이상 ${above}/${lastResults.length}개`;
+  lastResults.forEach((r, i) => {
+    const card = el("div", "card" + (r.score < th ? " dim" : ""));
+    const head = el("div", "head");
+    head.appendChild(el("span", null, "#" + (i + 1)));
+    const s = el("span", "score", "유사도 " + r.score.toFixed(4));
+    head.appendChild(s);
+    const p = el("span", null, "쪽 "); p.appendChild(el("b", null, String(r.page)));
+    head.appendChild(p);
+    const c = el("span", null, "조항 "); c.appendChild(el("b", null, r.clause || "(알 수 없음)"));
+    head.appendChild(c);
+    head.appendChild(el("span", null, r.chunk_id));
+    card.appendChild(head);
+    card.appendChild(el("pre", null, r.text));
+    box.appendChild(card);
+  });
+}
+
+async function search(q) {
+  if (!q.trim()) return;
+  $("q").value = q;
+  lastQuery = q;
+  $("status").textContent = "검색 중…";
+  const k = $("k").value;
+  try {
+    const res = await fetch(`${API}/api/search?q=${encodeURIComponent(q)}&k=${k}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || "검색 실패");
+    lastResults = data.results;
+    renderResults();
+  } catch (e) {
+    lastResults = null;
+    $("results").innerHTML = "";
+    if (e instanceof TypeError) connError(e); else $("status").textContent = "오류: " + e.message;
+  }
+}
+
+function setThreshold() {
+  $("thv").textContent = parseFloat($("th").value).toFixed(2);
+  renderResults();
+}
+
+function connError(e) {
+  const hint = location.protocol === "file:"
+    ? "서버에 연결할 수 없습니다. WSL에서 server.py를 켠 뒤 다시 시도하세요 (주소 " + API + ")."
+    : "서버에 연결할 수 없습니다. server.py가 실행 중인지 확인하세요.";
+  $("status").textContent = hint + " [" + e.message + "]";
+}
+
+async function loadQuestions() {
+  const qs = await (await fetch(API + "/api/questions")).json();
+  const box = $("qs");
+  qs.forEach(item => {
+    const b = el("button", item.in_policy ? "" : "out", item.id + " · " + item.question);
+    b.title = item.in_policy ? "약관에 답이 있는 질문" : "약관에 없는 질문";
+    b.onclick = () => search(item.question);
+    box.appendChild(b);
+  });
+}
+
+async function loadChunks() {
+  const data = await (await fetch(API + "/api/chunks")).json();
+  $("chunkCount").textContent = "(" + data.chunks.length + ")";
+  $("dbinfo").textContent = "청크 " + data.chunks.length + "개";
+  const list = $("chunkList");
+  data.chunks.forEach(c => {
+    const item = el("div", "chunk");
+    const meta = el("div", "meta", `${c.chunk_id} · 쪽 ${c.page} · ${c.clause || "(조항 없음)"}`);
+    item.appendChild(meta);
+    item.appendChild(el("pre", null, c.text));
+    list.appendChild(item);
+  });
+}
+
+$("go").onclick = () => search($("q").value);
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") search($("q").value); });
+$("th").addEventListener("input", setThreshold);
+
+loadQuestions().catch(connError);
+loadChunks().catch(connError);
+</script>
+</body>
+</html>

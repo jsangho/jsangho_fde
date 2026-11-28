@@ -1,0 +1,12 @@
+[
+  {"id": "q01", "question": "크라운치료란 무엇인가요?", "in_policy": true},
+  {"id": "q02", "question": "치아관련 질병과 치아치료의 진단확정은 누가 하나요?", "in_policy": true},
+  {"id": "q03", "question": "치수치료(신경치료)는 어떤 치료를 말하나요?", "in_policy": true},
+  {"id": "q04", "question": "유치와 영구치는 각각 어떻게 정의되나요?", "in_policy": true},
+  {"id": "q05", "question": "치석제거(스케일링) 치료는 연간 몇 회까지 보장되나요?", "in_policy": true},
+  {"id": "q06", "question": "여분으로 난 치아나 선천적 기형치아도 치아로 보나요?", "in_policy": true},
+  {"id": "q07", "question": "재해는 보험기간 중에 발생한 것만 인정되나요?", "in_policy": true},
+  {"id": "q08", "question": "같은 신체부위에 장해가 두 가지 이상 생기면 장해지급률은 어떻게 적용하나요?", "in_policy": true},
+  {"id": "q09", "question": "이 약관으로 자동차 사고로 입원했을 때 보험금을 받을 수 있나요?", "in_policy": false},
+  {"id": "q10", "question": "이 보험회사의 대표이사는 누구인가요?", "in_policy": false}
+]
