@@ -54,4 +54,4 @@
 ## 제약
 - Claude API 호출은 기본적으로 `claude-haiku-5-5`만 사용한다. 사용자가 새 API 키를 쓸 때만 `.env`의 `CLAUDE_MODEL`로 다른 모델을 지정할 수 있다 (CLAUDE.md 참고).
 - API 키는 `.env`의 `CLAUDE_API_KEY`에서만 읽는다.
-- 조건 검사 데이터는 더미 JSON(`it_web/data/`, `llm_W1_work/event_db.json`)을 쓴다.
+- 조건 검사 데이터는 더미 JSON(`it_web/data/`, `experiments/week1/llm_work/event_db.json`)을 쓴다.

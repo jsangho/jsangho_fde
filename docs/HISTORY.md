@@ -2,6 +2,83 @@
 
 <!-- 최신 항목을 맨 위에 추가한다. 형식: 날짜 · 한 일 · 결정 · 다음 할 일 -->
 
+## 2026-11-28 (36~45쪽 V2 시도 삭제)
+- 한 일: 사용자 요청으로 36~45쪽 인덱스 V2 두 번의 시도를 지웠다. 로컬: `eval_v2/run1/`, `eval_v2/eval_results_v2.json`, `eval_v2/eval_report_v2.html`, `eval_v2/artifact/eval_report_v2.html`. 아티팩트 https://claude.ai/artifact/5SogYUVPeAzwUUgUHTsPwg(버전 1·2)는 삭제 확인이 세션에서 불가해 지우지 못했다. 사용자가 `/artifacts`에서 직접 삭제해야 한다.
+- 남긴 것: 100쪽 인덱스 결과(`eval_results_v2_100p.json`, `eval_report_v2_100p.html`, 아티팩트 DMTFmHPL1KZvhSc7EhRgFV), 질문 세트(`eval_set_v2.json`), 100쪽 청크와 인덱스(`chunks.jsonl`, `chroma_db`).
+
+## 2026-11-28 (대회 Baseline 제출 파일)
+- 한 일: 대회 사이트(rag-contest.asmr-cove.workers.dev)에서 `policy.pdf`(294쪽)와 `submission_template.json`(질문 250개)을 `experiments/week2/RAG/contest/data/`에 받았다. `baseline.py`: pymupdf4llm(`use_ocr=False`), 쪽 번호를 유지한 전체 텍스트를 RecursiveCharacterTextSplitter 500자·100자 겹침으로 나눠 676개 청크, multilingual-e5-small, Chroma(`db/`) 코사인, 질문마다 Top-5 원문을 contexts에 넣어 `submission.json`(1.23MB)을 만들었다. `check_submission.py`로 형식 검사를 통과했다(id q001~q250 고유, contexts 5개 이하, passage 500자 이하, 3MB 이하). `make_submit_check.py`로 `submit_check.html`(질문별 Top-5, 쪽 번호, 원문)을 만들었다.
+- 결정: 첫 실행은 pymupdf4llm이 OCR(RapidOCR)을 자동으로 돌렸다. 요구는 OCR 끔이므로 `use_ocr=False`로 고쳐 다시 만들었다. 제출은 올리지 않았다(업로드·채점은 사용자가 한다). 점수는 로컬에서 확인할 수 없다(정답 위치 비공개).
+- 다음 할 일: 사이트에 `submission.json`을 올려 MRR@5를 확인한다. 점수가 낮으면 청크 크기와 리랭커를 비교한다.
+
+## 2026-11-28 (v2 100쪽 인덱스)
+- 한 일: 질문은 랜덤 100쪽에서 나왔으므로 답도 그 100쪽에서 찾아야 한다는 지적을 받아, 같은 100쪽으로 RAG 인덱스를 만들었다. `eval_v2/build_index_v2.py`가 베이스라인 방식(조 단위 분할 + 200자·40자 겹침, multilingual-e5-small, Chroma 코사인)으로 615개 청크를 만들었다. `search.py`에 `RAG_DIR` 환경변수를 추가했다(없으면 기존 36~45쪽 인덱스 그대로).
+- 결과(100쪽 인덱스): Recall@5 0.80, MRR 0.64. 근거 충실도 평균 1.97(2점 31, 1점 1). 정책 내 질문인데 보류 5개. 오류 3개(v2-05, v2-24, v2-29: 답변 출력이 max_tokens 2000 한도에 걸림, 채점 전 단계에서 기록).
+- 이전 36~45쪽 인덱스 결과(Recall 0.025)는 이 질문 세트에 맞지 않는 비교였다. 같은 질문 세트를 100쪽 인덱스로 다시 잰 값이 이 결과다.
+- 아티팩트: https://claude.ai/artifact/DMTFmHPL1KZvhSc7EhRgFV (새 링크)
+- 다음 할 일: 답변기의 max_tokens 2000 한도 오류(3건)를 정할지 정한다(베이스라인 변경). 빗나간 8문항(정답 쪽이 Top-5 밖)의 원인을 본다.
+
+## 2026-11-28 (평가 v2 재실행, 시드 2028)
+- 한 일: 같은 지시로 V2를 다시 만들었다. `eval_v2/`에서 시드 2028로 policy.pdf 100쪽을 뽑고(`sample_pages.py`), 기존 Docling으로 파싱했다(`parse_sample.py`, 97쪽에 청크, 빈 쪽 3개). 리프 섹션 청크 272개(40자 미만 제외) 중 시드 2028로 40개를 뽑았다(`build_eval_chunks.py`). 40개 청크에 haiku로 질문을 만들었고(`gen_questions.py`), 이번에는 청크를 교체하지 않았다. 질문이 비는 항목이 나와 "항상 한 문장"을 규칙에 넣고 같은 40개를 다시 생성했다. 이전 실행은 `eval_v2/run1/`에 보관했다.
+- 평가: RAG는 기존 베이스라인(인덱스 67개, 36~45쪽). 결과: Recall@5 0.025(40문항 중 1개, v2-33 p.37, 1위), MRR 0.025, 근거 충실도 7개 모두 2점, 정책 내인데 보류 32개, 응답 오류 1개(v2-02, max_tokens). 정답이 36~45쪽에 있는 문항은 1개뿐이라 이 설정의 최댓값도 1/40이다.
+- 결정: 응답 오류는 답변기를 바꾸지 않고 그 문항만 '오류'로 기록하고 평가를 계속하게 했다(`eval_answer.py`). 리포트 렌더링에서 오류 행과 JSON 문자열 키를 처리하도록 고쳤다.
+- 아티팩트: 같은 파일 경로로 다시 발행해 기존 링크(https://claude.ai/artifact/5SogYUVPeAzwUUgUHTsPwg)의 Version 2가 되었다. 이전 버전(Version 1)은 버전 기록에 남는다. 새 URL이 필요하면 따로 발행해야 한다.
+- 다음 할 일: RAG 인덱스 범위를 정한 뒤 재평가한다(평가 청크를 넣은 참고 실험 여부 결정 필요). 질문 중 목차·요약서·이미지 관련 문항(v2-08, v2-12, v2-15, v2-25)은 약한 질문으로 표시해 둔다.
+
+## 2026-11-28 (랜덤 100쪽 기반 평가 v2)
+- 한 일: 기존 평가 문항이 쉬워서 새 평가 세트를 만들었다. `experiments/week2/RAG/eval_v2/`에 (1) policy.pdf 294쪽에서 시드 2026으로 100쪽을 뽑고(`sample_pages.py`), (2) 기존 파서와 같은 Docling(CPU, OCR 끔)으로 파싱했고(`parse_sample.py`), (3) 리프 섹션 단위로 자른 청크 238개를 만들었다(`build_eval_chunks.py`, 40자 미만 제외). 이 청크는 평가 문제 생성용이며 RAG 인덱스에는 쓰지 않았다. (4) 청크 40개를 시드 고정으로 뽑아 claude-haiku-5-5로 고객 말투의 질문을 만들었다(`gen_questions.py`). 조항이 내용 없음·생성 실패이면 미사용 청크로 교체했다(10개 교체). 결과는 `eval_set_v2.json`.
+- 평가: RAG는 기존 베이스라인 그대로(인덱스 67개 청크, 36~45쪽, `search/`의 retrieve 와 answer). `eval_answer.py`에 `--set --results --report` 인자를 추가했다. 결과: Recall@5 0.025(40문항 중 1개), MRR 0.013, 답변 6개 근거 충실도 전부 2점, 보류 34개(정책 내 질문인데 보류). 정답 쪽이 36~45쪽에 있는 문항은 1개(v2-23)뿐이었고 그것만 검색됐다(2위).
+- 결정: 낮은 Recall의 원인은 답변기가 아니라 인덱스 범위다(정답 대부분이 인덱스 밖). 인덱스를 넓힐지는 사용자가 정한다. 근거 충실도 2점은 '제공된 발췌에 근거함'이고 '정답을 맞힘'이 아니다. v2-02, v2-30은 정답 쪽 대신 41~42쪽 근접 조항으로 답했다. 정답 기준 채점은 아직 없다.
+- 아티팩트: `https://claude.ai/artifact/5SogYUVPeAzwUUgUHTsPwg` (비공개). 페이지의 <title>이 제목으로 쓰였다.
+- 다음 할 일: 인덱스를 100쪽 또는 294쪽으로 넓힐지 정한다. 정답 쪽 기준 판정(정답 청크 대비 맞힘 여부)을 추가한다. 질문 중 법령 개정 조항 문항이 4개로 중복되어 있으니 줄인다.
+
+## 2026-11-28 (답변기 평가와 수정)
+- 한 일: `experiments/week2/RAG/search/eval_set.json`을 만들었다. 질문 10개 중 정책 내 8개의 정답 쪽을 policy.pdf 텍스트에서 직접 확인했다(p.37~44, 정답은 모두 인덱스 범위 36~45 안). 정책 외 2개는 정답 없음. `eval_answer.py`로 검색 Recall@5·MRR, 채점 LLM(claude-haiku-5-5)의 근거 충실도 0·1·2점, 정책 외 보류 정확도를 계산해 `eval_report.html`을 만들었다. 평가 결과는 `eval_results.json`.
+- 결과(수정 후): Recall@5 1.00, MRR 1.00(정책 내 8개 모두 정답 쪽이 1위), 근거 충실도 평균 2.00(8개 모두 2점), 정책 외 보류 2/2. 채점 판정이 너그럽지 않은지 확인하려고 틀린 답(크라운치료를 임플란트 수술로 설명)을 넣었더니 0점이었다.
+- 발견과 수정: (1) quote 검사가 PDF 띄어쓰기('의 료급여')와 엔티티(&lt; → <) 차이로 q05 인용 1건을 가짜 실패로 판정했다. quote 비교를 엔티티 해제와 공백 제거 후 비교로 고쳤다. (2) 보류 기준을 더했다: 본문에 실제로 있는 quote가 하나도 없으면 답하지 않고 보류한다. 이번 평가에서는 발동하지 않았다. 수정 전 결과는 `eval_results_before_fix.json`, `eval_report_before_fix.html`에 남겼다. 수정 전후 인용 수(16→13)는 q05 실패 인용을 버린 것과 모델 출력의 변동이 섞여 있다.
+- 바로잡은 것: eval_set의 q07 근거 조항을 제3조에서 제4조 ②로 고쳤다(재해 기간 문장은 제4조 청크에 있음). 답변기가 '제4조 제2항'이라 한 것이 맞았다.
+- 한계: 질문 10개뿐이고 정책 내 질문은 모두 직접 찾는 질문이라 점수가 천장에 붙었다. 채점은 답변기와 같은 모델이 한다. 정책 외 보류는 점수 하한 -3에 기대고 있다. q09 1위 청크 점수는 -3.498로 여유가 0.5뿐이다. 인덱스는 294쪽 PDF 중 36~45쪽만 담고 있다. 정답 쪽은 모두 그 안에 있지만, 같은 문구가 p.91, p.124 등 다른 특약 구간에도 있어 그 구간 질문은 검색되지 않는다.
+- 다음 할 일: 정책 외 질문과 어려운 정책 내 질문(여러 조항에 걸친 질문)을 늘린다. 점수 하한 -3이 충분한 여유를 주는지 더 많은 정책 외 질문으로 확인한다. 인덱스 범위(36~45쪽) 밖 특약을 넣을지 정한다.
+
+## 2026-11-28 (약관 근거 답변기)
+- 한 일: `experiments/week2/RAG/search/answer.py`에 `answer(question)`을 만들었다. `retrieve(query, 5)`로 찾은 청크 중 리랭커 점수 -3 미만을 뺀 뒤, 남은 청크를 [1]~[5]와 'p.쪽 조항'을 붙여 claude-haiku-5-5에 넘긴다. 출력은 `output_config.format`(JSON 스키마)으로 받는다(answer, citations: n·quote). 쪽과 조항은 모델이 아니라 청크 메타데이터에서 채우고, quote가 청크 본문에 있는지 코드로 검사한다(공백 정규화 후 부분 문자열). 남은 청크가 없으면 모델을 부르지 않고 '약관에서 찾을 수 없습니다.'와 빈 citations로 보류한다. 시스템 프롬프트는 RULES 5가지다. `answer_review.py`로 `answer_review.html`을 만들었다.
+- 검증: test_questions.json 10개 실행. 약관 질문 8개는 답했고, 정책 외 q09·q10은 점수 필터로 청크가 모두 빠져 보류됐다. quote 검사는 통과 9, 실패 3이다. 실패는 q05(모델이 '보험기간'을 '험기간'으로 줄이고, 청크의 '&lt;별첨1&gt;'을 '<별첨1>'로 적음)와 q06 인용 2개(원인은 아직 확인 안 함)다. 검사는 엄격하게 두었고 실패를 숨기지 않았다.
+- 결정: API 키는 환경변수 ANTHROPIC_API_KEY를 먼저 보고, 없으면 .env의 CLAUDE_API_KEY를 읽는다(CLAUDE.md 규칙). 모델은 haiku로 고정했다. 반환에 보류 여부(held)와 버린 인용 수(dropped)를 추가했다.
+- 다음 할 일: quote 실패 원인(공백·문자 변형)을 확인하고, 검사 방식(공백 무시 여부)을 정한다. 실패는 모델 출력 문제이므로 프롬프트에 '글자 그대로 복사'를 강화할지도 본다.
+
+## 2026-11-28 (리랭커 추가와 세 전략 비교)
+- 한 일: `experiments/week2/RAG/search/search.py`의 `hybrid_search(query, k, rerank=False)`에 리랭커를 더했다. BM25 Top-20과 Vector Top-20을 RRF(k=60)로 합친 후보 20개를 `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1`(CPU)로 다시 채점해 Top-k를 고른다. `retrieve(query, k=5)`는 이것을 감싼 최종 검색으로, 반환은 chunk_id·page·clause·text·score(리랭커 점수)다. `compare_rerank.py`로 `rerank_compare.html`을 만들었다(Vector / Hybrid / Hybrid+Rerank 질문당 평균 시간, 질문마다 Top-5 나란히와 순위 변화 ↑↓·NEW, 리랭커 1위 점수 막대그래프).
+- 검증: 질문 10개를 세 전략으로 검색해 HTML을 생성했다. 시간은 세 전략을 모든 질문에 한 번씩 미리 돌린 뒤 쟀다(모델 로딩 제외). 처음에는 첫 실행 비용이 Vector 쪽에 몰려 Vector 0.154s, Hybrid 0.020s로 나왔으므로 순서를 바로잡았다. 현재 평균: Vector 0.016s, Hybrid 0.016s, Hybrid+Rerank 0.643s. 리랭커 1위 점수는 약관 질문 q01~q08이 2.1~8.6, 약관 밖 q09·q10이 -3.5, -6.3으로 나뉜다. q04(2.146)와 q07(2.622)은 약관 질문인데도 낮아서, 점수만으로 임계값을 정하면 약관 질문을 놓칠 수 있다.
+- 결정: 리랭커 점수는 Hybrid의 RRF 점수와 직접 비교하지 않는다(화면 설명에 명시). 리랭커는 LLM이 아니므로 CLAUDE.md의 haiku 제한 대상이 아니다.
+- 다음 할 일: 브라우저에서 rerank_compare.html 확인. 리랭커 점수 임계값으로 약관 밖 질문을 거를지 정한다.
+
+## 2026-11-28 (Chroma 벡터 DB와 검색 데모)
+- 한 일: `experiments/week2/RAG/search/`에 `build_db.py`(chunks.jsonl 67개를 multilingual-e5-small로 임베딩해 `chroma_db`의 컬렉션 policy에 저장, 코사인 거리, 메타데이터 page·section·clause, 문서 'passage: ', 384차원), `test_questions.json`(10개: 약관 답 8개, 약관 밖 2개 q09·q10), `search.py`(vector_search(query, k) → chunk_id·page·clause·text·score, score = 1 - 거리), `server.py`(표준 라이브러리, 기본 포트 8765), `search_demo.html`(검색창, Top-k, threshold 슬라이더, 질문 버튼, 결과 흐림·결과 없음, 오른쪽 청크 전체 탭)을 만들었다.
+- 검증: DB 67개 저장 확인. 질문 10개를 검색했을 때 모두 최고 순위가 해당 쪽·조항에 맞았다. 서버 엔드포인트(/, /api/search, /api/questions, /api/chunks, 잘못된 k는 400)를 응답 확인했다. 검색 화면의 자바스크립트 동작은 브라우저로 보지 않았다.
+- 결정: 기본 포트는 8765. 8000번은 다른 서비스(uvicorn main:app)가 쓰고 있어 건드리지 않았다. 임베딩과 검색은 CPU에서 실행하고 LLM은 쓰지 않았다.
+- 발견: 약관 밖 질문(q09 0.881, q10 0.828)의 최고 유사도가 약관 질문(0.87~0.91)과 겹친다. 임계값 하나로 약관 밖 질문을 걸러내기 어렵다.
+- 다음 할 일: 브라우저에서 검색 화면 동작 확인. 임계값으로 약관 밖 질문을 거를 방법(예: 임계값 재조정, 다른 임베딩 비교)을 정한다.
+
+## 2026-11-28 (policy.pdf 36~45쪽 청킹 비교)
+- 한 일: `experiments/week2/RAG/chunking/`에 36~45쪽을 Docling(CPU, OCR 끔)으로 파싱해 `md/p036.md`~`p045.md`로 저장했다. p038을 고정 길이(200자·40자 겹침), 재귀 분할(RecursiveCharacterTextSplitter 200자·40자 겹침), 문서 구조(줄 맨 앞 제n조)로 나눴다. 메타데이터(page, section, clause, 글자 수)는 LLM 없이 정규식과 PDF 목차로 붙였다. 결과는 `chunk_compare.html`. 36~45쪽 전체를 조 단위로 나눈 뒤 조 안을 200자·40자로 잘라 `chunks.jsonl`(67개, 조 11개)을 만들었다.
+- 결정: section은 PDF 목차의 '제n관' 쪽 범위로 정했다(36~39쪽 제1관, 40~45쪽 제2관). clause는 줄 맨 앞 '제n조'와 그 줄의 제목을 쓴다. 조가 나오기 전의 글(36쪽 맨 앞 2개 청크)은 clause를 빈 값으로 둔다. langchain-text-splitters를 venv에 설치했다.
+- 발견: Docling 출력에 "&lt;별첨1&gt;"처럼 HTML 이스케이프가 남는다. 청크 텍스트에 그대로 들어가므로 검색 전에 정리가 필요할 수 있다.
+- 다음 할 일: chunk_compare.html을 브라우저로 확인하고, 방식별 검색 품질을 비교할지 정한다.
+
+## 2026-11-28 (PDF 파서 3종 비교 화면 만듦)
+- 한 일: `experiments/week2/RAG/pdf_parser_compare/`에 `pdf_parser_compare.py`와 결과 `pdf_parser_compare.html`을 만들었다. policy.pdf(보험 약관)에서 seed 42로 10쪽을 뽑았다(38·78쪽 포함, 선택: 13, 38, 54, 59, 73, 78, 117, 128, 143, 282). pymupdf4llm, Docling, MarkItDown으로 쪽마다 Markdown을 만들고 시간과 글자 수를 쟀다.
+- 결정: CPU만 쓰고 OCR은 껐다(Docling do_ocr=False, pymupdf4llm use_ocr=False). Docling 모델 로딩은 측정에서 뺐다. 파일은 `data/policy.pdf`에 두었다.
+- 설치: venv에 pymupdf4llm, pymupdf, markitdown[pdf], CPU torch, docling 설치. MarkItDown은 [pdf] 추가 설치가 필요했다.
+- 발견: policy.pdf 주소가 `rag-contest.asmr-cove.workers.dev`로 바뀌었다(이전 주소는 DNS 조회 실패). `file` 명령은 256쪽, pymupdf는 294쪽으로 센다.
+- 다음 할 일: 브라우저에서 HTML 확인, 쪽수 차이(256과 294) 원인 확인.
+
+## 2026-11-28 (experiments를 주차별로 나누고 폴더 이름에서 W1, W2를 뺌)
+- 한 일: `experiments/week1/`(llm, llm_work, llm_assignment)과 `experiments/week2/`(RAG)로 나눴다. 이름은 `llm_W1` → `week1/llm`, `llm_W1_work` → `week1/llm_work`, `llm_W1_assignment` → `week1/llm_assignment`, `RAG_W2` → `week2/RAG`. 경로 문자열 46개 파일(코드, README, CLAUDE.md, SPEC, STATE, .gitignore)을 고쳤다.
+- 고친 것: 프로젝트 루트를 상위 폴더 개수로 찾는 코드 18곳(`parents[2]`→`[3]`, common/llm.py `[3]`→`[4]`, 평가 래퍼와 gen 스크립트의 `.parent` 개수)을 한 단계 늘렸다. 패키지 import `from llm_W1_work.…`는 `from llm_work.…`로, judge_score_sonnet의 sys.path는 `experiments/week1`로 바꿨다.
+- 결정: 이 기록(HISTORY)의 과거 항목은 당시 경로 그대로 두었다. 이름 규칙은 week1/week2 아래에서 `llm`, `llm_work`, `llm_assignment`, `RAG`로 했다.
+- 검증: 테스트 34개 파일 통과(종료 코드 0). `experiments/`와 `backend/eval/` 파이썬 파일 컴파일 통과. 각 루트 계산이 `.env`가 있는 `/home/sangho/fde`를 가리키는지 확인. 평가 스크립트는 API 호출이 필요해 실행하지 않았다.
+- 다음 할 일: 평가 스크립트 한 건을 `--limit 1`로 실제 실행해 확인(haiku 사용). `backend/data/sessions.json`에 어제 기록된 세션 항목 1개가 남아 있어 `{}`로 비울지 결정.
+
 ## 2026-11-27 (서비스 이름을 "행사 콜 데스크"에서 "데스큐"로 바꿈)
 - 한 일: 화면 상단바, 탭 제목, 메인 제목을 "데스큐"로 바꿨다(`frontend/app/` 13곳, `backend/CLAUDE.md` 1곳). `npm run build` 통과. legacy-html은 참고용이라 그대로 두었다.
 - 결정: 한글 표기 "데스큐", 영문 표기 "DeskCue". 홈페이지 주소는 `deskcue.jsangho.cloud`. 상표와 도메인 확인은 사용자가 맡았다. 코드 패키지 이름 `apps/event_desk`는 바꾸지 않았다(내부 이름). 주소 연결(DNS)과 배포는 아직 하지 않았다.

@@ -1,4 +1,4 @@
-"""행사 제안 문의용 프롬프트 (experiments/llm_W1_work/llm_scoring_v2.py의 채점 기준 + llm_fc.py의 장비·장소 조회 규칙)."""
+"""행사 제안 문의용 프롬프트 (experiments/week1/llm_work/llm_scoring_v2.py의 채점 기준 + llm_fc.py의 장비·장소 조회 규칙)."""
 
 EVENT_SCORE_SYSTEM = """# 역할
 
@@ -57,7 +57,7 @@ EVENT_CHAT_SYSTEM = """# 역할
 - 장소 이름을 다시 묻는 것은 문의에 장소가 없을 때뿐입니다. 장소가 있고 등록되지 않았다고 나오면 등록된 장소 이름을 알려 주고 고르게 합니다.
 - 행사 제안과 무관한 질문에는 행사 제안 문의로 다시 안내합니다."""
 
-# 1단계: 행사 제안 유형 분류 (experiments/llm_W1_work/llm_cls_v2.py 기준, 출력은 <answer> 태그)
+# 1단계: 행사 제안 유형 분류 (experiments/week1/llm_work/llm_cls_v2.py 기준, 출력은 <answer> 태그)
 EVENT_CLASSIFY_SYSTEM = """# 역할
 
 당신은 행사 기획사의 제안 문의 분류 담당자입니다.
@@ -80,7 +80,7 @@ EVENT_CLASSIFY_SYSTEM = """# 역할
 판정 이유를 한 문장으로 쓰고, 마지막 줄에 아래 형식으로 답합니다.
 <answer>공연 또는 체험 또는 판매 또는 판단 어려움</answer>"""
 
-# 2단계: 행사 제안 정보 추출 (experiments/llm_W1_work/llm_extract_v4.py 기준)
+# 2단계: 행사 제안 정보 추출 (experiments/week1/llm_work/llm_extract_v4.py 기준)
 EVENT_EXTRACT_SYSTEM = """# 역할
 
 당신은 행사 제안 문의에서 주요 정보를 추출하는 담당자입니다.
@@ -105,7 +105,7 @@ EVENT_EXTRACT_SYSTEM = """# 역할
 
 장소, 인원, 예산, 장비, 일정 순서로 한 줄씩 씁니다. 형식은 "항목: 값"입니다. 값이 없으면 "항목: 없음"입니다. 다른 설명은 쓰지 않습니다."""
 
-# 4단계: 행사 계획 채점 (experiments/llm_W1_work/llm_scoring_plan_v5.py, 승인된 루브릭)
+# 4단계: 행사 계획 채점 (experiments/week1/llm_work/llm_scoring_plan_v5.py, 승인된 루브릭)
 EVENT_PLAN_SYSTEM = """# 역할
 
 당신은 행사 제안서의 계획 완성도와 운영 위험을 평가하는 담당자입니다.

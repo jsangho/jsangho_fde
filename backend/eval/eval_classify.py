@@ -38,7 +38,7 @@ IT_WEB_DIR = EVAL_DIR.parent
 PROJECT_DIR = IT_WEB_DIR.parent
 sys.path.insert(0, str(IT_WEB_DIR))
 from apps.event_desk.adapters.outbound.repositories.llm import prompts as P  # noqa: E402  (CLASSIFY_SYSTEM은 수정 없이 그대로 사용)
-LLM_DIR = PROJECT_DIR / "experiments" / "llm_W1"
+LLM_DIR = PROJECT_DIR / "experiments" / "week1" / "llm"
 sys.path.insert(0, str(LLM_DIR))  # 실험 대상 llm_cls.py, llm_cls_v2.py 를 가져오기 위함
 import llm_cls as V1  # noqa: E402
 import llm_cls_v2 as V2  # noqa: E402

@@ -42,7 +42,7 @@ from dotenv import load_dotenv
 EVAL_DIR = Path(__file__).resolve().parent
 IT_WEB_DIR = EVAL_DIR.parent
 PROJECT_DIR = IT_WEB_DIR.parent
-LLM_DIR = PROJECT_DIR / "experiments" / "llm_W1"
+LLM_DIR = PROJECT_DIR / "experiments" / "week1" / "llm"
 sys.path.insert(0, str(LLM_DIR))
 import llm_extract as E1  # noqa: E402  (실험 대상: 원본 그대로 사용)
 import llm_extract_v2 as E2  # noqa: E402

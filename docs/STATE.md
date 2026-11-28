@@ -23,8 +23,8 @@
 - [프로젝트] 서버: `cd backend && uvicorn core.app:app --reload` (운영 `/event/`, 손님 `/my`)
 - [프로젝트] 운영자 비밀번호: `venv/bin/python backend/scripts/set_staff_password.py`
 - [프로젝트] 테스트: `for f in backend/tests/test_*.py; do venv/bin/python $f; done` (각 파일 `모두 통과`, 종료 코드 0)
-- [프로젝트] 분류(경계): `venv/bin/python experiments/llm_W1_work/eval/eval_cls.py --name <이름> --module llm_cls_v2 --data experiments/llm_W1_work/eval/cls_boundary90.jsonl`
-- [프로젝트] 채점(v8): `venv/bin/python experiments/llm_W1_work/eval/eval_score_plan.py --name <이름> --module llm_scoring_plan_v8 --data experiments/llm_W1_work/eval/scoring_eval.jsonl --workers 3`
-- [프로젝트] 평가 페이지 갱신: `venv/bin/python experiments/llm_W1_work/eval/gen/build_report.py`
-- [과제] Few-NERD 최종: `venv/bin/python experiments/llm_W1_assignment/fewner/run_fewner.py --split dev --prompt v5 --name <이름>` (test 재실행 금지)
+- [프로젝트] 분류(경계): `venv/bin/python experiments/week1/llm_work/eval/eval_cls.py --name <이름> --module llm_cls_v2 --data experiments/week1/llm_work/eval/cls_boundary90.jsonl`
+- [프로젝트] 채점(v8): `venv/bin/python experiments/week1/llm_work/eval/eval_score_plan.py --name <이름> --module llm_scoring_plan_v8 --data experiments/week1/llm_work/eval/scoring_eval.jsonl --workers 3`
+- [프로젝트] 평가 페이지 갱신: `venv/bin/python experiments/week1/llm_work/eval/gen/build_report.py`
+- [과제] Few-NERD 최종: `venv/bin/python experiments/week1/llm_assignment/fewner/run_fewner.py --split dev --prompt v5 --name <이름>` (test 재실행 금지)
 - API 키: `.env`의 CLAUDE_API_KEY (값은 출력·기록 금지).

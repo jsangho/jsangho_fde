@@ -45,7 +45,7 @@ from dotenv import load_dotenv  # noqa: E402
 
 EVAL_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = EVAL_DIR.parent.parent
-LLM_DIR = PROJECT_DIR / "experiments" / "llm_W1"
+LLM_DIR = PROJECT_DIR / "experiments" / "week1" / "llm"
 sys.path.insert(0, str(LLM_DIR))  # 실험 대상 llm_scoring.py, llm_scoring_v2.py 를 가져오기 위함
 import llm_scoring as B  # noqa: E402  (베이스라인: 원본 그대로 사용)
 import llm_scoring_v2 as V2  # noqa: E402  (v2: 원본 파이프라인 그대로 사용)

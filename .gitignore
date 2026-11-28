@@ -28,4 +28,4 @@ data/failed.jsonl
 .DS_Store
 
 # 원본 데이터셋(공개 데이터, 필요하면 다시 받는다)
-experiments/llm_W1_assignment/fewner/data/raw/
+experiments/week1/llm_assignment/fewner/data/raw/

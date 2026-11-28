@@ -181,7 +181,7 @@ def session_view(sess: Session) -> dict:
     )
 
 
-EVAL_REPORT_BODY = BASE.parent / "experiments" / "llm_W1_work" / "eval" / "results" / "report_body.html"
+EVAL_REPORT_BODY = BASE.parent / "experiments" / "week1" / "llm_work" / "eval" / "results" / "report_body.html"
 
 
 CUSTOMER_STATUS = DA.CUSTOMER_STATUS  # 값의 원천은 domain/accounts.py
