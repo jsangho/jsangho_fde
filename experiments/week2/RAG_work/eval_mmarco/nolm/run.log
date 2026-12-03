@@ -1,0 +1,8 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2670.29it/s]
+학습 쌍 1200 문항 150
+hard 정답 chunk 중 학습과 겹침: 17 / 126
+rrf {'gold216': {'MRR@5': 0.7404, 'Hit@1': 0.6435, 'Hit@5': 0.8796, 'n': 216}, 'hard126': {'MRR@5': 0.7914, 'Hit@1': 0.746, 'Hit@5': 0.881, 'n': 126}}
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 3250.20it/s]
+base {'gold216': {'MRR@5': 0.8765, 'Hit@1': 0.8102, 'Hit@5': 0.9676, 'n': 216}, 'hard126': {'MRR@5': 0.8657, 'Hit@1': 0.8254, 'Hit@5': 0.9365, 'n': 126}}
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 2561.18it/s]
