@@ -1,0 +1,9 @@
+torch
+sentence-transformers==6.3.0
+chromadb==1.5.9
+rank-bm25==0.2.2
+kiwipiepy==0.25.1
+pymupdf
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4
