@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약관 검색 데모 · policy.pdf 36~45쪽</title>
+<style>
+  :root { --bg:#f6f7f9; --fg:#1d232b; --muted:#6b7480; --line:#dde1e7; --accent:#2563eb; --warn:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans KR", system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:12px 18px; }
+  header h1 { font-size:16px; margin:0 0 4px; }
+  header p { margin:0; font-size:12.5px; color:var(--muted); }
+  .layout { display:grid; grid-template-columns: minmax(0,1fr) 380px; gap:14px; padding:14px 18px; align-items:start; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:8px; }
+  .search { padding:14px; display:grid; gap:12px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .row input[type=text] { flex:1; min-width:240px; padding:9px 11px; font-size:15px; border:1px solid var(--line); border-radius:6px; }
+  button { font:inherit; padding:8px 12px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  select { font:inherit; padding:7px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  label.slider { display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); }
+  label.slider input { width:200px; }
+  label.slider output { min-width:44px; color:var(--fg); font-variant-numeric:tabular-nums; }
+  .qs { display:flex; gap:6px; flex-wrap:wrap; }
+  .qs button { font-size:12.5px; padding:5px 9px; border-radius:14px; }
+  .qs button.out { border-style:dashed; color:var(--warn); }
+  .qs .tag { font-size:11px; margin-left:4px; opacity:.8; }
+  .results { padding:0 14px 14px; display:grid; gap:10px; }
+  .banner { padding:14px; border:1px dashed var(--line); border-radius:8px; color:var(--muted); text-align:center; font-size:14px; }
+  .result { border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .result.dim { opacity:.35; }
+  .result .head { font-size:12.5px; color:var(--muted); display:flex; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
+  .result .head b { color:var(--fg); }
+  .result pre, .chunk pre { margin:0; white-space:pre-wrap; word-break:break-word; font-size:13px; line-height:1.55;
+                            font-family:ui-monospace,"D2Coding",monospace; }
+  .status { padding:0 14px 12px; font-size:12.5px; color:var(--muted); }
+  .side { position:sticky; top:12px; }
+  .tabs { display:flex; border-bottom:1px solid var(--line); }
+  .tabs button { border:0; border-radius:0; border-bottom:2px solid transparent; padding:10px 14px; background:#fafbfc; }
+  .tabs button.on { border-bottom-color:var(--accent); font-weight:600; }
+  .chunks { max-height:calc(100vh - 110px); overflow:auto; padding:8px; display:grid; gap:8px; }
+  .chunk { border:1px solid var(--line); border-radius:6px; padding:8px 10px; }
+  .chunk .head { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .chunk .head b { color:var(--fg); }
+  .err { color:#b91c1c; }
+  @media (max-width: 1000px) { .layout { grid-template-columns:1fr; } .side { position:static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>약관 검색 데모 · policy.pdf 36~45쪽</h1>
+  <p>multilingual-e5-small · Chroma 코사인 · 청크 67개. 점수는 코사인 유사도(1에 가까울수록 비슷함).</p>
+</header>
+
+<div class="layout">
+  <main>
+    <section class="panel">
+      <div class="search">
+        <div class="row">
+          <input id="q" type="text" placeholder="질문을 입력하세요" autocomplete="off">
+          <select id="k" title="Top-k">
+            <option value="1">Top 1</option>
+            <option value="3">Top 3</option>
+            <option value="5" selected>Top 5</option>
+            <option value="10">Top 10</option>
+          </select>
+          <button class="primary" id="go">검색</button>
+        </div>
+        <div class="row">
+          <label class="slider">유사도 threshold
+            <input id="th" type="range" min="0" max="1" step="0.01" value="0">
+            <output id="thOut">0.00</output>
+          </label>
+        </div>
+        <div>
+          <div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">테스트 질문 (버튼을 누르면 바로 검색)</div>
+          <div class="qs" id="qs"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:14px">
+      <div class="status" id="status">검색어를 입력하거나 테스트 질문을 누르세요.</div>
+      <div class="results" id="results"></div>
+    </section>
+  </main>
+
+  <aside class="panel side">
+    <div class="tabs">
+      <button class="on" id="tabChunks">DB 청크 <span id="chunkCount"></span></button>
+    </div>
+    <div class="chunks" id="chunks"></div>
+  </aside>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let lastQuery = '';
+let lastResults = null;
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function clauseText(c) { return c && c.trim() ? c : '(없음)'; }
+
+function render() {
+  const box = $('results');
+  box.replaceChildren();
+  const th = parseFloat($('th').value);
+  $('thOut').textContent = th.toFixed(2);
+  if (!lastResults) return;
+
+  const passed = lastResults.filter(r => r.score >= th).length;
+  $('status').textContent = `"${lastQuery}" · Top ${lastResults.length} · threshold ${th.toFixed(2)} 이상 ${passed}건`;
+
+  if (passed === 0) {
+    box.append(el('div', 'banner', `결과 없음 (모든 결과가 threshold ${th.toFixed(2)} 미만)`));
+    return;
+  }
+  lastResults.forEach((r, i) => {
+    const card = el('div', 'result' + (r.score < th ? ' dim' : ''));
+    const head = el('div', 'head');
+    head.append(el('span', null, '#' + (i + 1)));
+    head.append(el('span', null, '유사도 ' + r.score.toFixed(4)));
+    head.append(el('span', null, '쪽 ' + r.page));
+    head.append(el('span', null, '조항 ' + clauseText(r.clause)));
+    head.append(el('span', null, r.chunk_id));
+    card.append(head, el('pre', null, r.text));
+    box.append(card);
+  });
+}
+
+async function search(q) {
+  const query = q.trim();
+  if (!query) return;
+  $('q').value = query;
+  const k = $('k').value;
+  $('status').textContent = '검색 중...';
+  const res = await fetch(`/api/search?q=${encodeURIComponent(query)}&k=${k}`);
+  const data = await res.json();
+  if (!res.ok) {
+    $('status').innerHTML = '';
+    $('status').append(el('span', 'err', data.error || '검색 실패'));
+    return;
+  }
+  lastQuery = data.query;
+  lastResults = data.results;
+  render();
+}
+
+async function loadQuestions() {
+  const qs = await (await fetch('/api/questions')).json();
+  const box = $('qs');
+  qs.forEach(item => {
+    const b = el('button', item.in_policy ? '' : 'out', item.question);
+    b.title = item.id + (item.in_policy ? ' · 약관 내' : ' · 약관에 없는 질문');
+    if (!item.in_policy) b.append(el('span', 'tag', '· 약관 외'));
+    b.onclick = () => search(item.question);
+    box.append(b);
+  });
+}
+
+async function loadChunks() {
+  const data = await (await fetch('/api/chunks')).json();
+  $('chunkCount').textContent = `(${data.count})`;
+  const box = $('chunks');
+  box.replaceChildren();
+  data.chunks.forEach(c => {
+    const card = el('div', 'chunk');
+    const head = el('div', 'head');
+    head.append(el('b', null, c.chunk_id), document.createTextNode(` · 쪽 ${c.page} · 조항 ${clauseText(c.clause)}`));
+    card.append(head, el('pre', null, c.text));
+    box.append(card);
+  });
+}
+
+$('go').onclick = () => search($('q').value);
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') search($('q').value); });
+$('k').onchange = () => { if (lastQuery) search(lastQuery); };
+$('th').addEventListener('input', render);
+
+loadQuestions();
+loadChunks();
+</script>
+</body>
+</html>

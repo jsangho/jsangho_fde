@@ -29,3 +29,15 @@ data/failed.jsonl
 
 # 원본 데이터셋(공개 데이터, 필요하면 다시 받는다)
 experiments/week1/llm_assignment/fewner/data/raw/
+
+# 실험 산출물(크거나 다시 만들 수 있는 것): 벡터 DB, 학습한 모델, 임베딩, 실행 기록, 압축본
+chroma_db*/
+experiments/week2/RAG/contest/db/
+experiments/week2/RAG_work/eval_mmarco/nolm/ft_model/
+*.npy
+*.zip
+*.log
+
+# 편집기 설정과 외부 강의 저장소(별도 git 저장소)
+.vscode/
+experiments/week3/fde-lecture/

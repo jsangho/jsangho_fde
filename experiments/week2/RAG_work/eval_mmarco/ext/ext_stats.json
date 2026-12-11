@@ -1,0 +1,7 @@
+{
+ "total": 250,
+ "verified": 237,
+ "no_evidence_or_unverbatim": 13,
+ "model": "claude-haiku-5-5",
+ "candidates": "char_wb 2-3gram TF-IDF top60"
+}

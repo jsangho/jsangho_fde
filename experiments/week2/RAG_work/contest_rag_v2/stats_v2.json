@@ -1,0 +1,17 @@
+{
+ "chunks": 852,
+ "chunk_under_150": 10,
+ "chunk_over_500": 0,
+ "chunk_toc_pages": 0,
+ "chunks_with_special": 389,
+ "contexts": 300,
+ "context_under_150": 0,
+ "context_over_500": 0,
+ "context_markdown": 0,
+ "questions_with_overlap": 51,
+ "rerank": true,
+ "format_errors": [
+  "id 누락 또는 중복"
+ ],
+ "file_kb": 338
+}

@@ -1,0 +1,3309 @@
+{
+ "n_chunks": 67,
+ "n_questions": 30,
+ "models": [
+  {
+   "key": "e5-small",
+   "name": "intfloat/multilingual-e5-small",
+   "max_tokens": 512,
+   "dim": 384,
+   "recall5": 0.95,
+   "hit1": 0.6667,
+   "mrr5": 0.8083,
+   "per_question": [
+    {
+     "id": "e01",
+     "top": [
+      {
+       "chunk_id": "c0001",
+       "score": 0.8791,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0018",
+       "score": 0.7973,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0044",
+       "score": 0.7949,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.7941,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0057",
+       "score": 0.7902,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e02",
+     "top": [
+      {
+       "chunk_id": "c0001",
+       "score": 0.8687,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0002",
+       "score": 0.8644,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0004",
+       "score": 0.8249,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0056",
+       "score": 0.823,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0037",
+       "score": 0.8169,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e03",
+     "top": [
+      {
+       "chunk_id": "c0005",
+       "score": 0.9258,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0004",
+       "score": 0.9082,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0003",
+       "score": 0.9042,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0008",
+       "score": 0.9034,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0007",
+       "score": 0.9026,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e04",
+     "top": [
+      {
+       "chunk_id": "c0008",
+       "score": 0.8799,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0007",
+       "score": 0.8729,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0043",
+       "score": 0.8647,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0009",
+       "score": 0.8562,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0004",
+       "score": 0.8558,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e05",
+     "top": [
+      {
+       "chunk_id": "c0010",
+       "score": 0.8872,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0011",
+       "score": 0.8753,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.8575,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.8477,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.8342,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e06",
+     "top": [
+      {
+       "chunk_id": "c0011",
+       "score": 0.8864,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.8596,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0010",
+       "score": 0.8566,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0018",
+       "score": 0.8473,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0012",
+       "score": 0.8437,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e07",
+     "top": [
+      {
+       "chunk_id": "c0017",
+       "score": 0.8863,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.8852,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0019",
+       "score": 0.8838,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0052",
+       "score": 0.8826,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0054",
+       "score": 0.8765,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e08",
+     "top": [
+      {
+       "chunk_id": "c0014",
+       "score": 0.8993,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0064",
+       "score": 0.8707,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0054",
+       "score": 0.8643,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.8637,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.8566,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e09",
+     "top": [
+      {
+       "chunk_id": "c0016",
+       "score": 0.9113,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0015",
+       "score": 0.8278,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0054",
+       "score": 0.8232,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0066",
+       "score": 0.8224,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0029",
+       "score": 0.8213,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e10",
+     "top": [
+      {
+       "chunk_id": "c0016",
+       "score": 0.8513,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0062",
+       "score": 0.7727,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0025",
+       "score": 0.7707,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0053",
+       "score": 0.7701,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0011",
+       "score": 0.7678,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e11",
+     "top": [
+      {
+       "chunk_id": "c0017",
+       "score": 0.907,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0018",
+       "score": 0.9034,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0021",
+       "score": 0.8912,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0052",
+       "score": 0.8765,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0030",
+       "score": 0.8743,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e12",
+     "top": [
+      {
+       "chunk_id": "c0019",
+       "score": 0.9169,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0052",
+       "score": 0.884,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0031",
+       "score": 0.8822,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.8795,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0030",
+       "score": 0.8729,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e13",
+     "top": [
+      {
+       "chunk_id": "c0022",
+       "score": 0.9239,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0021",
+       "score": 0.9084,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0020",
+       "score": 0.8782,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0031",
+       "score": 0.869,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0026",
+       "score": 0.865,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e14",
+     "top": [
+      {
+       "chunk_id": "c0025",
+       "score": 0.8899,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0024",
+       "score": 0.8778,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0033",
+       "score": 0.8724,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0032",
+       "score": 0.8707,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0026",
+       "score": 0.8666,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e15",
+     "top": [
+      {
+       "chunk_id": "c0064",
+       "score": 0.9261,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.915,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0063",
+       "score": 0.9116,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.9067,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0055",
+       "score": 0.902,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e16",
+     "top": [
+      {
+       "chunk_id": "c0021",
+       "score": 0.9337,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0022",
+       "score": 0.9203,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0031",
+       "score": 0.9135,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0047",
+       "score": 0.9126,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0020",
+       "score": 0.8993,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e17",
+     "top": [
+      {
+       "chunk_id": "c0026",
+       "score": 0.9038,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0033",
+       "score": 0.9029,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0032",
+       "score": 0.8943,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0025",
+       "score": 0.886,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0023",
+       "score": 0.8837,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e18",
+     "top": [
+      {
+       "chunk_id": "c0037",
+       "score": 0.9298,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0039",
+       "score": 0.9005,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0038",
+       "score": 0.8954,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0043",
+       "score": 0.8924,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.8902,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e19",
+     "top": [
+      {
+       "chunk_id": "c0039",
+       "score": 0.9276,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0038",
+       "score": 0.8766,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0041",
+       "score": 0.8575,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.8569,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0043",
+       "score": 0.8525,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e20",
+     "top": [
+      {
+       "chunk_id": "c0042",
+       "score": 0.9033,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0041",
+       "score": 0.8787,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0038",
+       "score": 0.8762,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0039",
+       "score": 0.8703,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0037",
+       "score": 0.8655,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e21",
+     "top": [
+      {
+       "chunk_id": "c0041",
+       "score": 0.9226,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0043",
+       "score": 0.9159,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.897,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0040",
+       "score": 0.8962,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0039",
+       "score": 0.8916,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e22",
+     "top": [
+      {
+       "chunk_id": "c0043",
+       "score": 0.8949,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0040",
+       "score": 0.8908,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0041",
+       "score": 0.8896,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0044",
+       "score": 0.8861,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.8716,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e23",
+     "top": [
+      {
+       "chunk_id": "c0040",
+       "score": 0.8449,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0043",
+       "score": 0.8411,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0036",
+       "score": 0.8354,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.8242,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0004",
+       "score": 0.8164,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e24",
+     "top": [
+      {
+       "chunk_id": "c0045",
+       "score": 0.9208,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0027",
+       "score": 0.8938,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0044",
+       "score": 0.883,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0046",
+       "score": 0.8811,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0065",
+       "score": 0.876,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e25",
+     "top": [
+      {
+       "chunk_id": "c0053",
+       "score": 0.9035,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0054",
+       "score": 0.8966,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0052",
+       "score": 0.8899,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.8878,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0055",
+       "score": 0.8869,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e26",
+     "top": [
+      {
+       "chunk_id": "c0054",
+       "score": 0.9294,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0055",
+       "score": 0.9172,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0053",
+       "score": 0.915,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0050",
+       "score": 0.9093,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.8991,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e27",
+     "top": [
+      {
+       "chunk_id": "c0056",
+       "score": 0.8684,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0038",
+       "score": 0.8279,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0057",
+       "score": 0.8276,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.827,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0032",
+       "score": 0.823,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e28",
+     "top": [
+      {
+       "chunk_id": "c0065",
+       "score": 0.9355,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0056",
+       "score": 0.9179,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0064",
+       "score": 0.9106,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0055",
+       "score": 0.8914,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.8892,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e29",
+     "top": [
+      {
+       "chunk_id": "c0067",
+       "score": 0.9436,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0056",
+       "score": 0.9271,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0066",
+       "score": 0.9168,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0055",
+       "score": 0.9059,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0030",
+       "score": 0.9055,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e30",
+     "top": [
+      {
+       "chunk_id": "c0066",
+       "score": 0.9137,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0064",
+       "score": 0.8903,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0065",
+       "score": 0.8856,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0029",
+       "score": 0.8826,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0050",
+       "score": 0.877,
+       "gold": false
+      }
+     ]
+    }
+   ],
+   "status": "완료",
+   "load_sec": 3.5,
+   "encode_sec": 1.6
+  },
+  {
+   "key": "bge-m3-ko",
+   "name": "dragonkue/BGE-m3-ko",
+   "max_tokens": 8192,
+   "dim": 1024,
+   "recall5": 1.0,
+   "hit1": 0.8,
+   "mrr5": 0.8817,
+   "per_question": [
+    {
+     "id": "e01",
+     "top": [
+      {
+       "chunk_id": "c0001",
+       "score": 0.5436,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0015",
+       "score": 0.418,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0019",
+       "score": 0.3242,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0016",
+       "score": 0.306,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0017",
+       "score": 0.3002,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e02",
+     "top": [
+      {
+       "chunk_id": "c0002",
+       "score": 0.5845,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0001",
+       "score": 0.5738,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0022",
+       "score": 0.3775,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0038",
+       "score": 0.3677,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0005",
+       "score": 0.3664,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e03",
+     "top": [
+      {
+       "chunk_id": "c0004",
+       "score": 0.7192,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0003",
+       "score": 0.6999,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0005",
+       "score": 0.679,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0008",
+       "score": 0.6186,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0006",
+       "score": 0.6108,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e04",
+     "top": [
+      {
+       "chunk_id": "c0007",
+       "score": 0.5305,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0008",
+       "score": 0.5122,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0009",
+       "score": 0.502,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0003",
+       "score": 0.4644,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0006",
+       "score": 0.4539,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e05",
+     "top": [
+      {
+       "chunk_id": "c0010",
+       "score": 0.5782,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0011",
+       "score": 0.5602,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.4238,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0018",
+       "score": 0.4097,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.4088,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e06",
+     "top": [
+      {
+       "chunk_id": "c0011",
+       "score": 0.6328,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0010",
+       "score": 0.535,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0012",
+       "score": 0.5057,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.4472,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0017",
+       "score": 0.4214,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e07",
+     "top": [
+      {
+       "chunk_id": "c0019",
+       "score": 0.6544,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0017",
+       "score": 0.6428,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0014",
+       "score": 0.6337,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0012",
+       "score": 0.6238,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.6108,
+       "gold": true
+      }
+     ]
+    },
+    {
+     "id": "e08",
+     "top": [
+      {
+       "chunk_id": "c0014",
+       "score": 0.6836,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.5666,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0063",
+       "score": 0.5378,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0050",
+       "score": 0.5272,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.5103,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e09",
+     "top": [
+      {
+       "chunk_id": "c0016",
+       "score": 0.7071,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0029",
+       "score": 0.4332,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0051",
+       "score": 0.4317,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0015",
+       "score": 0.4017,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0050",
+       "score": 0.3987,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e10",
+     "top": [
+      {
+       "chunk_id": "c0016",
+       "score": 0.5747,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0024",
+       "score": 0.2748,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0025",
+       "score": 0.2681,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0062",
+       "score": 0.2374,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0048",
+       "score": 0.2118,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e11",
+     "top": [
+      {
+       "chunk_id": "c0017",
+       "score": 0.7135,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0018",
+       "score": 0.5755,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0048",
+       "score": 0.547,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0030",
+       "score": 0.533,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.5282,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e12",
+     "top": [
+      {
+       "chunk_id": "c0061",
+       "score": 0.7213,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0019",
+       "score": 0.716,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0052",
+       "score": 0.5743,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0031",
+       "score": 0.5319,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0014",
+       "score": 0.5268,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e13",
+     "top": [
+      {
+       "chunk_id": "c0022",
+       "score": 0.7737,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0021",
+       "score": 0.6264,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0026",
+       "score": 0.5833,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0020",
+       "score": 0.4822,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0032",
+       "score": 0.481,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e14",
+     "top": [
+      {
+       "chunk_id": "c0024",
+       "score": 0.6378,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0025",
+       "score": 0.632,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0023",
+       "score": 0.431,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0062",
+       "score": 0.4234,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0033",
+       "score": 0.4213,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e15",
+     "top": [
+      {
+       "chunk_id": "c0058",
+       "score": 0.7552,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.7139,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0063",
+       "score": 0.6992,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0064",
+       "score": 0.6936,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0059",
+       "score": 0.6414,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e16",
+     "top": [
+      {
+       "chunk_id": "c0021",
+       "score": 0.7097,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0048",
+       "score": 0.7074,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0031",
+       "score": 0.7015,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0020",
+       "score": 0.6776,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0032",
+       "score": 0.6534,
+       "gold": true
+      }
+     ]
+    },
+    {
+     "id": "e17",
+     "top": [
+      {
+       "chunk_id": "c0033",
+       "score": 0.7377,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0023",
+       "score": 0.6481,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0026",
+       "score": 0.6365,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0032",
+       "score": 0.6306,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0025",
+       "score": 0.6255,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e18",
+     "top": [
+      {
+       "chunk_id": "c0037",
+       "score": 0.7498,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0038",
+       "score": 0.643,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.6144,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0039",
+       "score": 0.6127,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0036",
+       "score": 0.5589,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e19",
+     "top": [
+      {
+       "chunk_id": "c0039",
+       "score": 0.7448,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0038",
+       "score": 0.6188,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.5082,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.4793,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0034",
+       "score": 0.4386,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e20",
+     "top": [
+      {
+       "chunk_id": "c0042",
+       "score": 0.7971,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0038",
+       "score": 0.6591,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0039",
+       "score": 0.6586,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0037",
+       "score": 0.6437,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0041",
+       "score": 0.5982,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e21",
+     "top": [
+      {
+       "chunk_id": "c0043",
+       "score": 0.7355,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.7136,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0041",
+       "score": 0.7091,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0040",
+       "score": 0.6912,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0044",
+       "score": 0.6901,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e22",
+     "top": [
+      {
+       "chunk_id": "c0044",
+       "score": 0.6875,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0043",
+       "score": 0.6353,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0040",
+       "score": 0.6009,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.5324,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0041",
+       "score": 0.5307,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e23",
+     "top": [
+      {
+       "chunk_id": "c0040",
+       "score": 0.5369,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0036",
+       "score": 0.4529,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.4303,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0043",
+       "score": 0.4243,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0041",
+       "score": 0.3906,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e24",
+     "top": [
+      {
+       "chunk_id": "c0045",
+       "score": 0.7844,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0046",
+       "score": 0.6524,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0044",
+       "score": 0.5671,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0027",
+       "score": 0.5557,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0022",
+       "score": 0.5365,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e25",
+     "top": [
+      {
+       "chunk_id": "c0053",
+       "score": 0.7232,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0055",
+       "score": 0.6826,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0054",
+       "score": 0.6156,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.5872,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.5672,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e26",
+     "top": [
+      {
+       "chunk_id": "c0055",
+       "score": 0.7548,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0054",
+       "score": 0.7202,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0050",
+       "score": 0.6908,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0053",
+       "score": 0.6845,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.6272,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e27",
+     "top": [
+      {
+       "chunk_id": "c0056",
+       "score": 0.6582,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0057",
+       "score": 0.5506,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.5225,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0038",
+       "score": 0.4974,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0004",
+       "score": 0.4524,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e28",
+     "top": [
+      {
+       "chunk_id": "c0065",
+       "score": 0.7779,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0064",
+       "score": 0.625,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0056",
+       "score": 0.5993,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0055",
+       "score": 0.5795,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0053",
+       "score": 0.5717,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e29",
+     "top": [
+      {
+       "chunk_id": "c0067",
+       "score": 0.807,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0066",
+       "score": 0.7272,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0056",
+       "score": 0.6858,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0031",
+       "score": 0.6483,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.6371,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e30",
+     "top": [
+      {
+       "chunk_id": "c0066",
+       "score": 0.7125,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0029",
+       "score": 0.6121,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0051",
+       "score": 0.5889,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0064",
+       "score": 0.5721,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0054",
+       "score": 0.5431,
+       "gold": false
+      }
+     ]
+    }
+   ],
+   "status": "완료",
+   "load_sec": 41.5,
+   "encode_sec": 25.6
+  },
+  {
+   "key": "kure-v1",
+   "name": "nlpai-lab/KURE-v1",
+   "max_tokens": 8192,
+   "dim": 1024,
+   "recall5": 0.9667,
+   "hit1": 0.8333,
+   "mrr5": 0.8917,
+   "per_question": [
+    {
+     "id": "e01",
+     "top": [
+      {
+       "chunk_id": "c0001",
+       "score": 0.5452,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0015",
+       "score": 0.4464,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0019",
+       "score": 0.3698,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0061",
+       "score": 0.3504,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0060",
+       "score": 0.3483,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e02",
+     "top": [
+      {
+       "chunk_id": "c0002",
+       "score": 0.658,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0001",
+       "score": 0.6566,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0059",
+       "score": 0.5061,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.4714,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0022",
+       "score": 0.4687,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e03",
+     "top": [
+      {
+       "chunk_id": "c0004",
+       "score": 0.7552,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0005",
+       "score": 0.7381,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0003",
+       "score": 0.7315,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0006",
+       "score": 0.6813,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0008",
+       "score": 0.6589,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e04",
+     "top": [
+      {
+       "chunk_id": "c0007",
+       "score": 0.5999,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0008",
+       "score": 0.5743,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0009",
+       "score": 0.5681,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0003",
+       "score": 0.5572,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0043",
+       "score": 0.5409,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e05",
+     "top": [
+      {
+       "chunk_id": "c0010",
+       "score": 0.6371,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0011",
+       "score": 0.605,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.5131,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0018",
+       "score": 0.4922,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.4898,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e06",
+     "top": [
+      {
+       "chunk_id": "c0011",
+       "score": 0.6837,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0010",
+       "score": 0.6137,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0012",
+       "score": 0.5788,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.536,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0052",
+       "score": 0.5044,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e07",
+     "top": [
+      {
+       "chunk_id": "c0019",
+       "score": 0.6784,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0014",
+       "score": 0.6729,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0017",
+       "score": 0.6655,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0012",
+       "score": 0.6401,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0013",
+       "score": 0.627,
+       "gold": true
+      }
+     ]
+    },
+    {
+     "id": "e08",
+     "top": [
+      {
+       "chunk_id": "c0014",
+       "score": 0.7185,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.5928,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0050",
+       "score": 0.5907,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0064",
+       "score": 0.5576,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0063",
+       "score": 0.5557,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e09",
+     "top": [
+      {
+       "chunk_id": "c0016",
+       "score": 0.7693,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0029",
+       "score": 0.4816,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0051",
+       "score": 0.4783,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0015",
+       "score": 0.462,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0050",
+       "score": 0.4459,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e10",
+     "top": [
+      {
+       "chunk_id": "c0016",
+       "score": 0.5897,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0025",
+       "score": 0.3097,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0024",
+       "score": 0.2967,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0062",
+       "score": 0.2959,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0061",
+       "score": 0.2929,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e11",
+     "top": [
+      {
+       "chunk_id": "c0017",
+       "score": 0.7543,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0018",
+       "score": 0.6779,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0051",
+       "score": 0.6391,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0030",
+       "score": 0.6365,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0048",
+       "score": 0.6252,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e12",
+     "top": [
+      {
+       "chunk_id": "c0019",
+       "score": 0.7443,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0061",
+       "score": 0.7267,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0052",
+       "score": 0.5987,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0014",
+       "score": 0.5786,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0031",
+       "score": 0.5546,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e13",
+     "top": [
+      {
+       "chunk_id": "c0022",
+       "score": 0.7969,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0021",
+       "score": 0.6834,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0026",
+       "score": 0.6576,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0020",
+       "score": 0.5773,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0047",
+       "score": 0.5721,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e14",
+     "top": [
+      {
+       "chunk_id": "c0025",
+       "score": 0.6493,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0024",
+       "score": 0.6362,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0023",
+       "score": 0.5079,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0033",
+       "score": 0.4875,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0062",
+       "score": 0.4847,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e15",
+     "top": [
+      {
+       "chunk_id": "c0058",
+       "score": 0.792,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.7637,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0064",
+       "score": 0.7588,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0063",
+       "score": 0.7449,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0055",
+       "score": 0.6915,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e16",
+     "top": [
+      {
+       "chunk_id": "c0048",
+       "score": 0.763,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0021",
+       "score": 0.7572,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0031",
+       "score": 0.7557,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0020",
+       "score": 0.7315,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0047",
+       "score": 0.7163,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e17",
+     "top": [
+      {
+       "chunk_id": "c0033",
+       "score": 0.7675,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0023",
+       "score": 0.7041,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0026",
+       "score": 0.6949,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0032",
+       "score": 0.6857,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0025",
+       "score": 0.6727,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e18",
+     "top": [
+      {
+       "chunk_id": "c0037",
+       "score": 0.795,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0038",
+       "score": 0.7141,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0039",
+       "score": 0.7057,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.6948,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0036",
+       "score": 0.6511,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e19",
+     "top": [
+      {
+       "chunk_id": "c0039",
+       "score": 0.7921,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0038",
+       "score": 0.6587,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.6115,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.6041,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.5589,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e20",
+     "top": [
+      {
+       "chunk_id": "c0042",
+       "score": 0.8112,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0039",
+       "score": 0.7178,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0038",
+       "score": 0.7105,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0037",
+       "score": 0.6873,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0041",
+       "score": 0.663,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e21",
+     "top": [
+      {
+       "chunk_id": "c0043",
+       "score": 0.7721,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.7573,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0041",
+       "score": 0.748,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0044",
+       "score": 0.7355,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0040",
+       "score": 0.7286,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e22",
+     "top": [
+      {
+       "chunk_id": "c0044",
+       "score": 0.7162,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0043",
+       "score": 0.7007,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0040",
+       "score": 0.6492,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.6167,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0041",
+       "score": 0.5799,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e23",
+     "top": [
+      {
+       "chunk_id": "c0040",
+       "score": 0.5961,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0036",
+       "score": 0.5051,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0042",
+       "score": 0.4983,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0043",
+       "score": 0.4786,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0041",
+       "score": 0.4672,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e24",
+     "top": [
+      {
+       "chunk_id": "c0045",
+       "score": 0.8058,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0046",
+       "score": 0.7125,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0044",
+       "score": 0.6743,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0022",
+       "score": 0.6245,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0027",
+       "score": 0.6188,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e25",
+     "top": [
+      {
+       "chunk_id": "c0055",
+       "score": 0.7575,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0053",
+       "score": 0.7556,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0054",
+       "score": 0.6955,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.6858,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.6826,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e26",
+     "top": [
+      {
+       "chunk_id": "c0055",
+       "score": 0.8038,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0054",
+       "score": 0.7751,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0050",
+       "score": 0.7526,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.7064,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0053",
+       "score": 0.7018,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e27",
+     "top": [
+      {
+       "chunk_id": "c0056",
+       "score": 0.6756,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0057",
+       "score": 0.6428,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0038",
+       "score": 0.5878,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.5857,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0063",
+       "score": 0.5509,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e28",
+     "top": [
+      {
+       "chunk_id": "c0065",
+       "score": 0.8053,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0064",
+       "score": 0.7073,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0056",
+       "score": 0.6981,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0055",
+       "score": 0.6863,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0058",
+       "score": 0.6734,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e29",
+     "top": [
+      {
+       "chunk_id": "c0067",
+       "score": 0.8462,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0066",
+       "score": 0.7879,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0056",
+       "score": 0.779,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0031",
+       "score": 0.7397,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0028",
+       "score": 0.7357,
+       "gold": false
+      }
+     ]
+    },
+    {
+     "id": "e30",
+     "top": [
+      {
+       "chunk_id": "c0066",
+       "score": 0.735,
+       "gold": true
+      },
+      {
+       "chunk_id": "c0029",
+       "score": 0.6767,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0064",
+       "score": 0.6468,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0051",
+       "score": 0.6436,
+       "gold": false
+      },
+      {
+       "chunk_id": "c0065",
+       "score": 0.6262,
+       "gold": false
+      }
+     ]
+    }
+   ],
+   "status": "완료",
+   "load_sec": 40.7,
+   "encode_sec": 23.6
+  },
+  {
+   "key": "voyage-4",
+   "name": "voyage-4",
+   "max_tokens": 32000,
+   "dim": 1024,
+   "status": "건너뜀: VOYAGE_API_KEY 없음"
+  }
+ ],
+ "questions": [
+  {
+   "id": "e01",
+   "question": "부활(효력회복)이란 무엇인가요?",
+   "gold": [
+    "c0001"
+   ]
+  },
+  {
+   "id": "e02",
+   "question": "약관에서 영업일에 제외되는 날은 어떤 날인가요?",
+   "gold": [
+    "c0002"
+   ]
+  },
+  {
+   "id": "e03",
+   "question": "한국표준질병·사인분류 코드는 진단 당시 어떤 기준으로 판단하나요?",
+   "gold": [
+    "c0003",
+    "c0004"
+   ]
+  },
+  {
+   "id": "e04",
+   "question": "제9차 개정과 제10차 개정 분류 기준이 다를 때 어떻게 판단하나요?",
+   "gold": [
+    "c0007",
+    "c0008"
+   ]
+  },
+  {
+   "id": "e05",
+   "question": "유치는 어떤 치아를 말하나요?",
+   "gold": [
+    "c0010"
+   ]
+  },
+  {
+   "id": "e06",
+   "question": "선천적 기형치아는 치아의 정의에 포함되나요?",
+   "gold": [
+    "c0011"
+   ]
+  },
+  {
+   "id": "e07",
+   "question": "치아치료란 무엇인가요?",
+   "gold": [
+    "c0012",
+    "c0013"
+   ]
+  },
+  {
+   "id": "e08",
+   "question": "크라운치료란 무엇인가요?",
+   "gold": [
+    "c0014"
+   ]
+  },
+  {
+   "id": "e09",
+   "question": "충전치료에 쓰이는 아말감은 어떤 재료인가요?",
+   "gold": [
+    "c0016"
+   ]
+  },
+  {
+   "id": "e10",
+   "question": "글래스아이노머는 어떤 재료인가요?",
+   "gold": [
+    "c0016"
+   ]
+  },
+  {
+   "id": "e11",
+   "question": "치열교정을 위해 치아를 뽑는 경우는 발치치료에서 제외되나요?",
+   "gold": [
+    "c0018"
+   ]
+  },
+  {
+   "id": "e12",
+   "question": "치수치료(신경치료)란 무엇인가요?",
+   "gold": [
+    "c0019"
+   ]
+  },
+  {
+   "id": "e13",
+   "question": "치석제거 급여 인정 기준이 폐지되면 회사는 어떤 기준을 따르나요?",
+   "gold": [
+    "c0022"
+   ]
+  },
+  {
+   "id": "e14",
+   "question": "파노라마 촬영 진료행위 코드 G9701은 무엇에 해당하나요?",
+   "gold": [
+    "c0025"
+   ]
+  },
+  {
+   "id": "e15",
+   "question": "크라운치료보험금은 최초계약 2년 미만에 연간 몇 개까지 지급되나요?",
+   "gold": [
+    "c0028"
+   ]
+  },
+  {
+   "id": "e16",
+   "question": "치석제거(스케일링) 치료보험금의 지급사유는 무엇인가요?",
+   "gold": [
+    "c0032"
+   ]
+  },
+  {
+   "id": "e17",
+   "question": "파노라마 촬영 보험금은 어떤 경우에 지급하나요?",
+   "gold": [
+    "c0033"
+   ]
+  },
+  {
+   "id": "e18",
+   "question": "장해지급률이 재해일로부터 180일 이내에 확정되지 않으면 어떻게 하나요?",
+   "gold": [
+    "c0037"
+   ]
+  },
+  {
+   "id": "e19",
+   "question": "간이 10년 미만 계약에서 장해상태가 악화되면 언제까지 반영하나요?",
+   "gold": [
+    "c0038",
+    "c0039"
+   ]
+  },
+  {
+   "id": "e20",
+   "question": "한시장해는 기간이 몇 년 이상이면 장해지급률을 정하나요?",
+   "gold": [
+    "c0042"
+   ]
+  },
+  {
+   "id": "e21",
+   "question": "두 가지 이상의 장해가 생기면 장해지급률은 어떻게 결정하나요?",
+   "gold": [
+    "c0043"
+   ]
+  },
+  {
+   "id": "e22",
+   "question": "같은 신체부위에 두 가지 이상의 장해가 발생하면 어떻게 적용하나요?",
+   "gold": [
+    "c0044"
+   ]
+  },
+  {
+   "id": "e23",
+   "question": "동일한 재해의 의미는 무엇인가요?",
+   "gold": [
+    "c0040"
+   ]
+  },
+  {
+   "id": "e24",
+   "question": "보험금 지급사유에 대해 보험수익자와 회사가 합의하지 못하면 제3자는 누가 정하나요?",
+   "gold": [
+    "c0045"
+   ]
+  },
+  {
+   "id": "e25",
+   "question": "같은 치아에 치아치료를 두 번 이상 받은 경우 몇 회까지 지급하나요?",
+   "gold": [
+    "c0053"
+   ]
+  },
+  {
+   "id": "e26",
+   "question": "크라운치료, 충전치료 중 두 가지 이상을 같은 치아에 동시에 받으면 어떻게 지급하나요?",
+   "gold": [
+    "c0055"
+   ]
+  },
+  {
+   "id": "e27",
+   "question": "연간 보장한도 산정의 기준일자는 언제인가요?",
+   "gold": [
+    "c0056"
+   ]
+  },
+  {
+   "id": "e28",
+   "question": "최초계약의 계약일부터 1년 미만에 제2호 치료보험금이 발생하면 어떻게 지급하나요?",
+   "gold": [
+    "c0064",
+    "c0065"
+   ]
+  },
+  {
+   "id": "e29",
+   "question": "치과의사와 치료일정 협의로 보험기간 만료 후 치료를 받는 경우 언제까지 보험금을 지급하나요?",
+   "gold": [
+    "c0067"
+   ]
+  },
+  {
+   "id": "e30",
+   "question": "충전치료 보험금의 감액지급은 어떤 날을 기준으로 계산하나요?",
+   "gold": [
+    "c0066"
+   ]
+  }
+ ],
+ "chunks": {
+  "c0001": {
+   "page": 36,
+   "clause": "",
+   "text": "<!-- image -->\n\n## 부활(효력회복)\n\n보험료 납입을 연체하여 계약이 해지되고 계약자가 해약환급금을 받지 않은 경우에 회사가 정하는 소정의 절차에 따라 해지된 계약을 다시 되 살리는 일\n\n- 라. 영업일 : 회사가 영업점에서 정상적으로 영업하는 날을 말하며, 토요일, 근로자의 날, \"관공서의 공휴일에 관한 규정\"(&lt;별첨1&gt; 참조)에 "
+  },
+  "c0002": {
+   "page": 36,
+   "clause": "",
+   "text": "의 날, \"관공서의 공휴일에 관한 규정\"(&lt;별첨1&gt; 참조)에 따른 공휴일 및 대체공휴일을 제외합니다.\n\n"
+  },
+  "c0003": {
+   "page": 36,
+   "clause": "제2조의2 한국표준질병·사인분류 적용 기준",
+   "text": "## 제2조의2 한국표준질병·사인분류 적용 기준\n\n- ① 이 약관(특약포함)에서 한국표준질병·사인분류 상의 질병 및 재해 분류 코드는 제9차 개정 한국표준질병·사인분류(통계청 고시 제2025-299호, 2026. 1. 1 시행) 상의 분류코드이며, 이후 한국표준질병·사인분류가 개정되는 경우에는 질병의 진단 및 재해 발생 당시에 시행되고 있는 한 국표준질병·"
+  },
+  "c0004": {
+   "page": 36,
+   "clause": "제2조의2 한국표준질병·사인분류 적용 기준",
+   "text": "경우에는 질병의 진단 및 재해 발생 당시에 시행되고 있는 한 국표준질병·사인분류를 기준으로 판단합니다.\n- ② 이 약관(특약포함)에서 정한 보장 여부의 판단은 질병의 진단 및 재해 발생 당시의 한국표준질병·사인분류를 기준으로 하며, 이후 한국표준질 병·사인분류 개정으로 분류코드가 변경되더라도 이 약관(특약포함)에서\n보장하는 분류코드의 해당 여부를 다시 판단"
+  },
+  "c0005": {
+   "page": 36,
+   "clause": "제2조의2 한국표준질병·사인분류 적용 기준",
+   "text": "더라도 이 약관(특약포함)에서\n보장하는 분류코드의 해당 여부를 다시 판단하지 않습니다.\n\n- ③ 제1항을 적용함에 있어 이 약관(특약포함)에서 진단 기준을 별도로 정 한 경우에는 그에 따릅니다.\n\n## 한국표준질병 ․ 사인분류\n\n국민의 보건의료 복지행정의 수행과 의학연구를 위해 한국인의 질병 및 사인 에 대하여 의무기록자료 및 사망원인통계조사(질병이환 및 "
+  },
+  "c0006": {
+   "page": 37,
+   "clause": "제2조의2 한국표준질병·사인분류 적용 기준",
+   "text": " 질병 및 사인 에 대하여 의무기록자료 및 사망원인통계조사(질병이환 및 사망자료)등의 표 준 통계를 세계보건기구(WHO)의 국제질병분류 ICD를 기초로 그 성질의 유 사성에 따라 체계적으로 유형화한 것\n\n## 사례예시\n\n- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사인"
+  },
+  "c0007": {
+   "page": 37,
+   "clause": "제2조의2 한국표준질병·사인분류 적용 기준",
+   "text": " 보장 하는 질병에 해당하나, 진단 당시 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준으로는 약관상 보장하는 질병에 해당하지 않을 경우에는 보험금 지급사유로 보지 않습니다.\n- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하는 질병에 해당되지 않으나, 진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로 "
+  },
+  "c0008": {
+   "page": 37,
+   "clause": "제2조의2 한국표준질병·사인분류 적용 기준",
+   "text": "진단 당시 제10차 개정 한국표준질병·사인 분류가 적용되고 그 기준으로 약관상 보장하는 질병에 해당하는 경우에는 보험금 지급사유에 해당됩니다.\n- 피보험자가 제9차 개정 한국표준질병·사인분류 기준에서는 약관에서 보장 하지 않는 질병으로 보험금 청구가 되어 보험금 지급이 거절되었으나, 이 후 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준에서는 보장 "
+  },
+  "c0009": {
+   "page": 37,
+   "clause": "제2조의2 한국표준질병·사인분류 적용 기준",
+   "text": " 후 제10차 개정 한국표준질병·사인분류가 적용되고 그 기준에서는 보장 하는 질병에 해당된다고 하더라도 보험금지급사유로 보지 않습니다.\n\n"
+  },
+  "c0010": {
+   "page": 37,
+   "clause": "제2조의3 \"유치\", \"영구치\" 및 \"치아\"의 정의",
+   "text": "## 제2조의3 \"유치\", \"영구치\" 및 \"치아\"의 정의\n\n- ① 이 계약에 있어서 \"유치\"란 젖먹이 때 나서 아직 영구치가 나지 않은 치아를 말합니다.\n- ② 이 계약에 있어서 \"영구치\"란 유치(젖니)가 빠진 후 나는 자연치아를 말합니다. 다만, 제3대구치(사랑니), 과잉치[치식에 맞지 않고 여분으로 난 치아] 및 선천적 기형치아(왜소치 등 모양 이상치아"
+  },
+  "c0011": {
+   "page": 37,
+   "clause": "제2조의3 \"유치\", \"영구치\" 및 \"치아\"의 정의",
+   "text": "지 않고 여분으로 난 치아] 및 선천적 기형치아(왜소치 등 모양 이상치아)는 제외합니다.\n- ③ 이 계약에 있어서 \"치아\"란 제1항에서 정한 \"유치\"와 제2항에서 정한 \"영구치\"를 말합니다.\n"
+  },
+  "c0012": {
+   "page": 38,
+   "clause": "제2조의4 \"치아관련 질병\", \"치아치료\"의 정의 및 진단확정",
+   "text": "## 제2조의4 \"치아관련 질병\", \"치아치료\"의 정의 및 진단확정\n\n- ① 이 계약에 있어서 \"치아관련 질병\"이라 함은 제9차 개정 한국표준질병․ 사인분류 중 &lt;부표5&gt; \"치아관련 질병 분류표\"에 해당하는 항목을 말합 니다.\n- ② 이 계약에 있어서 \"치아치료\"란 치과의사에 의한 제2조의5(\"크라운치 료\"의 정의), 제2조의6(\"충전치료\"의 정"
+  },
+  "c0013": {
+   "page": 38,
+   "clause": "제2조의4 \"치아관련 질병\", \"치아치료\"의 정의 및 진단확정",
+   "text": " 의한 제2조의5(\"크라운치 료\"의 정의), 제2조의6(\"충전치료\"의 정의), 제2조의7(\"발치치료\"의 정 의), 제2조의8[\"치수치료(신경치료)\"의 정의] 및 제2조의9[\"치석제거(스 케일링)치료\"의 정의]에서 정한 치료를 말합니다.\n- ③ \"치아관련 질병\" 및 \"치아치료\"의 진단확정은 의료기관의 치과의사에 의합니다.\n\n"
+  },
+  "c0014": {
+   "page": 38,
+   "clause": "제2조의5 \"크라운치료\"의 정의",
+   "text": "## 제2조의5 \"크라운치료\"의 정의\n\n이 계약에 있어서 \"크라운치료\"란 치관장착(Crown)치료를 말하며 치아에 손상이 생겨 삭제량이 많은 경우 또는 신경치료로 인해 치아의 강도가 약 해질 것이 예상되는 경우 등에 치아 전체를 금속 등의 재료로 씌우는 치 료를 말합니다.\n\n"
+  },
+  "c0015": {
+   "page": 38,
+   "clause": "제2조의6 \"충전치료\"의 정의",
+   "text": "## 제2조의6 \"충전치료\"의 정의\n\n- ① 이 계약에 있어서 \"충전치료\"란 치아에 손상이 생기는 경우에 손상된 부위를 원상 회복시켜 형태학적, 기능적 복구를 도모하는 치료를 말하 며, 치아에 재료를 직접 수복하는 직접충전과 구강 외에서 수복물을 제 작하고 접착제를 사용하여 치아에 수복물을 접착하는 간접충전(인레이, 온레이 등)이 있습니다.\n- ② 제1항의"
+  },
+  "c0016": {
+   "page": 38,
+   "clause": "제2조의6 \"충전치료\"의 정의",
+   "text": "물을 접착하는 간접충전(인레이, 온레이 등)이 있습니다.\n- ② 제1항의 충전치료에 사용되는 재료 중 \"아말감\"이란 구리, 은, 주석 등 의 합금(Alloy)과 수은의 혼합체를 말합니다.\n- ③ 제1항의 충전치료에 사용되는 재료 중 \"글래스아이노머\"란 불소를 함 유한 유리같은 가루를 포함한 재료를 말합니다.\n\n"
+  },
+  "c0017": {
+   "page": 38,
+   "clause": "제2조의7 \"발치치료\"의 정의",
+   "text": "## 제2조의7 \"발치치료\"의 정의\n\n이 계약에 있어서 \"발치치료\"란 치과의사가 치아 보존이 어렵다고 판단하 여 치아를 뽑거나 제거하는 시술을 말합니다. 다만, 아래의 원인으로 발치 하는 경우에는 제외합니다.\n1. 의치보철준비\n- 치아관련 질병 또는 재해가 직접적인 원인이 아닌 치아치료를 위 한 준비로써 치아를 발치하는 경우\n2. 치열교정과정\n- 부정치열을"
+  },
+  "c0018": {
+   "page": 39,
+   "clause": "제2조의7 \"발치치료\"의 정의",
+   "text": "를 위 한 준비로써 치아를 발치하는 경우\n2. 치열교정과정\n- 부정치열을 교정하기 위하여 치아를 발치하는 경우\n3. 맹출장애\n- 부분매복되거나, 완전매복되어 발치하는 경우\n\n"
+  },
+  "c0019": {
+   "page": 39,
+   "clause": "제2조의8 \"치수치료(신경치료)\"의 정의",
+   "text": "## 제2조의8 \"치수치료(신경치료)\"의 정의\n\n이 계약에 있어서 \"치수치료(신경치료)\"란 치아내부에 있는 치수(혈관이 밀 집한 연조직)가 충치에 감염되거나 치아파절 등의 외상으로 노출되는 경 우, 치수를 제거하여 통증이나 기타증상을 없애고 치아가 제자리에서 기능 을 할 수 있도록 보존하는 치료를 말합니다.\n\n"
+  },
+  "c0020": {
+   "page": 39,
+   "clause": "제2조의9 \"치석제거(스케일링)치료\"의 정의",
+   "text": "## 제2조의9 \"치석제거(스케일링)치료\"의 정의\n\n- ① 이 계약에 있어서 \"치석제거(스케일링)치료\"라 함은 \"국민건강보험법에 서 정한 보험급여 또는 의료급여법에서 정한 의료급여\"에서 치주질환 (잇몸질환)치료를 목적으로 치석제거(스케일링)치료가 필요하다고 인정 한 기준[이하 \"치석제거(스케일링)치료 급여 인정 기준\"이라 합니다]에 해당하는 경우로서 의료법"
+  },
+  "c0021": {
+   "page": 39,
+   "clause": "제2조의9 \"치석제거(스케일링)치료\"의 정의",
+   "text": "(스케일링)치료 급여 인정 기준\"이라 합니다]에 해당하는 경우로서 의료법 제3조(의료기관)에서 규정(&lt;별첨1&gt; 참조)한 의료기관 중 치과에서 \"치석제거(스케일링)치료\"를 받은 경우를 말합니 다.\n- ② 제1항에도 불구하고 관련법령 등의 개정으로 \"치석제거(스케일링)치료 급여 인정 기준\"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보"
+  },
+  "c0022": {
+   "page": 39,
+   "clause": "제2조의9 \"치석제거(스케일링)치료\"의 정의",
+   "text": "인정 기준\"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보험금 지급사유에 대해 판정이 불가능한 경우 회사는 폐지 또는 변경 직전의 관련 법령에서 정한 \"치석제거(스케일링)치료 급여 인정 기준\"을 따릅니다.\n\n"
+  },
+  "c0023": {
+   "page": 39,
+   "clause": "제2조의10 \"파노라마 촬영\"의 정의",
+   "text": "## 제2조의10 \"파노라마 촬영\"의 정의\n\n- ① 이 계약에 있어서 \"파노라마 촬영\"이라 함은 \"국민건강보험법에서 정한 보험급여 또는 의료급여법에서 정한 의료급여\"에서 파노라마 촬영이 필 요하다고 인정한 기준(이하 \"파노라마 촬영 급여 인정 기준\"이라고 합\n니다)에 해당하는 경우로써 의료법 제3조(의료기관)에서 규정(&lt;별첨1&gt; 참조)한 의료기관"
+  },
+  "c0024": {
+   "page": 40,
+   "clause": "제2조의10 \"파노라마 촬영\"의 정의",
+   "text": "의료법 제3조(의료기관)에서 규정(&lt;별첨1&gt; 참조)한 의료기관 중 치과에서 아래의 진료행위를 받은 경우를 말합니 다.\n\n| 대상이 되는 진료행위         | 진료행위코드   |\n|---------------------|----------|\n| 파노라마 일반             | G9701    |\n| 파노라마 특수(악관절, 악골절단면) "
+  },
+  "c0025": {
+   "page": 40,
+   "clause": "제2조의10 \"파노라마 촬영\"의 정의",
+   "text": "     | G9701    |\n| 파노라마 특수(악관절, 악골절단면) | G9761    |\n\n- ② 제1항에도 불구하고 관련법령 등의 개정으로 \"파노라마 촬영 급여 인 정 기준\"이 폐지 또는 변경되어 제3조(보험금의 지급사유)에서 정한 보 험금 지급사유에 대해 판정이 불가능한 경우 회사는 폐지 또는 변경 직 전의 관련 법령에서 정한 \"파노라마 촬영 급여"
+  },
+  "c0026": {
+   "page": 40,
+   "clause": "제2조의10 \"파노라마 촬영\"의 정의",
+   "text": "회사는 폐지 또는 변경 직 전의 관련 법령에서 정한 \"파노라마 촬영 급여 인정 기준\"을 따릅니다.\n- ③ 제1항에도 불구하고 관련법령 등의 개정으로 제1항에서 정한 파노라마 촬영 급여 인정기준 외에 파노라마 촬영 급여 인정기준에 해당하는 경 우에는 그 치료도 포함하는 것으로 합니다.\n\n## 제2관 보험금의 지급\n\n"
+  },
+  "c0027": {
+   "page": 40,
+   "clause": "제3조 보험금의 지급사유",
+   "text": "## 제3조 보험금의 지급사유\n\n회사는 피보험자에게 다음 중 어느 하나의 사유가 발생한 경우에는 보험수 익자에게 약정한 보험금(&lt;부표1&gt;\"보험금 지급기준표\" 참조)을 지급합니다.\n\n1. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 크라운치료보장개시일 이후에 크라운치료를 진단확정 받고, 보 험기간 중 해당 치아에 대하여 "
+  },
+  "c0028": {
+   "page": 40,
+   "clause": "제3조 보험금의 지급사유",
+   "text": " 이후에 크라운치료를 진단확정 받고, 보 험기간 중 해당 치아에 대하여 크라운치료」를 받았을 때 : 크라운치 료보험금 (치료치아 1개당, 최초계약의 계약일부터 2년 미만 연간 \"유치 3개, 영구치 3개\" 한도, 최초계약의 계약일부터 2년 이후 및 갱신계약의 경우 개수 제한 없음)\n2. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 "
+  },
+  "c0029": {
+   "page": 40,
+   "clause": "제3조 보험금의 지급사유",
+   "text": "보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 충전치료보장개시일 이후에 충전치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 충전치료」를 받았을 때 : 충전치료보험금 (치료치아 1개당)\n3. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인\n- 으로 발치치료보장개시일 이후에 발치치료를 진단확정 받고, 보험기 "
+  },
+  "c0030": {
+   "page": 40,
+   "clause": "제3조 보험금의 지급사유",
+   "text": "인\n- 으로 발치치료보장개시일 이후에 발치치료를 진단확정 받고, 보험기 간 중 해당 치아에 대하여 발치치료」를 받았을 때 : 발치치료보험금 (치료치아 1개당)\n4. 보험기간 중 피보험자가 「치아관련 질병 또는 재해를 직접적인 원인 으로 치수치료(신경치료)보장개시일 이후에 치수치료(신경치료)를 진 단확정 받고, 보험기간 중 해당 치아에 대하여 치수치료(신경치"
+  },
+  "c0031": {
+   "page": 41,
+   "clause": "제3조 보험금의 지급사유",
+   "text": "료)를 진 단확정 받고, 보험기간 중 해당 치아에 대하여 치수치료(신경치료)」 를 받았을 때 : 치수치료(신경치료)보험금 (치료치아 1개당)\n5. 보험기간 중 피보험자가 「치석제거(스케일링)치료보장개시일 이후에 치주질환(잇몸질환)치료를 위한 치석제거(스케일링)치료를 진단확정 받고, 보험기간 중 의료법 제3조(의료기관)에서 규정(&lt;별첨1&gt; 참조) "
+  },
+  "c0032": {
+   "page": 41,
+   "clause": "제3조 보험금의 지급사유",
+   "text": "기간 중 의료법 제3조(의료기관)에서 규정(&lt;별첨1&gt; 참조) 한 의료기관 중 치과에서 국민건강보험법에 정한 보험급여 또는 의 료급여법에 정한 의료급여 항목에 해당하는 치석제거(스케일링)치료」 를 받았을 때 : 치석제거(스케일링)치료보험금 (연간 1회 한도)\n6. 보험기간 중 피보험자가 「파노라마촬영보장개시일 이후에 파노라마 촬영을 진단확정 받고,"
+  },
+  "c0033": {
+   "page": 41,
+   "clause": "제3조 보험금의 지급사유",
+   "text": "피보험자가 「파노라마촬영보장개시일 이후에 파노라마 촬영을 진단확정 받고, 보험기간 중 의료법 제3조(의료기관)에서 규 정(&lt;별첨1&gt; 참조)한 의료기관 중 치과에서 국민건강보험법에 정한 보험급여 또는 의료급여법에 정한 의료급여 항목에 해당하는 파노라 마 촬영」을 받았을 때 : 파노라마 촬영보험금 (연간 1회 한도)\n\n"
+  },
+  "c0034": {
+   "page": 41,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "## 제4조 보험금 지급에 관한 세부규정\n\n- ① 보험료 납입기간 중 피보험자가 「장해분류표(&lt;부표4&gt; 참조) 중 동일한 재해 또는 재해이외의 동일한 원인으로 여러 신체부위의 장해지급률을 더하여 50%이상인 장해상태」가 되었을 때에는 이 계약의 차회 이후 보 험료 납입을 면제합니다. 다만, 보험료의 납입이 면제된 이후에 이 계약 이 갱신되는 경우"
+  },
+  "c0035": {
+   "page": 41,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "합니다. 다만, 보험료의 납입이 면제된 이후에 이 계약 이 갱신되는 경우 갱신계약의 보험료를 납입하여야 하며, 다음의 경우 에는 보험료 납입을 면제하지 않습니다.\n- ※ 갱신계약에서 피보험자가 여러 신체부위의 장해지급률을 더하여 50%이 상인 장해상태가 된 원인이 최초계약의 보장개시일 이후 이미 보험료의 납입을 면제한 장해상태가 된 원인과 동일한 경우\n- "
+  },
+  "c0036": {
+   "page": 41,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "이후 이미 보험료의 납입을 면제한 장해상태가 된 원인과 동일한 경우\n- ② 재해는 보험기간 중 발생한 재해에 한하며, 보험기간 중 발생한 재해가 아닌 경우에는 보험금 지급사유 중 해당 재해와 관련한 보험금을 지급하 지 않고, 보험료 납입면제사유 중 해당 재해와 관련한 보험료납입을 면제\n하지 않습니다.\n\n- ③ 제1항에서 장해지급률이 재해일 또는 질병의 진단"
+  },
+  "c0037": {
+   "page": 42,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "하지 않습니다.\n\n- ③ 제1항에서 장해지급률이 재해일 또는 질병의 진단확정일부터 180일 이내에 확정되지 않는 경우에는 재해일 또는 질병의 진단확정일부터 180일이 되는 날의 의사의 진단에 기초하여 고정될 것으로 인정되는 상태를 장해지급률로 결정합니다. 다만, 장해분류표(&lt;부표4&gt; 참조)에 장 해판정시기를 별도로 정한 경우에는 그에 따릅니다.\n"
+  },
+  "c0038": {
+   "page": 42,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "&gt; 참조)에 장 해판정시기를 별도로 정한 경우에는 그에 따릅니다.\n- ④ 제3항 및 제8항에 따라 장해지급률이 결정되었으나 그 이후 보장받을 수 있는 기간(계약의 효력이 없어진 경우에는 보험기간이 10년 이상인 계약은 재해일 또는 질병의 진단 확정일부터 2년 이내로 하고, 보험기 간이 10년 미만인 계약은 재해일 또는 질병의 진단 확정일부터 1년 이 "
+  },
+  "c0039": {
+   "page": 42,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "간이 10년 미만인 계약은 재해일 또는 질병의 진단 확정일부터 1년 이 내)에 장해상태가 더 악화된 때에는 그 악화된 장해상태를 기준으로 장 해지급률을 결정합니다.\n- ⑤ 장해분류표(&lt;부표4&gt; 참조)에 해당되지 않는 장해는 신체의 장해정도에 따라 장해분류표(&lt;부표4&gt; 참조)의 구분에 준하여 장해지급률을 결정합 니다.\n- ⑥ 이 계약에서"
+  },
+  "c0040": {
+   "page": 42,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "; 참조)의 구분에 준하여 장해지급률을 결정합 니다.\n- ⑥ 이 계약에서 \"동일한 재해\"의 경우 하나의 사고로 인한 재해를 말합니다.\n- ⑦ 제1항의 경우 하나의 장해가 관찰방법에 따라서 장해분류표(&lt;부표4&gt; 참조)상 두 가지 이상의 신체부위에서 장해로 평가되는 경우에는 그 중 높은 장해지급률을 적용합니다. 또한, 하나의 장해가 다른 장해와 통상"
+  },
+  "c0041": {
+   "page": 42,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "중 높은 장해지급률을 적용합니다. 또한, 하나의 장해가 다른 장해와 통상 파생하는 관계에 있는 경우에는 그 중 높은 장해지급률만을 적용하며, 하나의 장해로 둘 이상의 파생장해가 발생하는 경우 각 파생장해의 장 해지급률을 더한 장해지급률과 최초 장해의 장해지급률을 비교하여 그 중 높은 장해지급률을 적용합니다.\n- ⑧ 제1항의 경우 장해상태가 영구히 고정된 증"
+  },
+  "c0042": {
+   "page": 42,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "해지급률을 적용합니다.\n- ⑧ 제1항의 경우 장해상태가 영구히 고정된 증상은 아니지만 치료 종결 후 한시적으로 나타나는 장해(이하 \"한시장해\"라 합니다)에 대하여는 그 기간이 5년 이상인 경우 해당 장해지급률의 20%를 한시장해의 장해지 급률로 정합니다.\n- ⑨ 제1항의 경우 동일한 재해 또는 재해이외의 동일한 원인으로 두 가지 이상의 장해가 생긴 때에는 "
+  },
+  "c0043": {
+   "page": 42,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "해 또는 재해이외의 동일한 원인으로 두 가지 이상의 장해가 생긴 때에는 각각에 해당하는 장해지급률을 더하여 최종 장해지급률을 결정합니다. 다만, 장해분류표(&lt;부표4&gt; 참조)의 각 신체부 위별 판정기준에서 별도로 정한 경우에는 그 기준에 따릅니다.\n- ⑩ 제9항에도 불구하고 동일한 신체부위에 장해분류표(&lt;부표4&gt; 참조)상의\n두 가지 이상"
+  },
+  "c0044": {
+   "page": 42,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "일한 신체부위에 장해분류표(&lt;부표4&gt; 참조)상의\n두 가지 이상의 장해가 발생한 경우에는 더하지 않고 그 중 높은 장해 지급률을 적용합니다. 다만, 장해분류표(&lt;부표4&gt; 참조)의 각 신체부위별 판정기준에서 별도로 정한 경우에는 그 기준에 따릅니다.\n\n- ⑪ 보험수익자와 회사가 보험금 지급사유에 대해 합의하지 못할 때는 보험 수익자와 회사"
+  },
+  "c0045": {
+   "page": 43,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "와 회사가 보험금 지급사유에 대해 합의하지 못할 때는 보험 수익자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 따를 수 있 습니다. 제3자는 의료법 제3조(의료기관)에 규정(&lt;별첨1&gt; 참조)한 종합 병원 소속 전문의 중에서 정하며, 보험금 지급사유 판정에 드는 의료비 용은 회사가 전액 부담합니다.\n- ⑫ 계약자와 회사가 보험료 납입면제사유에"
+  },
+  "c0046": {
+   "page": 43,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "은 회사가 전액 부담합니다.\n- ⑫ 계약자와 회사가 보험료 납입면제사유에 대해 합의하지 못할 때는 계약 자와 회사가 함께 제3자를 정하고 그 제3자의 의견에 따를 수 있습니 다. 제3자는 의료법 제3조(의료기관)에 규정(&lt;별첨1&gt; 참조)한 종합병원 소속 전문의 중에서 정하며, 보험료 납입면제 사유 판정에 드는 의료비 용은 회사가 전액 부담합니다."
+  },
+  "c0047": {
+   "page": 43,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": " 보험료 납입면제 사유 판정에 드는 의료비 용은 회사가 전액 부담합니다.\n- ⑬ 제3조(보험금의 지급사유)의 경우 다음 각 호에 해당하는 때에는 해당 치료보험금을 지급하지 않습니다.\n1. 「치아치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대 하여 해당 치아치료를 받거나 발치한 경우\n2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)치료"
+  },
+  "c0048": {
+   "page": 43,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": " 경우\n2. 치석제거(스케일링)치료보장개시일 전에 치석제거(스케일링)치료를 진단확정 받은 경우\n3. 파노라마촬영보장개시일 전에 파노라마 촬영을 진단확정 받은 경우\n4. 다른 치아치료를 위하여 임시 치아치료를 한 경우\n5. 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 부위에\n\n| 지급하지 않는 사유                          "
+  },
+  "c0049": {
+   "page": 43,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "\n\n| 지급하지 않는 사유                                                         | 해당 치료보험금       |\n|--------------------------------------------------------------------|----------------|\n| 「크라운치료보장개시일 전에 치아관련 "
+  },
+  "c0050": {
+   "page": 43,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "----------------|\n| 「크라운치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 크라운치료를 진단확정 받은 경우           | 크라운치료보험금       |\n| 「충전치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 충전치료를 진단확정 받은 경우             | 충전치료보험금        |\n| 「발치치"
+  },
+  "c0051": {
+   "page": 43,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "경우             | 충전치료보험금        |\n| 「발치치료보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 발치치료를 진단확정 받은 경우 또는 발치한 경우   | 발치치료보험금        |\n| 「치수치료(신경치료)보장개시일 전에 치아관련 질병이 진단확정된 치아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(신경"
+  },
+  "c0052": {
+   "page": 43,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "아」에 대하여 치수치료(신경치료)를 진단확정 받은 경우 | 치수치료(신경치료) 보험금 |\n- 대하여 새로운 치아관련 질병 또는 재해에 기인하지 않는 수리, 복 구, 대체치료를 한 경우\n6. 치아치료의 직접적인 원인이 치아관련 질병 또는 재해가 아닌 다른 원인(치아 교모증, 치경부 마모증 등)인 경우\n7. 라미네이트, 잇몸성형 등 미용 상의 치료나 치아교정을"
+  },
+  "c0053": {
+   "page": 44,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": " 등)인 경우\n7. 라미네이트, 잇몸성형 등 미용 상의 치료나 치아교정을 목적으로 치 료하는 경우\n- ⑭ 동일한 치아관련 질병 또는 재해를 원인으로 1개의 치아에 2회 이상의 치아치료를 받은 경우, 최초 치아치료 1회에 한하여 제3조(보험금의 지 급사유) 제1호부터 제4호에 해당하는 치료보험금을 지급합니다.\n- ⑮ 이미 크라운치료, 충전치료 또는 치수치료("
+  },
+  "c0054": {
+   "page": 44,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "료보험금을 지급합니다.\n- ⑮ 이미 크라운치료, 충전치료 또는 치수치료(신경치료)를 받은 치아에 대 하여 새로운 치아관련 질병 또는 재해를 직접적인 원인으로 크라운치 료, 충전치료 또는 치수치료(신경치료)를 한 경우에는 해당 치료보험금 을 지급합니다.\n- ⑯ 제3조(보험금의 지급사유)에서 정한 치아치료 중 동일한 치아에 대하여 동시에 크라운치료, 충전치료 "
+  },
+  "c0055": {
+   "page": 44,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "서 정한 치아치료 중 동일한 치아에 대하여 동시에 크라운치료, 충전치료 중 두 가지 이상의 치아치료를 포함하는 복합형태의 치료를 받은 경우 해당 치료보험금 중 가장 높은 한 가지의 해당 치료보험금을 지급합니다.\n- ⑰ 제3조(보험금의 지급사유)의 경우 각각 다음을 연간 보장한도로 해당 보험금을 지급합니다. 다만, \"연간\"이란 계약일부터 매1년 단위로 도래 "
+  },
+  "c0056": {
+   "page": 44,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "보험금을 지급합니다. 다만, \"연간\"이란 계약일부터 매1년 단위로 도래 하는 계약해당일 전일까지의 기간을 의미하며, 연간 보장한도 산정의 기준일자는 해당 치아치료 완료일로 합니다.\n- ⑱ 제3조(보험금의 지급사유) 제1호의 경우 최초계약의 계약일부터 1년\n\n| 치아치료        | 보장한도                    | 보장한도          "
+  },
+  "c0057": {
+   "page": 44,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "보장한도                    | 보장한도               | 비고                                             | 비고    |\n|-------------|-------------------------|--------------------|----------------------------------"
+  },
+  "c0058": {
+   "page": 44,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "-----|------------------------------------------------|-------|\n| 크라운         | 최초계약의 계약일부터 2년미만        | 유치 연간 3개 영구치 연간 3개 | 연간 보장한도(연간 치료한 치아 기준)를 초과하여 치료한 치아는 금을 지급하지 않음 | 개수 보험 |\n| 크라운         | "
+  },
+  "c0059": {
+   "page": 44,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "아는 금을 지급하지 않음 | 개수 보험 |\n| 크라운         | 최초계약의 계약일부터 2년이상 / 갱신계약 | 무제한                | -                                              | -     |\n| 충전          |                         |               "
+  },
+  "c0060": {
+   "page": 44,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "                        |                    |                                                |       |\n| 발치          | 무제한                     | 무제한                | -                                "
+  },
+  "c0061": {
+   "page": 44,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "     | -                                              |       |\n| 치수치료 (신경치료) |                         |                    | -                                              |       |\n| 치석제거 (스케일링) | "
+  },
+  "c0062": {
+   "page": 44,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "              |       |\n| 치석제거 (스케일링) | 연간 1회                   | 연간 1회              |                                                |       |\n| 파노라마 촬영     | 연간 1회                   | 연간 1회         "
+  },
+  "c0063": {
+   "page": 44,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "연간 1회                   | 연간 1회              | -                                              |       |\n미만에 크라운치료보험금 지급사유가 발생하였을 때에는 &lt;부표1&gt; \"보 험금 지급기준표\"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를"
+  },
+  "c0064": {
+   "page": 45,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감없이 크라운치료보험금을 지급하 며, 보험금 감액지급과 관련한 사항은 크라운치료 완료일을 기준으로 계산합니다.\n\n- ⑲ 제3조(보험금의 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당 치료보"
+  },
+  "c0065": {
+   "page": 45,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": " 지급사유) 제2호의 경우 최초계약의 계약일부터 1년 미만에 해당 치료보험금의 지급사유가 발생하였을 때에는 &lt;부표1&gt; \"보 험금 지급기준표\"에서 정한 바에 따라 삭감하여 지급합니다. 다만, 보험 기간 중 발생한 재해를 직접적인 원인으로 치료를 받은 경우 또는 갱신 계약에서 치료를 받은 경우에는 삭감없이 해당 치료보험금을 지급하며, 보험금 감액지급"
+  },
+  "c0066": {
+   "page": 45,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "료를 받은 경우에는 삭감없이 해당 치료보험금을 지급하며, 보험금 감액지급과 관련한 사항은 충전치료 완료일을 기준으로 계산합 니다.\n- ⑳ 피보험자가 각 치아치료 보장개시일 이후 보험기간 중에 제3조(보험금 의 지급사유) 제1호부터 제5호에서 정한 치아치료가 필요하다는 진단 을 받았으나 치과의사와 치료일정 협의를 사유로 보험기간 만료후 계속 하여 진단과 관련"
+  },
+  "c0067": {
+   "page": 45,
+   "clause": "제4조 보험금 지급에 관한 세부규정",
+   "text": "치과의사와 치료일정 협의를 사유로 보험기간 만료후 계속 하여 진단과 관련된 직접적인 치료를 하는 경우, 보험기간 만료이후 180일이내의 치아치료는 해당 치료보험금을 지급합니다. 이 경우 해당 사실을 입증할만한 문서화된 기록 또는 증거가 있어야 합니다.\n\n<!-- image -->\n\n<!-- image -->"
+  }
+ }
+}

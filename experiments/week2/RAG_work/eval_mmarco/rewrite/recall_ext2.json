@@ -1,0 +1,1217 @@
+{
+ "n": 150,
+ "counts": {
+  "base": 142,
+  "base_tfidf": 145,
+  "base_rw": 149,
+  "base_rw_tfidf": 149
+ },
+ "rate": {
+  "base": 0.9467,
+  "base_tfidf": 0.9667,
+  "base_rw": 0.9933,
+  "base_rw_tfidf": 0.9933
+ },
+ "per": {
+  "x001": {
+   "question": "앞니 몇 개가 빠진 자리를 양옆 멀쩡한 이에 다리처럼 걸쳐서 이어 붙이는 치료는 보험에서 정확히 어떤 걸 말하는 건가요?",
+   "rewrite": "결손치아 양측 인접치아를 지대치로 한 가공치아(브릿지) 치료 보상 범위",
+   "base": false,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x002": {
+   "question": "약속한 날까지 보험료를 내지 못하면 회사에서 저에게 어떤 연락을 하나요?",
+   "rewrite": "보험료 납입 연체 시 회사의 납입 독촉 및 계약 효력 상실 안내",
+   "base": false,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x003": {
+   "question": "설명을 제대로 못 듣고 서명도 안 한 상태로 보험에 가입했다면, 언제까지 해지(취소)할 수 있나요?",
+   "rewrite": "청약철회 기간 및 계약 취소 가능 기간 청약 철회 조건 보험계약 해지 환급금",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x004": {
+   "question": "턱뼈 속이나 잇몸 아래에 인공 재료를 심고 그 위에 치아 모양의 보철물을 끼우는 치료가 정확히 어떤 치료를 말하는 건가요?",
+   "rewrite": "임플란트 치과 보철 치료 보험금 지급 대상 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x005": {
+   "question": "펀드를 감사받을 때 드는 비용은 결국 누가 내는 건가요?",
+   "rewrite": "펀드 감사보수 비용 부담 주체 신탁재산 부담 회계감사 비용",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x006": {
+   "question": "아이 돌보려고 근무시간을 줄이는 거, 최대 몇 년까지 쓸 수 있는 건가요?",
+   "rewrite": "육아기 근로시간 단축 사용 기간 최대 한도",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x007": {
+   "question": "치료가 끝난 뒤에도 일정 기간만 남는 후유증이 5년 넘게 이어지면, 보험금 계산할 때 지급률은 어떻게 적용되나요?",
+   "rewrite": "후유장해 지급률 적용 기준 장해 기간 5년 이상 지속 시 보험금 산정 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x008": {
+   "question": "투자한 회사가 부도가 나거나 법원에 회생절차를 신청하면, 펀드가 가진 그 회사 관련 자산은 어떻게 분류되나요?",
+   "rewrite": "투자대상 법인 부도 및 회생절차 신청 시 펀드 보유 자산의 분류 및 평가 처리",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x009": {
+   "question": "회사 실수로 특약이 무효가 되면 제가 낸 보험료를 돌려받을 때 이자도 같이 붙나요?",
+   "rewrite": "특약 무효 시 기납입 보험료 반환 및 이자 가산 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x010": {
+   "question": "보험 계약이 끝나고 나서 제 정보를 지워달라고 하면, 언제부터 가능한가요?",
+   "rewrite": "보험계약 해지 또는 만기 후 개인정보 파기 및 삭제 요청 시기",
+   "base": false,
+   "base_tfidf": false,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x011": {
+   "question": "보험료를 기간 안에 못 내서 해지되더라도, 해지되기 전에 이미 생긴 사고에 대해서는 보험금을 받을 수 있나요?",
+   "rewrite": "보험료 미납으로 인한 계약 해지 시 해지 이전 발생 사고 보험금 지급 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x012": {
+   "question": "보험료를 못 내서 끊겼던 보험을 다시 살리려고 하는데, 해지되기 전에 이미 생긴 사고를 이유로 회사가 다시 살려주는 걸 거절할 수 있나요?",
+   "rewrite": "보험계약 부활 청약 거절 사유 부활 전 발생한 보험사고 면책 및 계약 부활 승낙 요건",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x013": {
+   "question": "보험료를 1년에 100만원 넘게 냈으면 넘은 금액도 세금에서 깎아주나요?",
+   "rewrite": "보험료 세액공제 한도 초과 금액 소득공제 적용 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x014": {
+   "question": "보험 계약자랑 수익자 가족이 모두 장애인이면 세금 혜택 대상이 되는 보험인가요? 장애인 기준은 어떻게 되나요?",
+   "rewrite": "장애인 전용 보장성 보험 세제 혜택 대상 계약자 피보험자 수익자 장애인 판정 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x015": {
+   "question": "잇몸 아래 뼈에 이물질 재료를 심은 뒤 그 위에 틀니나 치아 보철물을 넣는 치료가 임플란트인가요?",
+   "rewrite": "치과 임플란트 치료 보험금 지급 대상 여부 치아 보철물 인공치아 이식 수술 보장",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x016": {
+   "question": "회사 실수로 특약이 무효가 되면 그동안 낸 보험료에 이자도 붙여서 돌려주나요?",
+   "rewrite": "특약 무효 시 기납입 보험료 반환 및 이자 지급 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x017": {
+   "question": "보험사가 추가로 조사를 해야 한다고 하면, 보험금을 청구한 사람이 그동안 미리 받을 수 있는 돈이 있나요? 있다면 얼마나 받을 수 있나요?",
+   "rewrite": "보험금 지급 유예 기간 중 가지급금 지급 조건 및 한도",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x018": {
+   "question": "치아 치료 보험금을 정해진 날보다 한 달 조금 넘게 늦게 받으면 이자는 어떻게 계산되나요?",
+   "rewrite": "보험금 지급 지연 이자 지급 기준 및 지연이자율 계산 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x019": {
+   "question": "요양시설이나 공동생활가정에서 서비스를 받으려면 어떤 기관이어야 하나요?",
+   "rewrite": "장기요양기관 지정 대상 시설 요건 노인요양시설 공동생활가정 장기요양급여 제공기관",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x020": {
+   "question": "손가락 두 개를 각각 다쳐서 장해가 생기면 보상 비율은 어떻게 계산되나요?",
+   "rewrite": "손가락 장해 복수 손가락 장해지급률 산정 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x021": {
+   "question": "가입할 때 적은 나이가 주민등록증이랑 다르면 보험료는 어떻게 바뀌나요?",
+   "rewrite": "계약 시 기재 나이 부정확 시 보험료 정정 및 차액 정산 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x022": {
+   "question": "보험 내용이 궁금할 때 어디로 전화하거나 홈페이지에서 물어보면 되나요?",
+   "rewrite": "보험 상품 문의 고객센터 연락처 및 홈페이지 상담 안내",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x023": {
+   "question": "자동 안내 음성을 듣는 중에 궁금한 점이 생기거나 더 자세한 설명을 듣고 싶으면 어떻게 되나요? 끝까지 다 들어야 하나요?",
+   "rewrite": "자동응답 시스템 안내 음성 중 상담원 연결 및 안내 청취 중단 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x024": {
+   "question": "보험료를 내고 신청했는데 회사에서 30일 동안 아무 연락이 없으면 그냥 가입된 것으로 보는 건가요?",
+   "rewrite": "청약 후 승낙 통지 기간 내 미통지 시 보험계약 성립 간주 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x025": {
+   "question": "간병이 오래 필요한 만성 간 질환이나 만성 폐 질환이면 보험금 심사에서 인정받을 수 있나요?",
+   "rewrite": "만성 간질환 만성 폐질환 장기 요양 간병 보험금 지급 대상 질병 인정 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x026": {
+   "question": "쉬는 날이 토요일로 떨어지면 그다음 평일이 쉬는 날로 바뀌나요?",
+   "rewrite": "공휴일 토요일 대체휴일 적용 여부 및 휴무일 대체 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x027": {
+   "question": "깁스로 팔을 고정했다가 풀고 나서 관절이 잠깐 뻣뻣해졌는데, 이런 것도 보험에서 후유 증상으로 인정되나요?",
+   "rewrite": "골절 치료 후 관절 강직 등 후유장해 인정 기준 및 장해분류표",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x028": {
+   "question": "크라운 치료 받기 전이랑 후에 엑스레이 사진도 보험금 신청할 때 같이 내야 하나요?",
+   "rewrite": "치과 크라운 치료 보험금 청구 시 필요 서류 진단 자료 X-ray 영상 제출 의무",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x029": {
+   "question": "치료받은 증명서를 아무 데서나 떼어 가도 인정되나요? 병원이나 건강보험공단, 경찰서처럼 정해진 곳에서 받은 것이어야 하나요?",
+   "rewrite": "보험금 청구 시 필요한 진단서·치료확인서 등 증빙서류의 발급기관 및 인정 범위",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x030": {
+   "question": "보험금 청구할 때 내는 증명서는 아무 데서나 떼어 가도 되나요, 아니면 발급하는 기관이 정해져 있나요?",
+   "rewrite": "보험금 청구 시 필요한 진단서 등 증명서 발급 기관 및 제출 서류 요건",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x031": {
+   "question": "건강보험에서 병원이나 약국처럼 진료를 해주는 곳을 법에서 어떻게 규정하는지 어느 조항을 보면 되나요?",
+   "rewrite": "국민건강보험법 요양기관의 정의 및 범위",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x032": {
+   "question": "사고로 눈알을 빼야 하게 됐는데, 인공 눈을 끼울 수 있는지에 따라 보험금 계산이 달라지나요?",
+   "rewrite": "안구 적출 수술 보험금 지급 기준 및 의수안구 착용 여부에 따른 장해 지급률",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x033": {
+   "question": "갈비뼈나 쇄골, 어깨뼈 같은 뼈들을 각각 다른 부위로 따로 따져서 보나요?",
+   "rewrite": "골절 진단 부위별 보험금 지급 기준 뼈 부위 구분 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x034": {
+   "question": "기존 보험기간이 끝나고 다시 계약이 이어지는 날은 정확히 언제부터인가요?",
+   "rewrite": "계약 갱신 기준일 및 갱신 시 보험기간 시작일",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x035": {
+   "question": "펀드 운용 내용을 정리한 서류는 얼마나 자주 받아볼 수 있나요?",
+   "rewrite": "펀드 운용보고서 교부 주기 및 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x036": {
+   "question": "골다공증이라고 다 같은 분류로 보는 건가요? 뼈가 부러진 적이 없는 골다공증이면 어느 코드로 분류되나요?",
+   "rewrite": "골다공증 질병분류 코드 골절 병력 없는 골다공증 분류 기준 KCD M80 M81 골밀도 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x037": {
+   "question": "건강상태가 회사 기준에 맞는 사람은 보험료를 깎거나 더 내는 것 없이 그냥 내나요?",
+   "rewrite": "건강등급에 따른 보험료 할인 할증 기준 표준체 우량체 적용 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x038": {
+   "question": "허리에서 허벅다리 뒤쪽으로 찌릿하게 뻗치는 통증이 계속되는데, 이런 증상은 어떤 경우를 말하는 건가요?",
+   "rewrite": "추간판 탈출증 신경근병증 방사통 좌골신경통 보장 범위",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x039": {
+   "question": "이 특약에 가입하고 나서 몇 년이 지나면 회사가 특약을 해지하거나 문제 삼을 수 없게 되나요?",
+   "rewrite": "보험계약 해지권 행사 제한 기간 및 제척기간 (계약일로부터 경과 후 보험자 해지 불가)",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x040": {
+   "question": "눈 검사는 몇 번이나 받아야 인정되나요?",
+   "rewrite": "안과 검사 횟수 보험금 지급 인정 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x041": {
+   "question": "진단받을 때 병 분류 기준이 새 버전으로 바뀌었는데, 예전 기준으로는 보장되는 병이라도 새 기준에서 보장이 안 되면 보험금을 못 받나요?",
+   "rewrite": "질병분류코드 개정 기준 적용 시점 및 진단 당시 기준 보험금 지급 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x042": {
+   "question": "보험금 조사가 추가로 진행되면 그동안 보험금의 일부를 미리 받을 수 있나요? 받는다면 얼마나 받을 수 있는지도 알고 싶어요.",
+   "rewrite": "보험금 지급 유보 기간 중 추가 조사 시 일부 보험금 가지급 지급 한도 및 비율",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x043": {
+   "question": "제가 일부러 스스로를 해쳐서 사고가 났는데, 그때 정신이 제대로 판단을 못 하는 상태였다면 보험금을 받을 수 있나요?",
+   "rewrite": "고의 자해 면책 및 심신상실 또는 정신질환 상태에서의 자해 보험금 지급 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x044": {
+   "question": "같은 사고로 다쳤으면 그건 다 동일한 재해로 보는 건가요?",
+   "rewrite": "동일한 원인으로 인한 재해 판단 기준 동일 사고 복수 상해 보험금 지급 면책 및 지급 제한",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x045": {
+   "question": "1년에 이 하나 저 하나 여러 개를 뽑았는데, 한도보다 많이 뽑은 치아는 나중에 치료를 받아도 보험금을 못 받나요?",
+   "rewrite": "연간 보험금 지급 한도 초과 시 치아 치료 보험금 지급 제한 및 면책 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x046": {
+   "question": "보험을 따로 심사 없이 자동으로 연장해서 쓰고 있는데, 보장이 줄어드는 기간은 처음 가입한 날부터 계산되나요, 아니면 연장한 날부터 계산되나요?",
+   "rewrite": "갱신 계약 보장 축소 기간 계산 기산일 최초 계약일 갱신일 기준 감액 적용",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x047": {
+   "question": "치과에서 진단서 뗄 때 날짜는 어떤 걸 적어야 하나요? 진단 확정된 날이랑 치료 시작하고 끝나는 날 같은 거요.",
+   "rewrite": "진단서 발급 기준일 진단 확정일 치료 개시일 치료 종료일 기재 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x048": {
+   "question": "깁스로 팔을 오래 고정했다가 풀었더니 관절이 잘 안 움직이는데, 이런 경우도 보험에서 인정받을 수 있나요?",
+   "rewrite": "골절 치료 후 관절 강직 및 운동 제한 후유장해 보험금 지급 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x049": {
+   "question": "보험료를 먼저 내고 가입 신청을 했는데 회사가 나중에 승낙하면, 보장은 언제부터 받을 수 있는 건가요?",
+   "rewrite": "보험계약의 성립 시기 및 보험료 선입금 시 보장 개시일 (승낙 전 보장 및 계약 전 알릴 의무)",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x050": {
+   "question": "보험료를 여러 번 못 내서 계약이 끊겼는데 해약환급금을 받지 않았어요. 그럼 다시 계약을 살릴 수 있는 건가요?",
+   "rewrite": "보험료 미납으로 인한 계약 해지 후 부활(효력 회복) 청약 및 해지환급금 미수령 시 계약 부활 요건",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x051": {
+   "question": "같은 이 하나를 같은 원인으로 치료를 여러 번 받았는데, 두 번째 이후 치료도 보험금을 받을 수 있나요?",
+   "rewrite": "동일 원인 재발 치료 보험금 지급 횟수 제한 및 재치료 보장 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x052": {
+   "question": "보험을 중간에 그만두면 회사가 나한테 다시 돌려주는 돈은 얼마이고, 이건 어떤 경우에 받는 건가요?",
+   "rewrite": "중도 해지 시 해약환급금 지급 기준 및 해약환급금 산출 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x053": {
+   "question": "자동 안내 중에 궁금한 게 생겨서 설명을 더 듣고 싶으면 어떻게 되나요? 그냥 계속 기계 안내만 들어야 하나요?",
+   "rewrite": "자동응답 안내 중 상담원 연결 방법 및 고객센터 이용 절차",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x054": {
+   "question": "다치거나 병이 생긴 뒤 6개월 안에 몸 상태가 확실히 정해지지 않으면, 그때는 어떤 기준으로 보상 정도를 정하나요?",
+   "rewrite": "상해 또는 질병 후 장해 판정 시기 및 치료 종결 전 6개월 경과 시 장해지급률 산정 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x055": {
+   "question": "사고를 당하거나 병명을 진단받고 6개월이 지나도 후유장해가 얼마나 남았는지 확정이 안 되면 보험금은 어떻게 정해지나요?",
+   "rewrite": "후유장해 판정 시기 장해 확정 불가 시 보험금 지급 기준 및 재평가 기간",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x056": {
+   "question": "틀니나 브릿지, 임플란트 같은 치료도 이 특약에서 보장되는 범위에 들어가나요?",
+   "rewrite": "치아 보철치료 보장 범위 틀니 브릿지 임플란트 특약 보장 대상",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x057": {
+   "question": "약관에 나오는 어려운 단어 뜻은 어디서 찾아볼 수 있나요?",
+   "rewrite": "약관 용어 정의 및 용어의 뜻",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x058": {
+   "question": "인터넷으로 보험에 가입했는데 제가 66살이에요. 마음이 바뀌면 가입한 날부터 최대 며칠 안에 취소할 수 있나요?",
+   "rewrite": "청약 철회 기간 계약자 철회 가능 기간 일수 통신판매 보험계약 청약철회",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x059": {
+   "question": "남편이 세상을 떠나면 저도 남편 재산을 받을 수 있나요? 자녀가 있는 경우와 없는 경우에 차이가 있는지도 궁금해요.",
+   "rewrite": "배우자 상속 순위 및 상속분 자녀 유무에 따른 상속 지분 비율",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x060": {
+   "question": "빌린 돈에 이자까지 합친 금액이 해지하면 돌려받을 수 있는 돈보다 많아지면, 보험료를 더 이상 대신 빌려서 내주지 않나요?",
+   "rewrite": "자동대출납입 중지 조건 약관대출 원금 및 이자 합계 해약환급금 초과 시 자동대출 납입 해지",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x061": {
+   "question": "제가 회사에 내는 돈은 어떤 항목들로 나뉘어 있는 건가요?",
+   "rewrite": "보험료 구성 항목 및 납입 보험료 세부 내역",
+   "base": false,
+   "base_tfidf": false,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x062": {
+   "question": "보험금 받을 사람을 따로 정해두지 않았으면 그 돈은 결국 누구에게 가나요?",
+   "rewrite": "보험금 수익자 지정 없는 경우 보험금 지급 순위 법정상속인",
+   "base": false,
+   "base_tfidf": false,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x063": {
+   "question": "분쟁 조정이 시작됐는데 결과를 아직 못 받았어도 바로 소송을 걸 수 있는 경우가 있나요? 정해진 기간 안에 결과가 안 오면 어떻게 되나요?",
+   "rewrite": "분쟁조정 신청 후 조정 기간 경과 시 소송 제기 가능 여부 및 조정 결과 통지 기한",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x064": {
+   "question": "이 특약에서 회사와 계약을 맺고 보험료를 내야 할 의무를 지는 사람은 누구를 가리키는 건가요?",
+   "rewrite": "보험계약자 보험료 납입 의무 및 계약자 정의",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x065": {
+   "question": "보험료를 밀렸다가 계약이 끊겼는데 해약환급금은 받지 않았어요. 그런 경우에 계약을 다시 살릴 수 있나요?",
+   "rewrite": "보험료 미납으로 계약 효력 상실 시 부활(효력회복) 청구 요건 및 기간",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x066": {
+   "question": "보험금 청구할 때 내는 사고 증명서는 어디에서 발급받은 걸로 해야 하나요?",
+   "rewrite": "보험금 청구 시 필요 서류 사고 증명서 발급 기관",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x067": {
+   "question": "등뼈 한 마디가 눌려서 내려앉은 정도가 40% 이상이면 심하게 망가진 것으로 인정되나요?",
+   "rewrite": "척추 압박골절 압박률 40% 이상 후유장해 인정 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x068": {
+   "question": "임플란트를 하거나 이를 뽑은 뒤 보험금을 청구하려면 엑스레이 사진도 같이 내야 하나요?",
+   "rewrite": "치아 발치 및 임플란트 치료 보험금 청구 시 필요 서류 X-ray 방사선 사진 제출 의무",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x069": {
+   "question": "다쳤거나 병에 걸린 뒤 6개월이 지나도 장해가 확정되지 않으면 보험금은 어떤 기준으로 정해지나요?",
+   "rewrite": "장해 확정 시기 지연 시 장해 지급률 판정 기준 및 최종 치료 후 장해 평가 시점",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x070": {
+   "question": "특약이 자동으로 갱신되고 나면, 갱신된 뒤에도 예전 특약 내용이 그대로 적용되나요?",
+   "rewrite": "특약 자동 갱신 시 갱신 전 특약 내용 적용 여부 및 갱신 후 약관 변경 적용 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x071": {
+   "question": "보험료 면제를 받은 뒤에 특약이 갱신되면 그때도 보험료를 내야 하나요?",
+   "rewrite": "보험료 납입면제 중 특약 갱신 시 보험료 납입 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x072": {
+   "question": "이 특약은 어떤 이유로 기본 보험에 덧붙여서 가입하는 건가요?",
+   "rewrite": "특약 가입 목적 및 주계약 부가 보장 취지",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x073": {
+   "question": "보험 기간 중에 가족이 세상을 떠나면, 그때까지 쌓인 적립금은 받을 수 있나요?",
+   "rewrite": "피보험자 사망 시 해약환급금 지급 및 적립금 환급 조건",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x074": {
+   "question": "임플란트 치조골 이식 치료는 계약하고 나서 언제부터 보장을 받을 수 있나요? 며칠 정도 기다려야 하는지 알고 싶어요.",
+   "rewrite": "치아보험 임플란트 치조골 이식 보장 개시일 면책기간 보험금 지급 제외 기간",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x075": {
+   "question": "사고증명서는 아무 기관에서나 떼어와도 되나요? 병원이나 경찰서가 아닌 곳에서 발급받으면 인정이 안 되나요?",
+   "rewrite": "사고증명서 발급 기관 인정 범위 및 보험금 청구 서류 요건",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x076": {
+   "question": "상급종합병원으로 한 번 지정받으면 평가는 몇 년마다 다시 받아야 하나요?",
+   "rewrite": "상급종합병원 지정 유효기간 및 재평가 주기",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x077": {
+   "question": "이 보장은 자동으로 붙는 건가요, 아니면 제가 골라서 따로 신청하고 돈을 내야 하는 건가요?",
+   "rewrite": "특약 자동 부가 여부 및 별도 가입 신청과 보험료 납입 조건",
+   "base": false,
+   "base_tfidf": false,
+   "base_rw": false,
+   "base_rw_tfidf": false
+  },
+  "x078": {
+   "question": "전자로 서명한 보험 서류가 나중에 누군가 몰래 내용을 바꾸거나 가짜로 만든 건지 알아볼 수 있나요?",
+   "rewrite": "전자서명 보험계약 서류 위변조 방지 및 진위 확인 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x079": {
+   "question": "회사가 처리해 준 결과가 마음에 들지 않으면 어디에 다시 요청할 수 있나요?",
+   "rewrite": "보험금 지급 거절 또는 손해사정 결과에 대한 이의 신청 및 분쟁 조정 절차",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x080": {
+   "question": "회사에서 보낸 안내 문자나 메일을 제가 못 받은 것 같은데, 그러면 회사가 어떻게 다시 알려주나요?",
+   "rewrite": "보험계약자에 대한 통지 방법 및 수신 불능 시 통지 의무 이행 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x081": {
+   "question": "이 특약에 질병이나 신체부위를 골라 넣을 때 최대 몇 개까지 선택할 수 있나요?",
+   "rewrite": "특약 질병 또는 신체부위 선택 가능 개수 한도",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x082": {
+   "question": "이 보험은 기간이 끝나고 다시 가입할 때 보험료가 올라갈 수도 있나요?",
+   "rewrite": "갱신형 보험료 인상 갱신 시 보험료 변동 및 재가입 보험료 산정 기준",
+   "base": false,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x083": {
+   "question": "같은 부위를 다쳐서 장해가 두 가지 이상 생기면 그 정도를 더해서 계산해 주나요, 아니면 다른 방식으로 계산하나요?",
+   "rewrite": "동일 부위 장해 중복 장해 가산 방식 장해지급률 산정",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x084": {
+   "question": "지병이 있는데 별일 아닌 작은 자극 때문에 병이 생기거나 더 심해졌어도 보험금을 받을 수 있나요?",
+   "rewrite": "기왕증 또는 기존 질병 악화 시 보험금 지급 여부 및 외부 충격과 질병 발생 간 인과관계 판단 기준",
+   "base": false,
+   "base_tfidf": false,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x085": {
+   "question": "관절을 굽히고 펴는 범위가 정상인 사람의 4분의 3 이하로 줄어들었다면, 그것도 약간의 장해로 인정되나요?",
+   "rewrite": "관절 가동범위 제한 장해 인정 기준 정상 가동범위 4분의 3 이하 장해등급",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x086": {
+   "question": "보험료를 몇 달 못 냈는데 그러면 바로 보험이 해지되는 건가요?",
+   "rewrite": "보험료 납입 연체 시 계약 효력 상실 및 실효 해지 요건 납입 유예기간",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x087": {
+   "question": "앞니 한쪽이 사고로 깨져서 씌우는 치료를 받았는데, 이빨 하나를 통째로 잃은 것으로 계산되나요?",
+   "rewrite": "치아 파절 보철치료 치아 상실 인정 기준 및 보험금 지급 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x088": {
+   "question": "얼굴에 흉터가 여러 개 있으면 다 더해서 계산하나요? 아주 짧은 흉터도 더해지나요?",
+   "rewrite": "안면부 흉터 여러 개 합산 장해 평가 방법 및 짧은 흉터 포함 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x089": {
+   "question": "설날 연휴에 관공서가 며칠 동안 쉬는지 궁금해요. 설날 전후로 어느 날들이 쉬는 날인가요?",
+   "rewrite": "설날 연휴 관공서 휴무일 기간 및 공휴일 지정 날짜",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x090": {
+   "question": "나중에 관련 법령이 바뀌면 이 약관 내용은 어떻게 되나요?",
+   "rewrite": "관련 법령 개정 시 약관 내용의 효력 및 변경 조항",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x091": {
+   "question": "한 달도 안 되는 기간만 고용되어 일하는 사람은 법에서 어떤 사람으로 보나요?",
+   "rewrite": "일용근로자 1개월 미만 고용 피보험자 적용 제외",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x092": {
+   "question": "보험증권 받은 지 2주 정도 지나면 가입 취소는 이제 못 하는 건가요?",
+   "rewrite": "청약철회 기간 및 청약 철회 가능 기한 보험증권 수령일",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x093": {
+   "question": "복지용구를 1년 동안 정해진 금액보다 많이 쓰면, 초과한 돈은 누가 내나요?",
+   "rewrite": "장기요양 복지용구 연간 급여한도 초과 금액 본인부담",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x094": {
+   "question": "어떤 경우에 통계 작성을 허락받지 못할 수 있나요?",
+   "rewrite": "통계 작성 승인 거절 사유 및 통계 작성 허가 불허 요건",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x095": {
+   "question": "갈비뼈가 여러 군데 기형으로 휘어 있으면 휜 각도를 전부 더해서 따지나요, 아니면 제일 큰 것만 보나요?",
+   "rewrite": "척추 또는 늑골 기형 장해 판정 기준 복수 부위 장해율 합산 여부 및 최고 장해율 적용 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x096": {
+   "question": "가족이 5년 넘게 연락이 끊겨 살아 있는지 전혀 알 수 없는데, 이런 경우 법원에 청구하면 어떻게 처리되나요?",
+   "rewrite": "실종선고 확정에 따른 사망보험금 지급 청구 및 실종 기간 경과 사망 간주 지급 절차",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x097": {
+   "question": "이가 닳아서 치료받은 경우에도 보험금을 받을 수 있나요?",
+   "rewrite": "치아 마모증 치료 보험금 지급 대상 여부 면책 사항",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x098": {
+   "question": "보험 가입을 취소하려고 신청하면 이미 낸 보험료는 며칠 안에 돌려받을 수 있나요?",
+   "rewrite": "청약 철회 기간 보험료 환급 방법 및 기한",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x099": {
+   "question": "장마철에 설사를 심하게 해서 몸의 수분이 급격히 빠져 탈수가 왔는데, 이런 경우도 재해로 보장받을 수 있나요?",
+   "rewrite": "질병 또는 상해 판단 기준 급성 설사 탈수 치료 입원 보장 여부 면책 및 보장 제외 사항",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x100": {
+   "question": "보험료 납입을 면제받은 뒤에 계약이 갱신되면 그때도 보험료를 내야 하나요?",
+   "rewrite": "납입면제 후 계약 갱신 시 보험료 납입 의무 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x101": {
+   "question": "세수, 양치, 샤워, 목욕 같은 개인위생을 전부 다른 사람이 계속 도와줘야 하는 상태면 몇 퍼센트로 평가되나요?",
+   "rewrite": "개인위생 일상생활동작 수행 불능 장기요양 등급 판정 기준 장해율",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x102": {
+   "question": "등뼈 한 마디가 눌려서 주저앉은 비율이 20% 이상이면 기형으로 인정되나요?",
+   "rewrite": "척추체 압박골절 압박률 20% 이상 척추 기형 장해 인정 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x103": {
+   "question": "중간에 해지하면 낸 보험료보다 적게 돌려받을 수도 있나요?",
+   "rewrite": "중도 해지 환급금 산출 방법 및 해약환급금 미달 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x104": {
+   "question": "보험을 중간에 해지하고 돈을 달라고 신청하면 언제쯤 받을 수 있나요?",
+   "rewrite": "보험계약 중도 해지 환급금 지급 시기 및 지급 절차",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x105": {
+   "question": "코가 기능적으로 나빠진 것 말고 외모도 흉하게 변했다면, 두 가지를 어떻게 따져서 보험금 비율을 정하나요?",
+   "rewrite": "코 기능장해 및 외모 추상(흉터·변형) 장해 판정 기준과 장해 지급률 중복 인정 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x106": {
+   "question": "다른 치아 치료하려고 임시로 씌우는 보철을 했는데, 그 치료비도 보험금 받을 수 있나요?",
+   "rewrite": "임시치아(가봉) 보철 치료비 보험금 지급 대상 여부 및 치과 보철치료 보장 범위",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x107": {
+   "question": "제가 스스로를 해치는 행동을 했는데 그때 정신이 온전하지 않아서 판단을 제대로 못 했다면, 보험금을 받을 수 있나요?",
+   "rewrite": "자해 행위 면책 및 심신상실 상태 중 자살·자해에 따른 보험금 지급 면책 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x108": {
+   "question": "제가 직접 보험금을 청구하기 어려운 상황이 생기면 다른 사람이 대신 신청할 수 있게 해주는 특약이 왜 있는 건가요?",
+   "rewrite": "보험금 대리 청구 특약 대리인 지정 청구 권한 위임",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x109": {
+   "question": "냄새를 예전보다 잘 못 맡는 정도만 되어도 코 때문에 보험금을 받을 수 있나요?",
+   "rewrite": "후각 기능 상실 장해 판정 기준 및 장해분류표 후각 장해 지급률",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x110": {
+   "question": "보험료를 안 내서 기본 보험이 끝나면, 같이 가입해 둔 부가 보장도 함께 끝나는 건가요?",
+   "rewrite": "보험료 미납에 따른 계약 효력 상실 및 특별약관(부가 보장) 소멸 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x111": {
+   "question": "이 특약에 가입한 사람이 보험 기간 중에 돌아가시면 이 특약은 그 시점부터 효력이 없어지나요?",
+   "rewrite": "피보험자 사망 시 특약 효력 상실 및 계약 소멸 시기",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x112": {
+   "question": "전자문서를 받았는데 확인이 안 되면 회사가 어떤 방법으로 다시 알려주나요?",
+   "rewrite": "전자문서 수신 확인 불가 시 회사의 재발송 및 대체 통지 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x113": {
+   "question": "이 특약에 별도로 적혀 있지 않은 내용은 어느 약관을 따라가게 되나요?",
+   "rewrite": "특약 미규정 사항 적용 기본약관 준용 규정",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x114": {
+   "question": "윗옷이나 아랫옷을 갈아입을 때 다른 사람이 계속 도와줘야 하면 몇 퍼센트로 정해지나요?",
+   "rewrite": "일상생활기본동작 장애 판정 기준 옷 갈아입기 타인 도움 필요 장해 등급 비율",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x115": {
+   "question": "이 뽑은 자리에 임플란트 하면 보험금 받을 수 있다고 들었는데, 그냥 임플란트만 하면 되는 건가요? 따로 해야 하는 치료가 있나요?",
+   "rewrite": "치아 발치 후 임플란트 치료 보험금 지급 대상 및 발치 치료 요건 면책 조건",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x116": {
+   "question": "회사 단체로 이 특약에 가입하면 두 번째 달부터 보험료를 몇 퍼센트나 깎아주나요?",
+   "rewrite": "단체 가입 보험료 할인율 단체계약 보험료 할인 적용 비율",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x117": {
+   "question": "목발이나 보행기 없이는 혼자 걸을 수가 없는데, 이런 경우 보상을 얼마나 받을 수 있나요?",
+   "rewrite": "보행 장애 후유장해 보험금 지급 기준 장해 등급 보상 금액",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x118": {
+   "question": "계약자가 바뀌면 새 계약자한테 보험증권이랑 약관도 주나요?",
+   "rewrite": "계약자 변경 시 보험증권 및 보통약관 교부 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x119": {
+   "question": "약관에 나오는 어려운 보험 용어 뜻은 어디서 찾아볼 수 있나요?",
+   "rewrite": "보험 약관 용어 정의 및 용어 해설",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x120": {
+   "question": "약관에 나오는 어려운 단어 뜻은 어디서 찾아볼 수 있나요?",
+   "rewrite": "약관 용어 정의 및 용어의 뜻",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x121": {
+   "question": "감기나 가벼운 질환으로 외래로 다니는 동네 병원은 법에서 어떤 종류로 나뉘나요?",
+   "rewrite": "외래 의료기관 종별 구분 의원 병원 종합병원 의료법 분류",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x122": {
+   "question": "장애인 전용 보험으로 바꾼 뒤에 다시 원래대로 되돌리고 싶으면 회사에 무슨 서류를 내야 하나요?",
+   "rewrite": "장애인 전용 보험 전환 후 원래 보험으로 환원 시 필요 서류 및 신청 절차",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x123": {
+   "question": "주계약을 다시 살릴 때 따로 신청하지 않으면, 전에 해지했던 특약도 같이 되살아나나요?",
+   "rewrite": "계약 부활 시 특약 부활 여부 및 부활 청약 대상 특약 범위",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x124": {
+   "question": "이자를 원금에만 붙이는 방식이랑 원금에 이자까지 합쳐서 다시 붙이는 방식은 어떻게 달라요?",
+   "rewrite": "단리와 복리의 이자 계산 방식 차이",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x125": {
+   "question": "보험료를 못 내서 해지됐는데, 해지된 뒤로 얼마 안에 다시 살릴 수 있나요?",
+   "rewrite": "보험계약 효력상실 후 부활(효력회복) 청구 기간 및 요건",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x126": {
+   "question": "가입할 때 알려야 할 내용을 빠뜨렸다는 이유로 특약이 해지됐는데, 빠뜨린 내용이 보험금 지급과 상관없었다는 걸 회사가 증명하지 못하면 이미 발생한 보험금은 받을 수 있나요?",
+   "rewrite": "고지의무 위반에 따른 계약 해지 시 보험금 지급 면책 및 고지 사항과 보험사고 간 인과관계 입증 책임",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x127": {
+   "question": "회사와 보험 계약을 맺고 보험료를 내야 할 의무를 지는 사람은 누구인가요?",
+   "rewrite": "보험계약자 보험료 납입 의무",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x128": {
+   "question": "여러 명이 함께 가입하는 보장보험에 이 특약을 붙이면, 건강 상태가 회사 기준에 맞지 않는 사람 중 누가 이 특약의 보장 대상이 되나요?",
+   "rewrite": "단체 가입 보장보험 특약 피보험자 자격 기준 건강 상태 인수 거절 대상 및 보장 대상 범위",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x129": {
+   "question": "보험금 신청하려면 어떤 서류를 내야 하나요?",
+   "rewrite": "보험금 청구 시 필요한 서류 및 제출 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x130": {
+   "question": "같은 이에 보철 치료를 두 가지 이상 한꺼번에 받으면 보험금은 어떻게 나오나요?",
+   "rewrite": "동일 치아 보철치료 복수 시술 시 보험금 지급 기준 및 한도",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x131": {
+   "question": "회사 이름으로 보험을 들려고 하는데, 그런 경우에도 일반 개인 가입자와 다르게 취급되는 대상에 해당하나요?",
+   "rewrite": "단체보험 계약자 및 피보험자 자격 기준 법인 계약 개인 가입자와 다른 취급 대상",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x132": {
+   "question": "저는 전문투자자로 분류돼 있는데, 일반 투자자와 같은 보호를 받고 싶으면 회사에 어떻게 요청해야 하나요? 회사가 거절할 수도 있는지도 궁금합니다.",
+   "rewrite": "전문투자자 일반투자자 전환 요청 절차 및 금융투자업자 전환 거절 사유",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x133": {
+   "question": "1988년 7월 20일에 태어난 사람이 2022년 5월 10일에 가입하면 보험료를 계산할 때 몇 살로 치나요?",
+   "rewrite": "보험나이 계산 기준 계약일 기준 만 나이 산출 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x134": {
+   "question": "크라운 치료는 가입하고 나서 언제부터 받을 수 있는 건가요? 가입하자마자 바로 보장되나요?",
+   "rewrite": "치아 치료 크라운 보장 개시일 면책기간 및 보험 계약 효력 발생 시기",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x135": {
+   "question": "보험금에 붙는 이자는 단리인가요 복리인가요? 그리고 청구 기한이 지나버리면 이자도 계속 주나요?",
+   "rewrite": "보험금 지연이자 이율 단리 복리 및 보험금 청구권 소멸시효 기간",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x136": {
+   "question": "보험사와 계약을 잘못 맺었을 때 법적으로 계약을 끝낼 수 있는 조항이 있나요?",
+   "rewrite": "보험계약 취소 및 해지 청약철회 계약 무효 취소권 행사 요건",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x137": {
+   "question": "자동 기계 음성으로 보험 설명 듣는 게 싫다고 하면 회사가 나중에 독촉은 어떤 방식으로 하나요?",
+   "rewrite": "보험료 미납 시 납입 독촉 방법 및 통지 절차, 자동응답 전화 및 자동 음성 안내 거부 시 연락 방법",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x138": {
+   "question": "보험료를 한동안 못 냈더니 계약이 끊겼는데, 나중에 다시 살릴 수 있는 기간이 있나요?",
+   "rewrite": "보험료 납입 연체로 인한 계약 효력 상실 후 부활(효력 회복) 청약 기간 및 조건",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x139": {
+   "question": "건강보험 계약의 보험료를 면제받게 되면, 이 특약 보험료도 따로 안 내도 되는 건가요?",
+   "rewrite": "주계약 보험료 납입면제 시 특약 보험료 납입면제 적용 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x140": {
+   "question": "구청에 가면 제 장애인 신분증이 아직 쓸 수 있는 건지 조회도 해주나요?",
+   "rewrite": "장애인등록증 유효기간 재발급 및 확인 절차",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x141": {
+   "question": "치매 진단을 받으면 몇 개월 동안 꾸준히 치료를 받아야 판정을 받을 수 있나요?",
+   "rewrite": "치매 진단 확정 기준 및 치료 기간 요건",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x142": {
+   "question": "몸이 많이 안 좋으면 보험에 아예 가입을 못 하나요, 아니면 조건이 붙어서라도 가입할 수 있나요?",
+   "rewrite": "건강상태 고지 의무 위반 계약 전 알릴 의무 인수 거절 승낙 조건부 인수 특별 조건",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x143": {
+   "question": "병원이나 약국 말고, 보건소나 보건진료소에서도 건강보험 진료를 받을 수 있나요?",
+   "rewrite": "보건소 보건진료소 건강보험 요양급여 대상 의료기관 범위",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x144": {
+   "question": "돈을 늦게 받으면 그 기간 동안 이자는 어떤 방식으로 붙나요?",
+   "rewrite": "보험금 지연 이자 지급 기준 및 지연배상금 이율",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x145": {
+   "question": "계약하고 2년도 안 됐을 때 치아 문제로 이를 뽑고 그 자리에 임플란트를 하면 보험금이 줄어드나요? 얼마나 받을 수 있는지 궁금해요.",
+   "rewrite": "계약 후 2년 이내 치아 발치 임플란트 치료 보험금 감액 지급 제한 및 지급 한도",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x146": {
+   "question": "나중에 보험금이 처음 가입할 때 안내받은 금액보다 적어질 수도 있나요?",
+   "rewrite": "보험금 감액 조건 및 감액 지급 비율 변동",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x147": {
+   "question": "보험사가 제 계약과 관련된 개인정보를 어떻게 다뤄야 하나요?",
+   "rewrite": "개인정보 수집 이용 제공 동의 및 개인정보 처리 방침 보험계약자 정보 보호",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x148": {
+   "question": "행방불명된 사람을 법원이 사망한 것으로 인정해주면, 보험에서는 그 사람이 언제 죽은 것으로 보나요?",
+   "rewrite": "실종선고 사망 간주 시점 보험금 지급 사망 시기 판정 기준",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x149": {
+   "question": "젖니가 빠진 뒤에 새로 나는 자연치아가 이 특약의 대상이 되는 건가요?",
+   "rewrite": "영구치 교체 시기 유치 발치 후 신생 영구치 치아보험 보장 대상 여부",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  },
+  "x150": {
+   "question": "다리를 무릎 위쪽에서 잘라냈어도 발목을 잃은 것으로 인정받을 수 있나요?",
+   "rewrite": "족관절 상실 인정 기준 발목 절단 부위 무릎 위 절단 장해 지급",
+   "base": true,
+   "base_tfidf": true,
+   "base_rw": true,
+   "base_rw_tfidf": true
+  }
+ }
+}

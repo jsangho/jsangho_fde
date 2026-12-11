@@ -1,0 +1,7 @@
+{
+ "total": 150,
+ "verified": 150,
+ "model": "claude-haiku-5-5",
+ "seed": 2026,
+ "chunks_min_len": 120
+}

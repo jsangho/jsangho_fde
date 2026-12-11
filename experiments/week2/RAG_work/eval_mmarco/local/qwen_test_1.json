@@ -1,0 +1,10 @@
+[
+ {
+  "id": "q001",
+  "sec": 5.6,
+  "input_tokens": 4165,
+  "parsed": 3,
+  "agree_with_haiku": 1,
+  "gpu_peak_GB": 2.73
+ }
+]

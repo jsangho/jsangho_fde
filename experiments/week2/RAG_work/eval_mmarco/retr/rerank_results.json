@@ -1,0 +1,28 @@
+{
+ "base_kure_rrf_top10": {
+  "n": 216,
+  "MRR@5": 0.8118,
+  "Hit@1": 0.7407,
+  "Hit@5": 0.9213
+ },
+ "mmarco": {
+  "model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+  "metrics": {
+   "n": 216,
+   "MRR@5": 0.852,
+   "Hit@1": 0.787,
+   "Hit@5": 0.9491
+  },
+  "sec_per_query_top10": 0.776
+ },
+ "bgev2ko": {
+  "model": "dragonkue/bge-reranker-v2-m3-ko",
+  "metrics": {
+   "n": 216,
+   "MRR@5": 0.8815,
+   "Hit@1": 0.8426,
+   "Hit@5": 0.9352
+  },
+  "sec_per_query_top10": 8.292
+ }
+}

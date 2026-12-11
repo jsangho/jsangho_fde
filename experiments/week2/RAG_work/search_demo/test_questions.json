@@ -1,0 +1,12 @@
+[
+  {"id": "t01", "question": "크라운치료란 무엇인가요?", "in_policy": true},
+  {"id": "t02", "question": "충전치료에 쓰이는 아말감은 어떤 재료인가요?", "in_policy": true},
+  {"id": "t03", "question": "치열교정을 위해 치아를 뽑은 경우도 발치치료 보험금을 받을 수 있나요?", "in_policy": true},
+  {"id": "t04", "question": "파노라마 촬영 급여 인정 기준이 폐지되면 회사는 어떤 기준을 따르나요?", "in_policy": true},
+  {"id": "t05", "question": "치아관련 질병의 진단은 어떤 분류 기준을 적용하나요?", "in_policy": true},
+  {"id": "t06", "question": "유치는 어떤 치아를 말하나요?", "in_policy": true},
+  {"id": "t07", "question": "장해지급률이 재해일로부터 180일 이내에 확정되지 않으면 어떻게 하나요?", "in_policy": true},
+  {"id": "t08", "question": "연간 보장한도의 산정 기준일자는 언제인가요?", "in_policy": true},
+  {"id": "t09", "question": "자동차 사고로 남의 물건을 망가뜨린 경우 대물 배상을 보장하나요?", "in_policy": false},
+  {"id": "t10", "question": "이 보험의 고객센터 상담 전화번호는 무엇인가요?", "in_policy": false}
+]

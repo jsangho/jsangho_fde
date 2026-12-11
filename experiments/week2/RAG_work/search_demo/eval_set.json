@@ -1,0 +1,848 @@
+[
+ {
+  "id": "questions:e01",
+  "question": "부활(효력회복)이란 무엇인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0001"
+  ],
+  "gold_pages": [
+   36
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e02",
+  "question": "약관에서 영업일에 제외되는 날은 어떤 날인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0002"
+  ],
+  "gold_pages": [
+   36
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e03",
+  "question": "한국표준질병·사인분류 코드는 진단 당시 어떤 기준으로 판단하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0003",
+   "c0004"
+  ],
+  "gold_pages": [
+   36
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e04",
+  "question": "제9차 개정과 제10차 개정 분류 기준이 다를 때 어떻게 판단하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0007",
+   "c0008"
+  ],
+  "gold_pages": [
+   37
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e05",
+  "question": "유치는 어떤 치아를 말하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0010"
+  ],
+  "gold_pages": [
+   37
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e06",
+  "question": "선천적 기형치아는 치아의 정의에 포함되나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0011"
+  ],
+  "gold_pages": [
+   37
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e07",
+  "question": "치아치료란 무엇인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0012",
+   "c0013"
+  ],
+  "gold_pages": [
+   38
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e08",
+  "question": "크라운치료란 무엇인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0014"
+  ],
+  "gold_pages": [
+   38
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e09",
+  "question": "충전치료에 쓰이는 아말감은 어떤 재료인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0016"
+  ],
+  "gold_pages": [
+   38
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e10",
+  "question": "글래스아이노머는 어떤 재료인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0016"
+  ],
+  "gold_pages": [
+   38
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e11",
+  "question": "치열교정을 위해 치아를 뽑는 경우는 발치치료에서 제외되나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0018"
+  ],
+  "gold_pages": [
+   39
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e12",
+  "question": "치수치료(신경치료)란 무엇인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0019"
+  ],
+  "gold_pages": [
+   39
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e13",
+  "question": "치석제거 급여 인정 기준이 폐지되면 회사는 어떤 기준을 따르나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0022"
+  ],
+  "gold_pages": [
+   39
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e14",
+  "question": "파노라마 촬영 진료행위 코드 G9701은 무엇에 해당하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0025"
+  ],
+  "gold_pages": [
+   40
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e15",
+  "question": "크라운치료보험금은 최초계약 2년 미만에 연간 몇 개까지 지급되나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0028"
+  ],
+  "gold_pages": [
+   40
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e16",
+  "question": "치석제거(스케일링) 치료보험금의 지급사유는 무엇인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0032"
+  ],
+  "gold_pages": [
+   41
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e17",
+  "question": "파노라마 촬영 보험금은 어떤 경우에 지급하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0033"
+  ],
+  "gold_pages": [
+   41
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e18",
+  "question": "장해지급률이 재해일로부터 180일 이내에 확정되지 않으면 어떻게 하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0037"
+  ],
+  "gold_pages": [
+   42
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e19",
+  "question": "간이 10년 미만 계약에서 장해상태가 악화되면 언제까지 반영하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0038",
+   "c0039"
+  ],
+  "gold_pages": [
+   42
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e20",
+  "question": "한시장해는 기간이 몇 년 이상이면 장해지급률을 정하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0042"
+  ],
+  "gold_pages": [
+   42
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e21",
+  "question": "두 가지 이상의 장해가 생기면 장해지급률은 어떻게 결정하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0043"
+  ],
+  "gold_pages": [
+   42
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e22",
+  "question": "같은 신체부위에 두 가지 이상의 장해가 발생하면 어떻게 적용하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0044"
+  ],
+  "gold_pages": [
+   42
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e23",
+  "question": "동일한 재해의 의미는 무엇인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0040"
+  ],
+  "gold_pages": [
+   42
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e24",
+  "question": "보험금 지급사유에 대해 보험수익자와 회사가 합의하지 못하면 제3자는 누가 정하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0045"
+  ],
+  "gold_pages": [
+   43
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e25",
+  "question": "같은 치아에 치아치료를 두 번 이상 받은 경우 몇 회까지 지급하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0053"
+  ],
+  "gold_pages": [
+   44
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e26",
+  "question": "크라운치료, 충전치료 중 두 가지 이상을 같은 치아에 동시에 받으면 어떻게 지급하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0055"
+  ],
+  "gold_pages": [
+   44
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e27",
+  "question": "연간 보장한도 산정의 기준일자는 언제인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0056"
+  ],
+  "gold_pages": [
+   44
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e28",
+  "question": "최초계약의 계약일부터 1년 미만에 제2호 치료보험금이 발생하면 어떻게 지급하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0064",
+   "c0065"
+  ],
+  "gold_pages": [
+   45
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e29",
+  "question": "치과의사와 치료일정 협의로 보험기간 만료 후 치료를 받는 경우 언제까지 보험금을 지급하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0067"
+  ],
+  "gold_pages": [
+   45
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "questions:e30",
+  "question": "충전치료 보험금의 감액지급은 어떤 날을 기준으로 계산하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0066"
+  ],
+  "gold_pages": [
+   45
+  ],
+  "source": "eval_questions.json"
+ },
+ {
+  "id": "hard:h01",
+  "question": "치아 전체를 금속 등으로 씌워서 손상이 큰 치아를 보호하는 치료는 무엇인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0014"
+  ],
+  "gold_pages": [
+   38
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h02",
+  "question": "손상된 치아 부위를 원래 형태와 기능으로 되돌리는 치료에 인레이나 온레이를 포함하는 것은?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0015",
+   "c0016"
+  ],
+  "gold_pages": [
+   38
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h03",
+  "question": "치아 속 연조직이 충치나 외상으로 감염되어 노출되었을 때 하는 치료를 정의한 조항은?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0019"
+  ],
+  "gold_pages": [
+   39
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h04",
+  "question": "교정을 준비하려고 미리 치아를 뽑는 경우는 발치 보장에서 어떻게 되나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0018"
+  ],
+  "gold_pages": [
+   39
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h05",
+  "question": "악관절 촬영처럼 특수 파노라마 촬영에 해당하는 진료행위 코드 G9761은 어디에 나오나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0025"
+  ],
+  "gold_pages": [
+   40
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h06",
+  "question": "영구치가 나기 전 젖니를 가리키는 용어는 무엇인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0010"
+  ],
+  "gold_pages": [
+   37
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h07",
+  "question": "덧니처럼 여분으로 난 치아와 모양이 이상한 선천적 치아는 치아의 정의에서 어떻게 다루나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0011"
+  ],
+  "gold_pages": [
+   37
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h08",
+  "question": "질병 분류 코드를 판단할 때 기준이 되는 시점은 언제인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0003",
+   "c0004"
+  ],
+  "gold_pages": [
+   36
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h09",
+  "question": "진단 당시 적용된 새 분류에서 보장 질병이 아니면 보험금 지급사유로 보지 않는 경우는?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0007"
+  ],
+  "gold_pages": [
+   37
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h10",
+  "question": "재해일이나 진단확정일로부터 반 년이 지나도 장해 정도가 확정되지 않으면 언제의 진단을 따르나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0037"
+  ],
+  "gold_pages": [
+   42
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h11",
+  "question": "치료가 끝난 뒤 일정 기간 나타나는 일시적인 장해를 무엇이라고 부르나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0042"
+  ],
+  "gold_pages": [
+   42
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h12",
+  "question": "하나의 장해가 다른 장해를 낳는 관계에 있을 때 장해지급률은 어떻게 적용하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0041"
+  ],
+  "gold_pages": [
+   42
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h13",
+  "question": "같은 신체 부위에 장해분류표상 두 가지 이상의 장해가 생기면 지급률을 더하나요, 높은 쪽만 적용하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0044"
+  ],
+  "gold_pages": [
+   42
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h14",
+  "question": "보험료 납입 면제 사유를 두고 계약자와 회사가 합의하지 못할 때 판정 비용은 누가 내나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0046",
+   "c0047"
+  ],
+  "gold_pages": [
+   43
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h15",
+  "question": "보험료 납입이 면제된 뒤 계약이 갱신되면 어떤 보험료를 내야 하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0035"
+  ],
+  "gold_pages": [
+   41
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h16",
+  "question": "최초계약 2년 미만과 2년 이상일 때 크라운치료의 보장한도는 어떻게 다른가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0058",
+   "c0059"
+  ],
+  "gold_pages": [
+   44
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h17",
+  "question": "치아 표면 찌꺼기를 제거하는 치료는 연간 몇 회까지 받을 수 있나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0062",
+   "c0063"
+  ],
+  "gold_pages": [
+   44
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h18",
+  "question": "재해가 직접적인 원인으로 치료를 받은 경우 보험금을 삭감하지 않고 지급하는 조건은?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0064",
+   "c0066"
+  ],
+  "gold_pages": [
+   45
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h19",
+  "question": "보험기간이 끝난 뒤에도 계속 치료하는 경우 어느 기간 안의 치료까지 지급하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0067"
+  ],
+  "gold_pages": [
+   45
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h20",
+  "question": "연간 보장한도를 계산할 때 기준이 되는 날은 언제인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0056"
+  ],
+  "gold_pages": [
+   44
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h21",
+  "question": "같은 치아에 두 가지 이상의 치아치료를 한꺼번에 받으면 어떤 보험금을 주나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0055"
+  ],
+  "gold_pages": [
+   44
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h22",
+  "question": "같은 치아 질병 때문에 같은 치아를 두 번 이상 치료받은 경우 몇 번째 치료까지 지급하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0053"
+  ],
+  "gold_pages": [
+   44
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h23",
+  "question": "재해를 보장받으려면 언제 발생한 재해여야 하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0036"
+  ],
+  "gold_pages": [
+   41
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h24",
+  "question": "보험금 지급 여부를 두고 합의하지 못할 때 함께 정하는 제3자는 어떤 자격을 갖춘 의사인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0045"
+  ],
+  "gold_pages": [
+   43
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h25",
+  "question": "치료 날짜가 공휴일과 겹치는 경우 영업일 계산에서 어떻게 하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0002"
+  ],
+  "gold_pages": [
+   36
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h26",
+  "question": "해약되어 효력이 없어진 계약을 다시 살리는 절차를 무엇이라고 하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0001"
+  ],
+  "gold_pages": [
+   36
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h27",
+  "question": "치아 발치가 맹출장애 때문에 이루어지는 경우 보장 대상인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0018"
+  ],
+  "gold_pages": [
+   39
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h28",
+  "question": "치아 파절이나 감염으로 신경 치료를 받을 때 치료보험금 지급사유는 무엇인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0030",
+   "c0031"
+  ],
+  "gold_pages": [
+   40,
+   41
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h29",
+  "question": "치석제거 치료를 국민건강보험 급여 항목으로 받은 경우 지급사유는?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0032"
+  ],
+  "gold_pages": [
+   41
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "hard:h30",
+  "question": "파노라마 촬영 급여 인정 기준이 바뀌거나 폐지되면 회사는 어떤 기준을 적용하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0026"
+  ],
+  "gold_pages": [
+   40
+  ],
+  "source": "eval_hard.json"
+ },
+ {
+  "id": "test:t01",
+  "question": "크라운치료란 무엇인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0014"
+  ],
+  "gold_pages": [
+   38
+  ],
+  "source": "test_questions.json"
+ },
+ {
+  "id": "test:t02",
+  "question": "충전치료에 쓰이는 아말감은 어떤 재료인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0016"
+  ],
+  "gold_pages": [
+   38
+  ],
+  "source": "test_questions.json"
+ },
+ {
+  "id": "test:t03",
+  "question": "치열교정을 위해 치아를 뽑은 경우도 발치치료 보험금을 받을 수 있나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0018"
+  ],
+  "gold_pages": [
+   39
+  ],
+  "source": "test_questions.json"
+ },
+ {
+  "id": "test:t04",
+  "question": "파노라마 촬영 급여 인정 기준이 폐지되면 회사는 어떤 기준을 따르나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0026"
+  ],
+  "gold_pages": [
+   40
+  ],
+  "source": "test_questions.json"
+ },
+ {
+  "id": "test:t05",
+  "question": "치아관련 질병의 진단은 어떤 분류 기준을 적용하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0003",
+   "c0004"
+  ],
+  "gold_pages": [
+   36
+  ],
+  "source": "test_questions.json"
+ },
+ {
+  "id": "test:t06",
+  "question": "유치는 어떤 치아를 말하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0010"
+  ],
+  "gold_pages": [
+   37
+  ],
+  "source": "test_questions.json"
+ },
+ {
+  "id": "test:t07",
+  "question": "장해지급률이 재해일로부터 180일 이내에 확정되지 않으면 어떻게 하나요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0037"
+  ],
+  "gold_pages": [
+   42
+  ],
+  "source": "test_questions.json"
+ },
+ {
+  "id": "test:t08",
+  "question": "연간 보장한도의 산정 기준일자는 언제인가요?",
+  "in_policy": true,
+  "gold_chunks": [
+   "c0056"
+  ],
+  "gold_pages": [
+   44
+  ],
+  "source": "test_questions.json"
+ },
+ {
+  "id": "test:t09",
+  "question": "자동차 사고로 남의 물건을 망가뜨린 경우 대물 배상을 보장하나요?",
+  "in_policy": false,
+  "gold_chunks": [],
+  "gold_pages": [],
+  "source": "test_questions.json"
+ },
+ {
+  "id": "test:t10",
+  "question": "이 보험의 고객센터 상담 전화번호는 무엇인가요?",
+  "in_policy": false,
+  "gold_chunks": [],
+  "gold_pages": [],
+  "source": "test_questions.json"
+ }
+]

@@ -2,6 +2,11 @@
 
 <!-- 최신 항목을 맨 위에 추가한다. 형식: 날짜 · 한 일 · 결정 · 다음 할 일 -->
 
+## 2026-12-03 (RAG 모델 변경 허용: CLAUDE.md 예외 추가)
+- 한 일: `CLAUDE.md`의 모델 규칙에 예외를 추가했다. `experiments/week2/RAG_work/`의 RAG 실험은 새 키 조건 없이 환경변수 `CLAUDE_MODEL_RAG`로 모델을 지정할 수 있다. `eval_mmarco/llm/llm_hdr_pool40.py`의 MODEL을 이 환경변수로 읽도록 바꿨다(기본 `claude-haiku-5-5`, 확인 완료). 이 변수는 후보 채점·순위 단계(posmerge, pointwise, top5rank)에 적용된다. 재작성 검색문 생성(`rewrite/`)은 아직 haiku 고정이다.
+- 결정: 사용자 지시로 새 키 조건을 RAG 폴더에 한해 뺐다. `.env`는 바꾸지 않는다. 다른 폴더는 기존 규칙을 따른다. 모델을 바꾼 실험은 `RUN_LOG.md`에 모델 이름과 함께 기록한다.
+- 다음 할 일: 모델을 바꿔 현재 최고 파이프라인을 216·126문항에 돌릴지 정한다(사용자 확인 필요, 호출 비용 발생).
+
 ## 2026-11-28 (36~45쪽 V2 시도 삭제)
 - 한 일: 사용자 요청으로 36~45쪽 인덱스 V2 두 번의 시도를 지웠다. 로컬: `eval_v2/run1/`, `eval_v2/eval_results_v2.json`, `eval_v2/eval_report_v2.html`, `eval_v2/artifact/eval_report_v2.html`. 아티팩트 https://claude.ai/artifact/5SogYUVPeAzwUUgUHTsPwg(버전 1·2)는 삭제 확인이 세션에서 불가해 지우지 못했다. 사용자가 `/artifacts`에서 직접 삭제해야 한다.
 - 남긴 것: 100쪽 인덱스 결과(`eval_results_v2_100p.json`, `eval_report_v2_100p.html`, 아티팩트 DMTFmHPL1KZvhSc7EhRgFV), 질문 세트(`eval_set_v2.json`), 100쪽 청크와 인덱스(`chunks.jsonl`, `chroma_db`).

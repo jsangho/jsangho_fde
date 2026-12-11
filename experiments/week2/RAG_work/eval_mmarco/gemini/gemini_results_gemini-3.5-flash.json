@@ -1,0 +1,15 @@
+{
+ "model": "gemini-3.5-flash",
+ "gemini": {
+  "MRR@5": 0.625,
+  "Hit@1": 0.5,
+  "Hit@5": 1.0,
+  "n": 2
+ },
+ "haiku_same_set": {
+  "MRR@5": 0.625,
+  "Hit@1": 0.5,
+  "Hit@5": 1.0,
+  "n": 2
+ }
+}

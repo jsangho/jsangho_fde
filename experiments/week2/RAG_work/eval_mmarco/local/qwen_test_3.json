@@ -1,0 +1,26 @@
+[
+ {
+  "id": "q001",
+  "sec": 7.7,
+  "input_tokens": 4200,
+  "parsed": 0,
+  "agree_with_haiku": 0,
+  "gpu_peak_GB": 2.73
+ },
+ {
+  "id": "q002",
+  "sec": 6.5,
+  "input_tokens": 4412,
+  "parsed": 10,
+  "agree_with_haiku": 1,
+  "gpu_peak_GB": 2.76
+ },
+ {
+  "id": "q003",
+  "sec": 6.1,
+  "input_tokens": 3707,
+  "parsed": 10,
+  "agree_with_haiku": 1,
+  "gpu_peak_GB": 2.76
+ }
+]

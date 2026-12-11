@@ -6,6 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - 개발 중 Claude API를 호출하는 코드는 기본적으로 `claude-haiku-5-5` 모델만 사용한다. 여기에는 테스트 파일, 평가 스크립트, 일회성 실험 스크립트가 모두 포함된다.
 - 예외: 사용자가 새로 발급한 API 키를 쓸 때만 다른 모델을 허용한다. 모델은 `.env`에 `CLAUDE_MODEL`을 `CLAUDE_API_KEY`와 같은 파일에 적어 지정하고, 키가 없으면 기본(haiku)으로 돌아간다. `experiments/week1/llm_assignment/common/llm.py`는 `CLAUDE_MODEL`을, `experiments/week1/llm_work/`는 `CLAUDE_MODEL_WORK`를 읽는다. `experiments/week1/llm_work/`의 기본 모델은 `.env`의 `CLAUDE_MODEL_WORK`(현재 haiku)다. 정확도가 낮은 작업만 환경변수로 `CLAUDE_MODEL_WORK=claude-sonnet-5-5`를 지정해 소넷으로 돌리고, `.env`는 바꾸지 않는다(사용자 지시: 기본은 haiku, 정확도가 낮을 때만 소넷). `experiments/week1/llm/`, `backend/`의 하드코딩된 haiku는 그대로다.
+- 예외 (2026-12-03, 사용자 지시): `experiments/week2/RAG_work/`의 RAG 실험은 새 키 조건 없이 환경변수 `CLAUDE_MODEL_RAG`로 모델을 지정할 수 있다. 기본은 haiku이고 `.env`는 바꾸지 않는다. 모델을 바꿔 돌린 실험은 `RUN_LOG.md`에 모델 이름과 함께 기록한다. 다른 폴더는 위의 새 키 규칙을 그대로 따른다.
 - API 키는 `.env`의 `CLAUDE_API_KEY`에서 읽는다. 키 값을 코드나 로그에 쓰지 않는다.
 - Python 실행은 프로젝트의 `venv`에서 한다.
 
