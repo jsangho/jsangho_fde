@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    container_name: fde-web
+    restart: unless-stopped
+    environment:
+      GIT_COMMIT: ${GIT_COMMIT:-unknown}
+      GIT_MESSAGE: ${GIT_MESSAGE:-}
+    # 서버 안에서만 열고, 외부 접속은 Caddy(80)가 받아서 넘긴다.
+    ports:
+      - "127.0.0.1:8080:8080"
+    mem_limit: 128m
