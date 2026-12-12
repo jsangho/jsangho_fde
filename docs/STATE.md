@@ -2,9 +2,9 @@
 
 ## 지금 하는 일
 - [프로젝트] 백엔드를 `apps/event_desk/`(앱 하나) + `core/`(앱 연결)로 옮겼다. 테스트 34개 파일 통과. 백엔드 규칙은 `backend/CLAUDE.md`.
-- [프로젝트] 옮기면서 평가표 API(`/api/evaluation/report`)에 운영자 인증이 없던 것을 찾아 막았다. 화면도 토큰을 보내도록 고쳤다.
 - [프로젝트] 채점 목표 0.95(최소)·1.00(최종). 기준 세트 v9 0.960~0.968, 검증 세트 v9 0.977. 채택 버전은 미정.
 - [과제] Few-NERD 종료(test exact F1 0.621). HelpSteer2 명세 대기, 과제 API 키 없음.
+- [강의] 4강 실습 02 배포 완료: master push → GitHub Actions → hermes 서버(`ssh hermes`)의 `deploy/` 확인용 앱. 주소는 `deploy/ops.sh status`
 
 ## 다음 할 일
 1. [프로젝트] 브라우저로 화면 점검(운영 `/event/`, 손님 `/my`, 승인, 평가표). 자동 브라우저가 없어 사용자 확인이 필요하다.

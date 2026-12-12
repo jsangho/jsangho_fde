@@ -2,6 +2,18 @@
 
 <!-- 최신 항목을 맨 위에 추가한다. 형식: 날짜 · 한 일 · 결정 · 다음 할 일 -->
 
+## 2026-12-12 (강의 4강 실습 03: 메모리, experiments/week4)
+- 한 일: 오늘 실습을 `experiments/week4/`로 모았다(README에 실습 02 위치 안내, 실습 02 파일은 Actions 때문에 저장소 루트에 둠). `lab03_memory/`: create_agent + SqliteSaver(단기) + SqliteStore·로컬 임베딩 e5-small(장기) + SummarizationMiddleware + NOTES.md Scratchpad. API 키가 없어 `headless_llm.py`로 `claude -p --model haiku`(구독)를 LangChain 모델로 감쌌다. `vector_pitfall.py`(API 없음)로 유사도 순서 함정 재현. `demo.py --fresh` 7/8 통과(`demo_run.log`).
+- 결정: 기본 모델은 헤드리스(LAB03_LLM=api면 .env 키). 실패 1건은 Scratchpad: t1에서 주의(재시작 금지)를 NOTES.md에 적지 않았고, t4에서 NOTES.md를 통째로 새로 쓰며 주의 칸이 다른 내용으로 바뀌었다.
+- 추가: Scratchpad 보강(`add_caution` 도구, `write_notes`는 기존 주의 항목이 빠지면 저장 거부, 프롬프트 규칙). 재실행 8/9(`demo_run.log`): Scratchpad 3개 통과, t3는 NOTES.md 주의를 이유로 거절. 실패 1건은 요약 미발생(대화 약 371토큰 < 기준 600, 답이 짧았음). 요약 기준을 메시지 수(8개 초과, 4개 유지)로 바꾸고 5단계만 다시 돌려 2/2(`demo_run_summary.log`).
+- 다음 할 일: 없음(실습 03 끝). 필요하면 전체 `demo.py --fresh` 한 번 더.
+
+## 2026-12-12 (강의 4강 실습 02: GitHub Actions 배포)
+- 한 일: hermes 서버(Tencent Lighthouse, `ssh hermes`)에 GitHub Actions 배포를 붙였다. 배포 전용 키 `~/.ssh/github_actions_deploy`를 서버에 등록하고 Secrets(SSH_HOST, SSH_USER, SSH_PRIVATE_KEY)를 넣었다. 서버에 Docker·compose를 설치하고 ubuntu를 docker 그룹에 넣었다. Caddy는 :80 → 127.0.0.1:8080 프록시로 바꿨다(백업 `/etc/caddy/Caddyfile.bak-20261212`). 방화벽 80·443을 열었다. PR #1로 `.github/workflows/deploy.yml`과 `deploy/`(확인용 앱)를 master에 merge했고, 첫 배포 성공과 `/health` 응답을 확인했다.
+- 결정: 배포 대상은 행사 서비스가 아니라 확인용 앱(API 키를 서버에 두지 않고 공개 비용 위험을 피하려고, 사용자 선택). 배포 트리거는 master push와 수동 실행.
+- 다음 할 일: 필요하면 도메인과 HTTPS(Cloudflare A 레코드, Caddy 사이트 블록). 행사 서비스 배포는 API 키 관리와 공개 범위를 정한 뒤.
+- 추가(같은 날): PR #2로 `deploy/ops.sh`(status, domain, folder, host)를 만들었다. 서버 폴더는 저장소 변수 `DEPLOY_DIR`로 지정하고, compose 프로젝트 이름을 `fde`로 고정했다. 서버 컨테이너는 미리 fde 프로젝트로 옮겼다. `folder`는 PR merge 뒤에 시험한다.
+
 ## 2026-12-03 (RAG 모델 변경 허용: CLAUDE.md 예외 추가)
 - 한 일: `CLAUDE.md`의 모델 규칙에 예외를 추가했다. `experiments/week2/RAG_work/`의 RAG 실험은 새 키 조건 없이 환경변수 `CLAUDE_MODEL_RAG`로 모델을 지정할 수 있다. `eval_mmarco/llm/llm_hdr_pool40.py`의 MODEL을 이 환경변수로 읽도록 바꿨다(기본 `claude-haiku-5-5`, 확인 완료). 이 변수는 후보 채점·순위 단계(posmerge, pointwise, top5rank)에 적용된다. 재작성 검색문 생성(`rewrite/`)은 아직 haiku 고정이다.
 - 결정: 사용자 지시로 새 키 조건을 RAG 폴더에 한해 뺐다. `.env`는 바꾸지 않는다. 다른 폴더는 기존 규칙을 따른다. 모델을 바꾼 실험은 `RUN_LOG.md`에 모델 이름과 함께 기록한다.
