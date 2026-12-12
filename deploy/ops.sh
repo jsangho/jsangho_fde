@@ -39,7 +39,7 @@ run_deploy() {
 
 cmd_status() {
   say "서버: $SSH_ALIAS ($(server_ip))"
-  say "저장소 변수 DEPLOY_DIR: $(gh variable get DEPLOY_DIR -R "$REPO" 2>/dev/null || echo '(없음, 기본 ~/jsangho_fde)')"
+  say "저장소 변수 DEPLOY_DIR: $(gh variable list -R "$REPO" --json name,value -q '.[]|select(.name=="DEPLOY_DIR").value' 2>/dev/null | grep . || echo '(없음, 기본 ~/jsangho_fde)')"
   ssh "$SSH_ALIAS" "echo '== 마지막 배포 폴더:' \$(cat ~/.fde_deploy_dir 2>/dev/null || echo '(기록 없음)');
     echo '== 컨테이너:'; docker ps --filter name=fde-web --format '{{.Names}} {{.Status}}';
     echo '== Caddyfile:'; cat $CADDYFILE"
