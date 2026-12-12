@@ -20,18 +20,35 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
             set -e
-            if [ -d ~/jsangho_fde/.git ]; then
-              cd ~/jsangho_fde
+            # 서버 폴더는 저장소 변수 DEPLOY_DIR로 바꾼다(없으면 기본값). deploy/ops.sh folder 참고.
+            DEPLOY_DIR="${{ vars.DEPLOY_DIR }}"
+            DEPLOY_DIR="${DEPLOY_DIR:-$HOME/jsangho_fde}"
+            DEPLOY_DIR="${DEPLOY_DIR/#\~/$HOME}"
+            echo "배포 폴더: $DEPLOY_DIR"
+
+            if [ -d "$DEPLOY_DIR/.git" ]; then
+              cd "$DEPLOY_DIR"
             else
-              git clone https://github.com/jsangho/jsangho_fde.git ~/jsangho_fde
-              cd ~/jsangho_fde
+              git clone https://github.com/jsangho/jsangho_fde.git "$DEPLOY_DIR"
+              cd "$DEPLOY_DIR"
             fi
             git fetch origin master
             git reset --hard origin/master
             export GIT_COMMIT="$(git rev-parse HEAD)"
             export GIT_MESSAGE="$(git log -1 --pretty=%s)"
+
+            # 다른 compose 프로젝트(예전 폴더)에서 띄운 fde-web이 남아 있으면 먼저 지운다.
+            if docker inspect fde-web >/dev/null 2>&1; then
+              owner="$(docker inspect -f '{{ index .Config.Labels "com.docker.compose.project" }}' fde-web)"
+              if [ "$owner" != "fde" ]; then
+                echo "예전 컨테이너 정리 (프로젝트: $owner)"
+                docker rm -f fde-web
+              fi
+            fi
+
             cd deploy
             docker compose up -d --build
             docker image prune -f
             sleep 3
             curl -fsS http://127.0.0.1:8080/health
+            echo "$DEPLOY_DIR" > "$HOME/.fde_deploy_dir"
