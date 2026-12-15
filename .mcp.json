@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agora": {
+      "type": "http",
+      "url": "https://agora.bluestar.games/mcp"
+    }
+  }
+}

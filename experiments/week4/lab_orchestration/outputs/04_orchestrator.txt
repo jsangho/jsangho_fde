@@ -1,0 +1,68 @@
+
+── 지휘 Agent · 작업 분해 ──
+[
+  {
+    "worker": "planner",
+    "task": "Task 댓글 기능의 요구사항(작성·수정·삭제 권한, 댓글 표시 순서, 멘션 여부 등)을 정리하고, 1주일 일정을 일자별로 나눈 작업 계획서를 작성하라. 댓글 데이터 모델(comments 테이블: id, task_id, user_id, content, created_at, updated_at 등)과 API 명세 초안도 함께 포함하라."
+  },
+  {
+    "worker": "backend",
+    "task": "Node.js(Express)와 SQLite 기반으로 comments 테이블을 생성하고, Task별 댓글 조회(GET), 등록(POST), 수정(PATCH), 삭제(DELETE) REST API를 구현하라. 작성자 본인만 수정·삭제할 수 있도록 권한 검사와 입력값 검증을 추가하라."
+  },
+  {
+    "worker": "frontend",
+    "task": "React로 Task 상세 화면(칸반 카드 클릭 시 열리는 영역)에 댓글 목록, 입력창, 수정·삭제 버튼을 구현하고, backend API와 연동해 등록 즉시 목록이 갱신되도록 하라. 빈 댓글 방지와 로딩·오류 상태 표시도 포함하라."
+  },
+  {
+    "worker": "qa",
+    "task": "댓글 CRUD API의 정상 동작, 권한 위반 요청(타인 댓글 수정·삭제), 잘못된 입력을 테스트 케이스로 작성해 검증하고, 칸반·간트차트 등 기존 Task 화면에 회귀 문제가 없는지 확인한 뒤 결과를 보고하라."
+  }
+]
+
+── 작업 Agent [planner] ──
+1. **요구사항**: 작성·수정·삭제는 본인만 가능(관리자는 삭제만 허용), 표시 순서는 created_at 오름차순, 멘션(@)은 1차 제외, 삭제는 소프트 삭제(deleted_at)로 처리.
+2. **데이터 모델**: comments(id PK, task_id FK→tasks.id ON DELETE CASCADE, user_id FK→users.id, content TEXT NOT NULL, created_at, updated_at, deleted_at NULL), 인덱스 (task_id, created_at).
+3. **API 초안**: GET/POST `/api/tasks/:taskId/comments`, PATCH/DELETE `/api/comments/:id` (권한 없음 403, 없음 404).
+4. **1주 일정**: D1 요구사항·스키마 확정 / D2 백엔드 CRUD·권한 미들웨어 / D3 API 테스트·MCP 도구 검토 / D4 React 목록·입력 UI / D5 수정·삭제 UI·낙관적 업데이트 / D6 통합·권한 엣지 테스트 / D7 리뷰·배포·QA.
+5. **미확정 사항**: done 상태 Task에 댓글 허용 여부, content 최대 길이, 관리자 수정 권한 여부를 D1에 확정 필요.
+
+── 작업 Agent [backend] ──
+**주의:** 5줄 제한 때문에 핵심 코드만 압축했습니다. `db`는 better-sqlite3 인스턴스, `req.user`는 인증 미들웨어가 설정한다고 가정합니다.
+
+```js
+db.exec(`CREATE TABLE IF NOT EXISTS comments (id INTEGER PRIMARY KEY AUTOINCREMENT, task_id INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE, author_id INTEGER NOT NULL, content TEXT NOT NULL CHECK(length(trim(content)) BETWEEN 1 AND 2000), created_at DATETIME DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME)`);
+const valid = s => { const t = String(s ?? '').trim(); return t && t.length <= 2000 ? t : null; };
+const own = (req, res, next) => { const c = db.prepare('SELECT author_id FROM comments WHERE id=?').get(req.params.id); if (!c) return res.sendStatus(404); if (c.author_id !== req.user.id) return res.sendStatus(403); next(); };
+app.get('/api/tasks/:taskId/comments', (req, res) => res.json(db.prepare('SELECT * FROM comments WHERE task_id=? ORDER BY created_at').all(req.params.taskId)));
+app.post('/api/tasks/:taskId/comments', (req, res) => { const t = valid(req.body.content); if (!t) return res.status(400).json({ error: 'content는 1~2000자' }); const r = db.prepare('INSERT INTO comments(task_id,author_id,content) VALUES(?,?,?)').run(req.params.taskId, req.user.id, t); res.status(201).json({ id: r.lastInsertRowid }); });
+app.patch('/api/comments/:id', own, (req, res) => { const t = valid(req.body.content); if (!t) return res.status(400).json({ error: 'content는 1~2000자' }); db.prepare('UPDATE comments SET content=?, updated_at=CURRENT_TIMESTAMP WHERE id=?').run(t, req.params.id); res.sendStatus(204); });
+app.delete('/api/comments/:id', own, (req, res) => { db.prepare('DELETE FROM comments WHERE id=?').run(req.params.id); res.sendStatus(204); });
+```
+
+── 작업 Agent [frontend] ──
+1. `TaskDetail` 패널에서 `useComments(taskId)` 훅으로 `GET /api/tasks/:id/comments`를 호출해 댓글 목록을 불러온다.
+2. 입력창은 `trim()` 후 빈 값이면 전송을 막고, `POST` 성공 시 목록을 refetch하거나 낙관적으로 갱신해 즉시 반영한다.
+3. 각 댓글에 수정(`PATCH /api/comments/:id`)·삭제(`DELETE`) 버튼을 두되, 작성자 본인에게만 노출한다.
+4. 로딩 중 스피너, 오류 시 메시지와 재시도 버튼을 표시하고, 전송 중에는 버튼을 disabled 처리해 중복 제출을 막는다.
+5. 백엔드에 `comments(id, task_id, author_id, body, created_at)` 테이블과 위 라우트를 Express + SQLite로 추가한다.
+
+── 작업 Agent [qa] ──
+**검증 결과: 미실행.** 실제 API·화면에 접근할 수 없어 테스트를 돌리지 못했습니다. 아래는 실행용 테스트 케이스입니다.
+
+1. **정상(CRUD):** TC-01 댓글 생성 201 / TC-02 목록 조회 200 / TC-03 본인 댓글 수정 200 / TC-04 본인 댓글 삭제 204 후 재조회 시 제외
+2. **권한 위반:** TC-05 타인 댓글 수정 403 / TC-06 타인 댓글 삭제 403 / TC-07 비로그인 요청 401 / TC-08 DB 값 불변 확인
+3. **잘못된 입력:** TC-09 빈 본문 400 / TC-10 최대 길이 초과 400 / TC-11 없는 taskId 404 / TC-12 XSS 문자열 저장 시 이스케이프 확인
+4. **회귀:** 칸반(todo·doing·review·done 드래그), 간트차트 날짜 표시, Task 상세의 댓글 수 갱신이 댓글 기능 추가 후에도 정상인지 확인
+5. **다음 단계:** API는 Jest/Supertest, UI 회귀는 Playwright로 자동화하고, 실행 결과를 공유해 주시면 통과·실패를 정리하겠습니다.
+
+── 지휘 Agent · 최종 통합 ──
+## 주간 계획: Task 댓글 기능 (월~금)
+
+- **월:** D1 요구사항·스키마 확정. done 댓글 허용, 최대 길이, 관리자 수정 권한을 결정하고 컬럼명을 하나로 통일한다.
+- **화:** D2 백엔드 CRUD·권한 미들웨어 구현. 인덱스, FK, taskId 존재 검증을 함께 반영한다.
+- **수:** D3 API 테스트(Jest/Supertest)·MCP 도구 검토, D4 React 목록·입력 UI 구현을 병행한다.
+- **목:** D5 수정·삭제 UI와 낙관적 업데이트, D6 통합 및 권한 엣지 테스트(TC-01~12)를 진행한다.
+- **금:** D7 리뷰, 배포, QA 실행 및 칸반·간트 회귀 확인을 마치고 결과를 보고한다.
+
+**충돌:** 컬럼명(user_id/author_id/content/body), 삭제 방식(soft delete vs 하드 삭제), 관리자 삭제 권한, 인덱스 유무가 워커마다 달라 월요일에 단일 스키마로 확정해야 한다.
+**빠진 부분:** QA 미실행(통과 여부 미확인), 401 처리 방식, 없는 taskId에 대한 POST 404 처리(현재 FK 오류로 500 가능), done 상태 정책이 아직 정해지지 않았다.

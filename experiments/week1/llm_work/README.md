@@ -62,6 +62,11 @@ experiments/week1/llm_work/
    venv/bin/python experiments/week1/llm_work/eval/eval_cls.py --rescore <run_id>
    venv/bin/python experiments/week1/llm_work/eval/eval_extract.py --rescore <run_id> --data <jsonl>
    ```
+7. 평가 페이지 갱신 (API 호출 없음):
+   ```
+   venv/bin/python experiments/week1/llm_work/eval/gen/build_report.py
+   ```
+   분류 경계 세트는 3번 명령에서 `--data experiments/week1/llm_work/eval/cls_boundary90.jsonl`로 바꿔 돌립니다.
 
 `--name`은 실행 이름이고, `--changes`에 바뀐 내용을 적으면 기록에 남습니다.
 

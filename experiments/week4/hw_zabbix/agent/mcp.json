@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "order": {
+      "command": "docker",
+      "args": ["exec", "-i", "hwzbx-order-api", "python", "order_mcp.py"]
+    },
+    "zabbix": {
+      "command": "docker",
+      "args": ["exec", "-i", "hwzbx-order-api", "python", "zabbix_mcp.py"]
+    }
+  }
+}

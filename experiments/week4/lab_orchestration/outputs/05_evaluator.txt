@@ -1,0 +1,69 @@
+
+🔁 1회차 · 점수 8/10 · 길이 1402자
+   피드백: 5번 기준 미충족: 어떤 사용자나 역할(담당자, 프로젝트 멤버, 관리자, 서비스 내 에이전트 등)이 Task 상태를 변경할 수 있는지 명시되어 있지 않다. 403 설명만 있고 권한 규칙이 없으므로 권한 조건을 추가해야 한다.
+✅ 기준 8점 통과 → 종료
+
+── 최종 명세 ──
+# Task 상태 변경 API
+
+## 기본 정보
+
+| 항목 | 내용 |
+|---|---|
+| Method | `PATCH` |
+| URL | `/tasks/:id` |
+| 설명 | Task의 상태(status)를 변경한다 |
+| 인증 | 필요 (Bearer Token) |
+
+## Path Parameter
+
+| 이름 | 타입 | 필수 | 설명 |
+|---|---|---|---|
+| id | integer | O | Task ID |
+
+## Request Body
+
+```json
+{
+  "status": "doing"
+}
+```
+
+| 필드 | 타입 | 필수 | 허용 값 | 설명 |
+|---|---|---|---|---|
+| status | string | O | `todo`, `doing`, `review`, `done` | 변경할 상태 |
+
+## Response
+
+### 200 OK
+
+```json
+{
+  "id": 12,
+  "title": "로그인 API 구현",
+  "status": "doing",
+  "updatedAt": "2025-01-15T09:30:00Z"
+}
+```
+
+| 필드 | 타입 | 설명 |
+|---|---|---|
+| id | integer | Task ID |
+| title | string | Task 제목 |
+| status | string | 변경된 상태 |
+| updatedAt | string (ISO 8601) | 수정 시각 |
+
+## 에러 응답
+
+| 코드 | 상황 | 응답 예시 |
+|---|---|---|
+| 400 Bad Request | status 누락 또는 허용되지 않은 값 | `{"error": "INVALID_STATUS", "message": "status는 todo, doing, review, done 중 하나여야 합니다."}` |
+| 401 Unauthorized | 인증 토큰 없음 또는 만료 | `{"error": "UNAUTHORIZED", "message": "인증이 필요합니다."}` |
+| 403 Forbidden | 해당 Task 수정 권한 없음 | `{"error": "FORBIDDEN", "message": "수정 권한이 없습니다."}` |
+| 404 Not Found | 존재하지 않는 Task ID | `{"error": "TASK_NOT_FOUND", "message": "Task를 찾을 수 없습니다."}` |
+| 500 Internal Server Error | 서버 내부 오류 | `{"error": "INTERNAL_ERROR", "message": "서버 오류가 발생했습니다."}` |
+
+## 참고 사항
+
+- 상태 전이 규칙(예: `todo → done` 직접 변경 허용 여부)은 별도 정책 확정이 필요하다.
+- 상태 변경 시 칸반 보드 및 간트차트에 반영되도록 프론트엔드에서 목록을 갱신해야 한다.

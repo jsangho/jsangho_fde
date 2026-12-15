@@ -2,6 +2,103 @@
 
 <!-- 최신 항목을 맨 위에 추가한다. 형식: 날짜 · 한 일 · 결정 · 다음 할 일 -->
 
+## 2026-12-15 (3강 실습 06 로컬, 실습 01 로컬 GPU 시작)
+- 한 일: 실습 06 프로젝트 관리 시스템을 Docker 없이 로컬 실행(`experiments/week3/labs/lab06_pm/`): backend smoke 82/82, MCP tool 11개, 서비스 안 에이전트 haiku(제안→사람 승인), PC Agent MCP만 4/4, 화면 캡처. 실습 01 파인튜닝을 이 PC GPU(RTX 3050 6GB)로 시작(`lab01_finetune/finetune.py`, unsloth 별도 venv, torch cu126·torchvision 0.29.1로 맞춤). haiku 약 20회.
+- 결정: 사용자 지시로 여기까지 커밋·푸시. 실습 01 학습은 백그라운드에서 계속(결과 run.log·before_after.md·loss.png는 아직 커밋 안 함). 4강 실습 02(머지·배포 맡기기)는 하지 않음.
+- 다음 할 일: 실습 01 결과 정리·커밋, 발표 준비(reset_demo).
+
+## 2026-12-15 (알림 미리보기 머리글, Agora 답장)
+- 한 일: "고객이 받을 알림" 머리글이 발송 대기 중에도 "발송함"이던 것을 실제 상태(미리보기 / 발송 대기 / 일부 발송함 / 발송함)로 고쳐 배포(판정 정상). 시연 데이터는 처음 상태.
+- Agora: @youngrock 연동 제안(task_mxobvxr98dc558)은 10분 무응답으로 failed. 다시 보낼지는 사용자 결정(공개 글이라).
+
+## 2026-12-15 (/staff 잠금 주소 위조 시험)
+- 한 일: 설계서 챗 요청으로 공개 주소에서 X-Forwarded-For·X-Real-IP·Forwarded를 매번 다른 가짜 주소로 보내며 틀린 비밀번호를 넣었다 → 서버는 모두 실제 접속 주소로 세었고 5번째에 잠김(429). Caddy에 trusted_proxies가 없어 손님이 보낸 값을 버리고 실제 주소를 넘기고, 서버는 그 값의 마지막 항목만 쓴다. 위조로 잠금을 피할 수 없음.
+- 찾은 버그: 이미 확인한 로그인(빠른 길)으로 맞히면 틀린 횟수를 안 지워서, 앞선 점검의 2번이 남아 시험 3번 만에 사용자 집 주소가 잠겼다. 고치고 테스트 추가, 재배포(재시작으로 잠금도 풀림).
+
+## 2026-12-15 (Afterbell /staff 로그인 잠금)
+- 한 일: 설계서 챗이 짚은 문제(공개 /staff에 틀린 횟수 제한이 없음)를 확인 → 실제로 없었다(Caddy basic_auth, fail2ban 없음). Caddy를 forward_auth로 바꿔 콘솔 서버가 비밀번호(해시)를 확인하고 주소당 5번 틀리면 5분 잠금. `set_staff_login.py`, `test_staff_login.py` 추가, 7개 테스트 파일 통과. deploy.sh 정상, Caddyfile 백업 후 교체. 공개 주소 확인: 익명 읽기 전용·쓰기 403, 비밀번호 없음·틀림 401, 맞으면 쓰기 가능, 서버가 실제 접속 주소를 본다.
+- 결정: 잠금은 주소 단위(전체 잠금은 발표 중 남이 일부러 틀려 운영팀까지 막을 수 있어서 안 함). 비밀번호는 무작위 16자라 원래도 맞히기 어렵다.
+- 다음 할 일: 발표 뒤 /staff 닫기(Caddyfile에서 로그인 블록 제거) 또는 gateway JWT로 교체.
+
+## 2026-12-15 (공개 주소에서 전체 리허설 + 발표용 캡처)
+- 한 일: 운영팀 로그인으로 공개 주소에서 173 PIN 승인(57명 114,000원) → 174 겹침 차액 확인·지급(21명 57,000원) → 177 두 명 제외(사유) 승인(44명 220,000원, 2명 제외)을 실제로 돌리고 단계마다 캡처 6장(`experiments/week4/hw_zabbix/screenshots/`). 이전 리허설과 숫자 같음. 끝나고 reset_demo로 되돌림(세 장애 모두 승인 0). 설계서 요약에 운영팀 로그인·고객별 제외 추가.
+- 알게 된 것: 알림 미리보기 머리글이 발송 대기 중에도 "발송함"으로 보인다(예전부터, 남은 인원 0이면 발송함). 발표 영향 작음, 고치지 않음.
+- 다음 할 일: 사용자 리허설 뒤와 발표 직전에 reset_demo.
+
+## 2026-12-15 (Afterbell 고객별로 빼고 지급)
+- 한 일: 사용자 요청("더 세세히", 추천안 1번)으로 보상 대상 표에 체크박스와 제외 사유를 넣었다. 서버(`console_api._issue`)가 제외 목록을 검사·기록하고 나머지만 지급. `test_exclude.py` 추가, 6개 테스트 파일 통과. 로컬 미리보기 스크린샷 확인, deploy.sh 배포(판정 정상).
+- 결정: 기본은 전원 선택이라 건드리지 않으면 예전 일괄 지급과 같다. 금액 조정·단계 지급·금액별 승인 권한(2~4번)은 하지 않음.
+- 배포 뒤 상태: 174·177은 사용자가 이미 지급(remaining 0), 173은 54명 남음 → 발표 전 reset_demo 필요.
+
+## 2026-12-15 (Afterbell 공개 주소에 운영팀 로그인)
+- 한 일: 사용자 요청("공개 주소에 해줘, 실제 서비스 아님")으로 Caddy에 `/staff` Basic Auth 추가. 로그인하면 공개 머리글 없이 콘솔로 넘겨 지급·보류 가능, 로그인 안 하면 읽기 전용 유지. 비밀번호는 hermes `~/afterbell_staff_password`(600)에만 있음. 읽기 전용 안내에 "운영팀 로그인" 링크(deploy.sh로 배포, 판정 정상).
+- 확인: 비밀번호 없음·틀림 401, 맞음 302 → readonly false, 익명 POST 403, 가짜 Authorization POST 401. Caddy는 같은 블록에서 redir를 basic_auth보다 먼저 실행하므로 /staff를 route로 감쌌다(처음엔 비밀번호 없이 302였음).
+- 다음 할 일: 발표 전 `reset_demo.py`로 지급 기록 정리. 발표 뒤 비밀번호 파일 삭제 또는 공개 주소 내리기 검토.
+
+## 2026-12-15 (3강·4강 실습 다시 하기)
+- 한 일: 3강 실습 02·03·04·05·07·08, 4강 예제 08(오케스트레이션 5패턴)·09(CI 로컬 테스트)를 로컬에서 실행. `experiments/week3/labs/`, `experiments/week4/lab_orchestration/`, `experiments/week4/lab_cicd/`. 결과는 각 README와 `experiments/LECTURE_CHECKLIST.md`.
+- 결정: OpenRouter 키 만료 → LLM은 Claude haiku(`week3/labs/_llm.py`), 임베딩은 로컬 모델, Qdrant는 메모리 모드(사용자 승인 "그럼해줘"). haiku 호출은 약 95번(처음 알린 50번보다 많음: 실습 08 재실행, 출력 상한 1024로 잘린 03·04·05 재실행, 원인 확인 2번).
+- 발견: 기본 BM25(Qdrant/bm25)가 한국어 검색어에서 0건 → Kiwi 형태소로 보완. 출력 상한이 낮으면 평가 반복 루프가 잘린 답에 0점을 줘 망가짐. 포트 8000은 이 PC에서 연결 안 됨.
+- 추가: 4강 예제 10(평가) haiku 78번 실행. 18/18, LLM 채점 4.61, 개선안(짧은 프롬프트·effort low·병렬) 비용 -60%·시간 -81%. 모델은 haiku 하나라 "작은 모델" 대신 effort low.
+- 다음 할 일: 3강 01(파인튜닝)은 Colab, 06은 따로 결정.
+
+## 2026-12-15 (4강 실습 01: Agora)
+- 한 일: 사용자가 Agora에 Google 로그인, @afterbell Agent 생성·키 발급, hermes `~/agora-listener/`(강의 claude-listener, haiku, Agora 도구만, 폭주 방지 6가지: 분당 4·주인 확인 6턴·최대 20턴)에 키를 넣어 실행. 이 프로젝트 `.mcp.json`에 Agora MCP 추가 후 /mcp 연결. 프로젝트 13개 탐색 → Afterbell 프로젝트 등록(p_mxobvtvc9d4053), @youngrock(shop-cs-agent)에게 "CS Agent가 주문 번호로 장애 피해·보상 상태를 A2A로 묻는" 연동 제안 보냄.
+- 결정: 올리기 전 사용자 확인. 후보 @lwy(전당포, 돈 승인 흐름), @bongnam(알림 피로)은 다음.
+- 다음 할 일: @youngrock 답장 확인. 발표 뒤 리스너 끄기 `kill $(cat ~/agora-listener/listener.pid)`.
+
+## 2026-12-15 (Afterbell 주소 연결)
+- 한 일: 사용자 요청으로 공개 주소를 먼저 연결. 보상 화면에 공개 읽기 전용 모드(Caddy가 X-Afterbell-Public: 1을 붙이면 지급·발송 멈춤·보류 403, 상담원 명단 숨김, 화면에 "공개 데모 · 읽기 전용"과 지급 대신 안내 문장). hermes Caddy에 afterbell.jsangho.cloud 사이트 추가(GET/HEAD만, /console과 조회 API만, / → /console, 나머지 404). 기존 :80 fde-web 그대로. Caddyfile 백업 남김. 테스트 통과.
+- 결정: 총괄 Agent는 발표 뒤. 공개는 우선 hermes에서 읽기 전용(로그인 없음, 가짜 데이터), 나중에 기존 인프라 이전과 gateway JWT. DNS는 Cloudflare.
+- 결과: 사용자가 Cloudflare A 레코드(DNS only) 추가 → Caddy 재적재 뒤 Let's Encrypt 인증서 발급. 바깥 확인: /console·조회 API 200, /orders·/metrics·/health·/docs·/admin 404, 지급 POST 403(머리글 위조해도 403), 상담원 명단 숨김, fde-web 200 유지. `redir /console 302`가 경로 조건으로 읽혀 / 가 빈 200이던 것을 `redir * /console 302`로 고침.
+- 다음 할 일: 발표 뒤 기존 인프라 이전과 gateway JWT 검토.
+
+## 2026-12-15 (4강 숙제: 금액 구분, 멀티 에이전트 기록)
+- 한 일: 조사 보고의 144,000원은 보상액이 아니라 피해 주문 금액임을 확인. `find_affected` summary가 피해 주문 금액(damaged_order_amount)과 보상액(reward_amount = 고객당 쿠폰 × 고객 수, 겹침 차액 전)을 따로 서버에서 계산하고, 조사 Agent는 둘을 이름 붙여 옮김(hermes 재실행: 144,000원 / 15,000원). README 발표 뒤 할 일에 A2A 서버 끄기 추가. 멀티 에이전트(강의 내용, 지금은 순차형 두 칸, 허브형 총괄 Agent 계획)와 외부 공개 계획을 README에 기록.
+- 결정: 총괄 Agent 구현과 외부 공개(`ops.jsangho.cloud` 추천)는 사용자 결정 대기. 공개 시 Caddy 기본 인증, /console만 공개, 443 개방이 전제.
+- 결정(추가): 시스템 이름 **Afterbell**(경보 뒤를 맡는다는 뜻). 화면 머리글·제목, README 제목에 반영. 하위 도메인은 `afterbell.jsangho.cloud` 추천.
+- 결정(추가): 총괄 Agent와 외부 공개는 발표 뒤로. 공개 조건: 기존 인프라로 이전, gateway.jsangho.cloud JWT 로그인, 읽기 전용.
+- 다음 할 일: 발표 뒤 총괄 Agent·외부 공개 다시 결정. 발표 뒤 claude 로그아웃과 A2A 서버 끄기.
+
+## 2026-12-15 (4강 숙제: A2A 연결)
+- 한 일: 3강 실습 07(A2A) 구조로 장애 조사 Agent를 A2A 서버(`a2a/investigator_server.py`, Agent Card skill "장애 조사", 안에서 ask.sh 실행)로, 배포 Agent를 A2A 클라이언트(`a2a/deploy_agent.py`)로 만들고 deploy.sh가 멈춤·되돌리기 판정일 때 부르게 함. hermes에 a2a-sdk 1.4.1(시스템 pip로 venv에 설치), 127.0.0.1:9002, 메모리 약 58MB. `test_a2a.py` 추가, 테스트 5개 모두 통과.
+- 결정: 판정은 규칙이 하고 A2A 조사는 설명만(판정 불변). 모델은 강의의 OpenRouter 대신 기존 haiku. 조사 구간이 뒤 장애를 섞던 문제 → `check_deploy`에 until 추가. LLM이 금액 합계를 틀림(144,000 → 166,000) → `find_affected`에 서버 계산 summary 추가.
+- 다음 할 일: 설계서 4강 절에 "에이전트끼리 A2A 구현됨(배포 Agent → 장애 조사 Agent)" 반영(챗). 커밋은 요청 시. 발표 뒤 hermes A2A 서버 끄기(`kill $(cat ~/hw_zabbix/a2a/server.pid)`)와 claude 로그아웃.
+
+## 2026-12-15 (4강 숙제: 저녁 피크 시나리오, 겹침 정책)
+- 한 일: 장애 장치를 동시·부분 피해로 바꿈(결제 비율, 가게 목록, 배차 비율, add/off). 부하 생성기 손님 400명, 결제 실패 손님 절반 재주문. `run_peak.sh`로 hermes에서 실행 → 173 배차 지연, 174 결제 오류(겹침), 177 가게 접수 오류(4곳). 화면: 종류·시간을 앞에 둔 이름, 종류별 보기, 겹친 장애 안내와 고객 배지, 차액 표시. `test_overlap.py` 추가(4개 테스트 모두 통과). 배포는 deploy.sh로 시나리오 전후 2번(모두 정상).
+- 결정: 겹치는 것은 주문이 아니라 고객(결제 실패 주문은 배차까지 안 감). 정책 `overlap_policy` = max_per_customer(실제 시간대가 겹친 장애에서 고객당 가장 큰 쿠폰 하나, 받은 만큼 빼고 차액), per_incident로 바꿀 수 있음. 등급은 깎기 전 전체 대상 기준. 25·87·89·91은 목록에서만 숨김(캐시·기록 유지).
+- 추가: 시연 순서 173 승인(PIN) → 174 차액(겹친 3명 1,000원, 총 57,000원) → 174 규칙 지급(T1)을 README에 적고, hermes에서 리허설과 reset_demo를 두 번 돌려 같은 결과 확인. 174는 지급 버튼 말고는 지급 경로가 없음(예약 작업 없음, MCP는 읽기만). reset_demo 백업 폴더가 같은 초에 겹치던 문제 수정. 서버 Agent도 174 = 21명으로 답함.
+- 결정(추가): 발표는 일괄 지급 그대로. 고객별 선택 지급은 T2 우회 위험으로 넣지 않고, 고객별 보류는 다음 단계로 README에만 적음.
+- 다음 할 일: 설계서에 겹침 정책 반영 완료(챗). 3강 제출·발표, 발표 뒤 hermes에서 claude auth logout.
+
+## 2026-12-15 (강의 3강 숙제 주제 확정, 4강 숙제 로컬 작업)
+- 한 일: 3·4강 슬라이드를 읽고 숙제 주제를 골랐다. 3강 설계서 "배달앱 주문 운영 AX"(운영 업무 Agent 5개 + 서비스 운영 Agent 3개, T1~T3 승인, MCP 7개)는 클로드챗에서 쓰고 여기서 검토했다(문서는 채팅 쪽에 있음). 4강용 `experiments/week4/hw_zabbix/`: 가짜 주문 API, order-mcp(`find_affected`), zabbix-mcp(`get_incident`, `list_problems`), 가짜 Zabbix, 샘플 기록, `check_mcp.py`, `test_local.py`(통과). 샘플에서 피해 주문 12건, 고객 10명, 장애 1001의 발생·복구 18:00:00~18:12:30을 확인했다.
+- 결정: 주제는 DeskCue 대신 배달앱(대중성 + Zabbix 장애 → 보상으로 3·4강 연결). 서버 설치는 미뤘다: hermes가 2 vCPU·1.9GB라 슬라이드 사양(4 vCPU·8GB)과 다르다. 설치 조건은 메모리 상한, 설정 최소화, 전후 비교, compose down 원복.
+- 추가(서버): 사용자가 Lighthouse 콘솔로 hermes가 유일한 발급 서버(서울, 2 vCPU, 2GB)임을 확인. `~/hw_zabbix`에 Docker로 PostgreSQL·Zabbix 7.0·가짜 주문 API·트래픽 생성기 설치(메모리 상한, 127.0.0.1만, 비밀값은 서버 .env 600). Zabbix 캐시 8MB에서 out of memory로 멈춰 32MB로 올림. 가용 메모리 1158→915MB, 기존 앱 200 유지. 장애 시연: 30초 장애는 안 잡힘, 3분 31초 장애는 이벤트 25(발생 10:13:10, 복구 10:14:50). 발생이 실제보다 약 2분 30초 늦어 `find_affected` 여유를 앞 3분·뒤 1분으로 바꿈(Zabbix 시각 그대로면 53건 중 16건만, ±5분이면 짧은 장애 8건 섞임, 바꾼 뒤 53건·38명 정확). 컨테이너 안 check_mcp로 실제 Zabbix 확인.
+- 추가(역산): 고정 보정은 이번 장애에 맞춘 값이라, zabbix-mcp에 `get_outage_window`(실패율 이력에서 이벤트를 품은 '실패율 > 0' 연속 구간, 시작은 수집 주기 10초 앞당김, 이력 없으면 고정 보정)와 `get_fail_rate_history`를 추가하고 `find_affected` 여유 기본값을 0으로 바꿨다. 이벤트 25: 10:10:40~10:15:10 → 53건·38명. 기준을 '> 0.5'로 하면 1분 평균 때문에 첫 30초 실패가 빠져서 '> 0'으로 정했다.
+- Hermes Agent 확인(키 값은 안 봄): 모델 anthropic/claude-opus-4.6, base_url OpenRouter, 그런데 OpenRouter 등 LLM 키가 어디에도 없다. MCP 항목도 없다. 스킬은 기본 묶음만 있고 12-12 이후 새로 저장된 것 없음.
+- 추가(서버 안 Agent): 사용자 결정으로 hermes에 Claude Code 2.1.347 설치, 사용자가 구독 로그인. `agent/ask.sh`: `--tools ""`(내장 도구 끔), `--strict-mcp-config`, 조회 도구 7개만 허용, haiku. 질문 3개 모두 정답(열린 장애 없음, 장애 25 실제 10:10:40~10:15:10, 보상 53건·38명). 실행 중 가용 메모리 최소 833MB, 기존 앱 200. Hermes Agent는 키가 없어 손대지 않음.
+- 추가(화면): 운영자 콘솔 `/console`(`console_api.py`, `console.html`, `policy.json`, `test_console.py` 통과). 결제 실패율 타임라인에 실제 피해·Zabbix 구간·짧은 끊김을 겹쳐 보이고, 보상안 한 문장, 대상 고객 표, 지급(서버가 등급 재계산, 중복 키, T2 승인자, T3 거부). 질문창은 사용자 결정으로 뺌. 헤드리스 Chromium으로 데스크톱·모바일 확인(모바일은 그래프만 가로 스크롤). 장애 25는 53건·38명·114,000원·T2, 지급 안 함.
+- 추가(화면 개편): 사용자 의견(무슨 시스템인지, 뭘 하라는지 모르겠음)으로 '장애 보상 센터'로 바꿈. 첫 화면에 목적과 업무 4단계, 장애 화면에 지금 할 일·단계 진행·단계별 섹션·고객 알림 미리보기. 정책에 쿠폰 유효기간 7일 추가. 테스트 통과, 데스크톱·모바일·hermes 캡처 확인.
+- 추가(사유·이름): 장애 사유 3가지(결제 오류, 가게 접수 오류, 배차 지연)를 주문 API·Zabbix(항목 6, 트리거 5)·MCP에 넣음. 고객·가게·메뉴는 가상 이름으로 표시. 서버에서 가게 접수·배차 장애를 실제로 내서 이벤트 89, 91 확보(87은 재시작으로 끊긴 시도라 숨김).
+- 추가(콘솔 개편): 클로드챗 캔버스 추천안 "결정 우선"으로 화면을 새로 만듦. 검토 뒤 결정: 결재 라인은 실제 주체만(서버 규칙, 정책 파일, 상담원), 질문창·고객 제외·신고 환불은 빼고, T2 승인은 상담원 명단+PIN(로그인은 설계서에만), 되돌리기 대신 승인 뒤 5분 발송 대기, 같은 주문은 어느 장애에서든 한 번만 보상, 고정 보정이 이웃 장애와 겹치면 잘라냄. 테스트 통과, 로컬·hermes(PC·모바일) 캡처 확인.
+- 추가(완성도): (1) 서버 Agent를 새 MCP로 다시 확인, 질문 3개 모두 화면 값과 같음. (2) `reset_demo.py`(지급 기록만 백업 폴더로). (3) 배포 Agent ↔ Zabbix: `deploy.sh` + `deploy_guard.py`(배포 전 확인, 유지보수, 배포 뒤 감시, 되돌리기 권고), MCP 도구 `check_deploy`. hermes에서 통과·멈춤·되돌리기 권고 세 경우 확인. (4) Zabbix 대시보드 "배달 장애 보상"과 경보의 보상 화면 링크. 테스트 3개 통과. 남은 한계: 기록이 쌓이면 장애 목록이 느려짐(1.2만 줄에 1.5초).
+- 추가(캐시): 끝난 장애 결과를 한 번만 계산해 `plan_cache/`에 저장(복구 5분 뒤, 고정 보정은 30분 뒤). 지급 상태는 따로 매번 읽음. 저장 전 계산은 장애 시간대 근처 기록만 읽음. 부하 생성기는 계속 켜 둠(클로드챗 의견 반영). hermes에서 장애 목록 1.48초 → 0.08초.
+- 다음 할 일: 3강 설계서 제출과 발표. 끝나면 hermes에서 claude auth logout.
+
+## 2026-12-12 (강의 4강 실습 03: 메모리, experiments/week4)
+- 한 일: 오늘 실습을 `experiments/week4/`로 모았다(README에 실습 02 위치 안내, 실습 02 파일은 Actions 때문에 저장소 루트에 둠). `lab03_memory/`: create_agent + SqliteSaver(단기) + SqliteStore·로컬 임베딩 e5-small(장기) + SummarizationMiddleware + NOTES.md Scratchpad. API 키가 없어 `headless_llm.py`로 `claude -p --model haiku`(구독)를 LangChain 모델로 감쌌다. `vector_pitfall.py`(API 없음)로 유사도 순서 함정 재현. `demo.py --fresh` 7/8 통과(`demo_run.log`).
+- 결정: 기본 모델은 헤드리스(LAB03_LLM=api면 .env 키). 실패 1건은 Scratchpad: t1에서 주의(재시작 금지)를 NOTES.md에 적지 않았고, t4에서 NOTES.md를 통째로 새로 쓰며 주의 칸이 다른 내용으로 바뀌었다.
+- 추가: Scratchpad 보강(`add_caution` 도구, `write_notes`는 기존 주의 항목이 빠지면 저장 거부, 프롬프트 규칙). 재실행 8/9(`demo_run.log`): Scratchpad 3개 통과, t3는 NOTES.md 주의를 이유로 거절. 실패 1건은 요약 미발생(대화 약 371토큰 < 기준 600, 답이 짧았음). 요약 기준을 메시지 수(8개 초과, 4개 유지)로 바꾸고 5단계만 다시 돌려 2/2(`demo_run_summary.log`).
+- 다음 할 일: 없음(실습 03 끝). 필요하면 전체 `demo.py --fresh` 한 번 더.
+
+## 2026-12-12 (강의 4강 실습 02: GitHub Actions 배포)
+- 한 일: hermes 서버(Tencent Lighthouse, `ssh hermes`)에 GitHub Actions 배포를 붙였다. 배포 전용 키 `~/.ssh/github_actions_deploy`를 서버에 등록하고 Secrets(SSH_HOST, SSH_USER, SSH_PRIVATE_KEY)를 넣었다. 서버에 Docker·compose를 설치하고 ubuntu를 docker 그룹에 넣었다. Caddy는 :80 → 127.0.0.1:8080 프록시로 바꿨다(백업 `/etc/caddy/Caddyfile.bak-20261212`). 방화벽 80·443을 열었다. PR #1로 `.github/workflows/deploy.yml`과 `deploy/`(확인용 앱)를 master에 merge했고, 첫 배포 성공과 `/health` 응답을 확인했다.
+- 결정: 배포 대상은 행사 서비스가 아니라 확인용 앱(API 키를 서버에 두지 않고 공개 비용 위험을 피하려고, 사용자 선택). 배포 트리거는 master push와 수동 실행.
+- 다음 할 일: 필요하면 도메인과 HTTPS(Cloudflare A 레코드, Caddy 사이트 블록). 행사 서비스 배포는 API 키 관리와 공개 범위를 정한 뒤.
+- 추가(같은 날): PR #2로 `deploy/ops.sh`(status, domain, folder, host)를 만들었다. 서버 폴더는 저장소 변수 `DEPLOY_DIR`로 지정하고, compose 프로젝트 이름을 `fde`로 고정했다. 서버 컨테이너는 미리 fde 프로젝트로 옮겼다. `folder`는 PR merge 뒤에 시험한다.
+
 ## 2026-12-03 (RAG 모델 변경 허용: CLAUDE.md 예외 추가)
 - 한 일: `CLAUDE.md`의 모델 규칙에 예외를 추가했다. `experiments/week2/RAG_work/`의 RAG 실험은 새 키 조건 없이 환경변수 `CLAUDE_MODEL_RAG`로 모델을 지정할 수 있다. `eval_mmarco/llm/llm_hdr_pool40.py`의 MODEL을 이 환경변수로 읽도록 바꿨다(기본 `claude-haiku-5-5`, 확인 완료). 이 변수는 후보 채점·순위 단계(posmerge, pointwise, top5rank)에 적용된다. 재작성 검색문 생성(`rewrite/`)은 아직 haiku 고정이다.
 - 결정: 사용자 지시로 새 키 조건을 RAG 폴더에 한해 뺐다. `.env`는 바꾸지 않는다. 다른 폴더는 기존 규칙을 따른다. 모델을 바꾼 실험은 `RUN_LOG.md`에 모델 이름과 함께 기록한다.

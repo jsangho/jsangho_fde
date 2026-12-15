@@ -1,0 +1,28 @@
+{
+  "_설명": "장애 보상 정책 (가상 값). 운영 매니저가 미리 정하는 T3 결정이다. 콘솔과 지급 API가 이 파일로 등급을 계산한다. coupon은 사유별 고객 1명당 쿠폰 금액.",
+  "coupon_per_customer": 3000,
+  "t1_max_customers": 30,
+  "t1_max_total": 100000,
+  "t2_max_total": 500000,
+  "min_severity": 4,
+  "coupon_valid_days": 7,
+  "min_duration_sec": 60,
+  "coupon": {
+    "payment": 3000,
+    "store": 5000,
+    "dispatch": 2000
+  },
+  "send_hold_sec": 300,
+  "notice": {
+    "payment": "{time}쯤 결제가 되지 않았던 주문에 {coupon} 쿠폰을 드렸어요. {days}일 안에 쓸 수 있어요.",
+    "store": "{time}쯤 결제한 주문이 가게에 전달되지 않아 취소됐어요. 결제 금액은 환불됐고, {coupon} 쿠폰을 드렸어요. {days}일 안에 쓸 수 있어요.",
+    "dispatch": "{time}쯤 라이더 배정이 늦어져 배달이 늦었어요. {coupon} 쿠폰을 드렸어요. {days}일 안에 쓸 수 있어요."
+  },
+  "notice_title": {
+    "payment": "결제 오류로 불편을 드려 죄송해요",
+    "store": "주문이 가게에 전달되지 않아 죄송해요",
+    "dispatch": "배달이 늦어 죄송해요"
+  },
+  "overlap_policy": "max_per_customer",
+  "_overlap_설명": "실제 시간대가 겹친 장애에서 같은 고객이 피해를 보면: max_per_customer = 고객당 가장 큰 쿠폰 하나(받은 겹친 쿠폰만큼 빼고 차액), per_incident = 장애마다 따로. 고객사가 정할 정책."
+}

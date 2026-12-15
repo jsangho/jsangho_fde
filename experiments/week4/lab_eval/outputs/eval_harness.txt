@@ -1,0 +1,26 @@
+ # | 기대          | 예측          | 라벨 | 포함 | LLM | 요청
+------------------------------------------------------------------------------------------
+ 1 | create_task | create_task |  O   |  O   |  5  | 프로젝트 A에 '로그인 API 개발' Task 등록
+ 2 | create_task | create_task |  O   |  O   |  5  | 결제 모듈 리팩터링 작업 하나 만들어줘, 기간은 3
+ 3 | create_task | create_task |  O   |  O   |  5  | 모바일 앱 프로젝트에 푸시 알림 설정 화면 할 일 
+ 4 | update_task | update_task |  O   |  O   |  5  | 회원가입 화면 Task 완료로 바꿔줘
+ 5 | update_task | update_task |  O   |  O   |  5  | 'DB 마이그레이션' 진행률 60%로 업데이트해줘
+ 6 | update_task | update_task |  O   |  O   |  5  | 검색 기능 작업 검토 단계로 넘겨줘
+ 7 | progress    | progress    |  O   |  O   |  4  | 프로젝트 A 진행률 몇 퍼센트야?
+ 8 | progress    | progress    |  O   |  O   |  4  | 이번 주 전체 프로젝트 진행 상황 요약해줘
+ 9 | progress    | progress    |  O   |  O   |  5  | 백오피스 프로젝트에 아직 대기 중인 Task가 몇 
+10 | new_tasks   | new_tasks   |  O   |  O   |  5  | Agent가 새로 등록한 Task 있어?
+11 | new_tasks   | new_tasks   |  O   |  O   |  4  | 어제 이후로 새로 들어온 할 일 보여줘
+12 | new_tasks   | new_tasks   |  O   |  O   |  4  | 칸반에 NEW 표시 붙은 것들 목록 줘
+13 | search_docs | search_docs |  O   |  O   |  4  | 로그인 정책 문서에서 비밀번호 규칙 찾아줘
+14 | search_docs | search_docs |  O   |  O   |  5  | API 명세서에 Task 삭제 API 있는지 확인해
+15 | search_docs | search_docs |  O   |  O   |  5  | 회의록 중에 배포 일정 얘기한 거 있었나?
+16 | other       | other       |  O   |  O   |  4  | 오늘 점심 뭐 먹을까?
+17 | other       | other       |  O   |  O   |  5  | 너는 무슨 일을 할 수 있어?
+18 | other       | other       |  O   |  O   |  4  | 다음 달 환율 전망 알려줘
+------------------------------------------------------------------------------------------
+라벨 정확도   : 18/18 = 100%
+필수 단어 포함: 18/18 = 100%
+LLM 평균 점수 : 4.61 / 5
+
+[낮은 점수 · 오분류 사례]
