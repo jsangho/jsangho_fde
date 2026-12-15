@@ -2,6 +2,9 @@
 
 <!-- 최신 항목을 맨 위에 추가한다. 형식: 날짜 · 한 일 · 결정 · 다음 할 일 -->
 
+## 2026-12-15 (master 배포)
+- 한 일: 사용자 요청("배포도 해줘")으로 PR #4(rag-chatbot → master)를 만들고 머지. Deploy 워크플로 성공(health ok, commit 92bbbdc). deploy/ 앱은 안 바뀌어 커밋 표시만 바뀜. Afterbell(hermes)은 영향 없음, 시연 데이터 처음 상태.
+
 ## 2026-12-15 (3강 실습 06 로컬, 실습 01 로컬 GPU 시작)
 - 한 일: 실습 06 프로젝트 관리 시스템을 Docker 없이 로컬 실행(`experiments/week3/labs/lab06_pm/`): backend smoke 82/82, MCP tool 11개, 서비스 안 에이전트 haiku(제안→사람 승인), PC Agent MCP만 4/4, 화면 캡처. 실습 01 파인튜닝을 이 PC GPU(RTX 3050 6GB)로 시작(`lab01_finetune/finetune.py`, unsloth 별도 venv, torch cu126·torchvision 0.29.1로 맞춤). haiku 약 20회.
 - 결정: 사용자 지시로 여기까지 커밋·푸시. 실습 01 학습은 백그라운드에서 계속(결과 run.log·before_after.md·loss.png는 아직 커밋 안 함). 4강 실습 02(머지·배포 맡기기)는 하지 않음.
