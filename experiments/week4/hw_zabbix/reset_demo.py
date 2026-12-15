@@ -11,7 +11,7 @@ import sys
 
 import common as C
 
-FILES = ("rewards.jsonl", "approvals.jsonl", "cancels.jsonl", "holds.jsonl")
+FILES = ("rewards.jsonl", "approvals.jsonl", "cancels.jsonl", "holds.jsonl", "exclusions.jsonl")
 
 
 def main(yes: bool) -> list[str]:

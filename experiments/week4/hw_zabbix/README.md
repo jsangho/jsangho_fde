@@ -26,6 +26,13 @@
 
 2026-12-15 로컬 결과: 테스트 통과. 샘플에서 `find_affected`가 피해 주문 12건(결제 실패·취소 8, 배달 지연 4), 고객 10명을 뽑았고, `get_incident`가 1001번 장애의 발생 18:00:00, 복구 18:12:30(750초)을 돌려줬다.
 
+
+## 고객별로 빼고 지급 (2026-12-15)
+- 보상 대상 표의 체크박스를 풀면 그 고객만 빼고 지급한다. 뺄 때 사유를 고른다(이미 개별 보상함, 중복 계정, 부정 사용 의심, 기타(메모 필수)). 버튼 문구와 금액이 고른 인원에 맞춰 바뀐다(예: "규칙대로 5명에게 15,000원 지급 · 2명 제외").
+- 뺀 고객은 "제외 · 사유"로 남고, 나중에 체크해서 다시 승인하면 그 사람만 지급한다. 기록은 `exclusions.jsonl`(exclude/include 순서대로), 승인 기록에 제외 인원.
+- 서버가 다시 검사한다: 사유가 목록에 없거나, 대상이 아니거나 이미 지급한 고객은 400. 등급(T1/T2)은 뺀 고객과 상관없이 전체 대상 기준. T2는 빼기만 해도 PIN 승인. `exclude`를 안 보내는 예전 요청은 이전 제외를 그대로 둔다. `reset_demo.py`가 제외 기록도 비운다.
+- 테스트 `test_exclude.py`.
+
 ## 서버 (hermes, 2026-12-15 설치)
 
 hermes가 강의 발급 서버다(Lighthouse 서울, 2 vCPU, 2GB). 파일은 `~/hw_zabbix/`, 비밀값은 `~/hw_zabbix/server/.env`(권한 600, 서버에서 만듦, 출력 금지). API 토큰은 컨테이너 안 `/data/zabbix_token`(600).
@@ -179,7 +186,7 @@ Zabbix MCP (check_deploy, get_fail_rate_history ...) · 주문 MCP (find_affecte
   - 안전선: 총괄과 하위 에이전트는 읽기·제안만. 지급(PIN 승인)과 배포 실행은 사람과 규칙.
   - 비용·자원: 질문당 haiku 약 2번(총괄 1 + 조사 1), A2A 서버 2개 추가로 메모리 약 120MB(여유 약 900MB). 작업 2~3시간.
 - 결정(2026-12-15): 총괄 Agent와 외부 공개는 **발표 뒤로 미룬다.** 숙제의 총괄 Agent는 "설계 고민"이라 설계서와 위 계획으로 답하고, 발표 날 검증된 흐름을 흔들지 않는다. 만들 때도 처음에는 읽기와 제안만 한다.
-- 외부 공개(2026-12-15 연결): `afterbell.jsangho.cloud` → hermes Caddy, **읽기 전용**. Caddy가 GET/HEAD만 받고 `/console`과 조회 API만 넘기며 `X-Afterbell-Public: 1`을 붙인다. 서버도 이 머리글이 있으면 지급·발송 멈춤·보류를 403으로 막고 상담원 명단을 숨긴다(`console_api.no_public`). SSH 터널(127.0.0.1:8090)은 운영 화면 그대로. 나중에 할 일: 기존 인프라(Cloudflare Tunnel 쪽)로 이전, `gateway.jsangho.cloud` JWT 로그인. Zabbix와 A2A 서버는 공개하지 않는다.
+- 외부 공개(2026-12-15 연결): `afterbell.jsangho.cloud` → hermes Caddy, **읽기 전용**. Caddy가 GET/HEAD만 받고 `/console`과 조회 API만 넘기며 `X-Afterbell-Public: 1`을 붙인다. 서버도 이 머리글이 있으면 지급·발송 멈춤·보류를 403으로 막고 상담원 명단을 숨긴다(`console_api.no_public`). SSH 터널(127.0.0.1:8090)은 운영 화면 그대로. **운영팀 로그인(12-15 추가, 사용자 결정):** `/staff`에서 Caddy Basic Auth(사용자 `staff`, 비밀번호는 hermes `~/afterbell_staff_password`, 600)로 로그인하면 머리글 없이 넘겨 지급·보류까지 된다. 비밀번호가 틀리면 401, 로그인 안 하면 그대로 읽기 전용. 실제 서비스가 아니라 이 정도 보호로 둔다(비밀번호를 아는 사람은 시연 데이터를 바꿀 수 있음 → 발표 전 `reset_demo.py`). 나중에 할 일: 기존 인프라(Cloudflare Tunnel 쪽)로 이전, `gateway.jsangho.cloud` JWT 로그인. Zabbix와 A2A 서버는 공개하지 않는다.
 
 ## 시연 순서 (발표용, 저녁 피크 장애 173·174·177)
 

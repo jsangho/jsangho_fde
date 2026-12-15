@@ -2,6 +2,16 @@
 
 <!-- 최신 항목을 맨 위에 추가한다. 형식: 날짜 · 한 일 · 결정 · 다음 할 일 -->
 
+## 2026-12-15 (Afterbell 고객별로 빼고 지급)
+- 한 일: 사용자 요청("더 세세히", 추천안 1번)으로 보상 대상 표에 체크박스와 제외 사유를 넣었다. 서버(`console_api._issue`)가 제외 목록을 검사·기록하고 나머지만 지급. `test_exclude.py` 추가, 6개 테스트 파일 통과. 로컬 미리보기 스크린샷 확인, deploy.sh 배포(판정 정상).
+- 결정: 기본은 전원 선택이라 건드리지 않으면 예전 일괄 지급과 같다. 금액 조정·단계 지급·금액별 승인 권한(2~4번)은 하지 않음.
+- 배포 뒤 상태: 174·177은 사용자가 이미 지급(remaining 0), 173은 54명 남음 → 발표 전 reset_demo 필요.
+
+## 2026-12-15 (Afterbell 공개 주소에 운영팀 로그인)
+- 한 일: 사용자 요청("공개 주소에 해줘, 실제 서비스 아님")으로 Caddy에 `/staff` Basic Auth 추가. 로그인하면 공개 머리글 없이 콘솔로 넘겨 지급·보류 가능, 로그인 안 하면 읽기 전용 유지. 비밀번호는 hermes `~/afterbell_staff_password`(600)에만 있음. 읽기 전용 안내에 "운영팀 로그인" 링크(deploy.sh로 배포, 판정 정상).
+- 확인: 비밀번호 없음·틀림 401, 맞음 302 → readonly false, 익명 POST 403, 가짜 Authorization POST 401. Caddy는 같은 블록에서 redir를 basic_auth보다 먼저 실행하므로 /staff를 route로 감쌌다(처음엔 비밀번호 없이 302였음).
+- 다음 할 일: 발표 전 `reset_demo.py`로 지급 기록 정리. 발표 뒤 비밀번호 파일 삭제 또는 공개 주소 내리기 검토.
+
 ## 2026-12-15 (3강·4강 실습 다시 하기)
 - 한 일: 3강 실습 02·03·04·05·07·08, 4강 예제 08(오케스트레이션 5패턴)·09(CI 로컬 테스트)를 로컬에서 실행. `experiments/week3/labs/`, `experiments/week4/lab_orchestration/`, `experiments/week4/lab_cicd/`. 결과는 각 README와 `experiments/LECTURE_CHECKLIST.md`.
 - 결정: OpenRouter 키 만료 → LLM은 Claude haiku(`week3/labs/_llm.py`), 임베딩은 로컬 모델, Qdrant는 메모리 모드(사용자 승인 "그럼해줘"). haiku 호출은 약 95번(처음 알린 50번보다 많음: 실습 08 재실행, 출력 상한 1024로 잘린 03·04·05 재실행, 원인 확인 2번).

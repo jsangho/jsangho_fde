@@ -84,7 +84,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
     Afterbell<span style="font-weight:400;color:var(--sub);font-size:13px;margin-left:8px">배달 운영 콘솔</span>
   </div>
   <span class="tab">장애 보상</span>
-  <span id="ro" class="chip warn" hidden title="이 주소에서는 지급·보류를 할 수 없어요">공개 데모 · 읽기 전용</span>
+  <span id="ro" class="chip warn" hidden title="로그인하지 않으면 지급·보류를 할 수 없어요">공개 데모 · 읽기 전용</span>
   <span id="live">불러오는 중…</span>
 </header>
 <div class="wrap">
@@ -111,6 +111,7 @@ const ICON = {
   dispatch: `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="7" cy="21" r="4" fill="none" stroke="#0F6E56" stroke-width="1.8"/><circle cx="19" cy="21" r="4" fill="none" stroke="#0F6E56" stroke-width="1.8"/><path d="M11 21 H15 L17 14 H21" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="7" r="5" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.6"/><path d="M22 4.5 V7 L24 8.5" fill="none" stroke="#854F0B" stroke-width="1.4" stroke-linecap="round"/></svg>`,
   other: `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#F1F3F5" stroke="#5B6270" stroke-width="1.8"/><path d="M14 8 V15 M14 19 V19.5" stroke="#5B6270" stroke-width="2" stroke-linecap="round"/></svg>`,
 };
+let pick = {};  // 고객별로 빼고 지급: 고객 → {on, reason, memo}
 let readonly = false, current = null, list = [], staff = [], showAll = false, expanded = false, timer = null, kind = "all";
 const KINDS = [["all", "전체"], ["payment", "결제 오류"], ["store", "가게 접수 오류"], ["dispatch", "배차 지연"]];
 const span = i => {
@@ -190,6 +191,31 @@ function strip(d) {
     <span class="lab" style="left:${x(we)};transform:translateX(-100%)">${hms(we)}</span></div>`;
 }
 
+const payable = c => !c.rewarded && c.amount > 0;
+// 체크박스는 지급 폼이 보일 때만 (읽기 전용·T3·발송 대기 중에는 없음)
+const canPick = d => !readonly && d.tier !== "T3" && !(d.approvals || []).some(a => a.state === "발송 대기") && d.customers.some(payable);
+function pickOf(c) {
+  if (!pick[c.customer_id]) pick[c.customer_id] = { on: !c.excluded, reason: c.excluded ? c.excluded.reason : "", memo: c.excluded ? (c.excluded.memo || "") : "" };
+  return pick[c.customer_id];
+}
+function chosen(d) {
+  const el = d.customers.filter(payable);
+  const on = el.filter(c => pickOf(c).on), off = el.filter(c => !pickOf(c).on);
+  return { on, off, amt: on.reduce((s, c) => s + c.amount, 0) };
+}
+function payLabel(d) {
+  const { on, off, amt } = chosen(d), t2 = d.tier === "T2";
+  if (!on.length) return `${off.length}명 제외만 기록${t2 ? " (승인)" : ""}`;
+  return (t2 ? `${on.length}명에게 ${won(amt)} 지급 승인` : `규칙대로 ${on.length}명에게 ${won(amt)} 지급`) + (off.length ? ` · ${off.length}명 제외` : "");
+}
+function exBox(d, c) {
+  const k = pickOf(c), id = esc(c.customer_id);
+  return `<div class="exbox" data-id="${id}" ${k.on ? "hidden" : ""} style="margin-top:6px">
+    <select class="exr" data-id="${id}" aria-label="${esc(c.name)} 제외 사유" style="font-size:12px;max-width:140px">
+      <option value="">제외 사유 고르기</option>${d.exclude_reasons.map(r => `<option ${k.reason === r ? "selected" : ""}>${esc(r)}</option>`).join("")}</select>
+    <input class="exm" data-id="${id}" maxlength="200" placeholder="메모" value="${esc(k.memo)}" ${k.reason === "기타" ? "" : "hidden"} style="font-size:12px;width:120px;margin-top:4px"></div>`;
+}
+
 function decision(d) {
   const p = d.policy, n = d.customers.length;
   const waiting = d.approvals.filter(a => a.state === "발송 대기");
@@ -201,20 +227,20 @@ function decision(d) {
       <span class="muted" id="left" data-at="${sec(a.send_at)}">${dur(left)} 남음 · 같은 주문은 어느 장애에서든 한 번만 보상돼요</span></div>`;
   }
   if (!n) return `<p class="muted">보상할 고객이 없어요.${d.elsewhere.length ? " 피해 주문은 모두 다른 장애에서 이미 보상했어요." : ""}</p>`;
-  if (!d.remaining) return `<div class="row"><span class="done">${n}명 모두 발송했어요</span></div>`;
+  if (!d.remaining && !d.excluded_count) return `<div class="row"><span class="done">${n}명 모두 발송했어요</span></div>`;
   if (d.tier === "T3") return `<p class="err">모두 ${won(d.total)}이라 운영 매니저가 보상 정책을 먼저 정해야 해요. 이 화면에서는 지급하지 않아요.</p>`;
   const amt = won(d.customers.filter(c => !c.rewarded).reduce((s, c) => s + c.amount, 0)), hold = Math.round((p.send_hold_sec || 300) / 60);
   const t2 = d.tier === "T2";
   if (readonly) return `<p class="muted" style="background:#F1F3F5;border-radius:10px;padding:10px 12px">공개 데모라 지급하지 않아요. 운영 화면에서는 여기서
     ${t2 ? `상담원이 이름과 6자리 PIN으로 <b>${d.remaining}명에게 ${amt}</b> 지급을 승인해요.` : `상담원 승인 없이 규칙대로 <b>${d.remaining}명에게 ${amt}</b>을 지급해요.`}
-    승인 후 ${hold}분 동안은 발송을 멈출 수 있어요.</p>`;
+    승인 후 ${hold}분 동안은 발송을 멈출 수 있어요. <a href="/staff">운영팀 로그인</a></p>`;
   return `<form class="row" id="pay" style="align-items:flex-end">
     ${t2 ? (staff.length ? `<label class="field">승인 상담원<select id="who">${staff.map(s => `<option>${esc(s)}</option>`).join("")}</select></label>
       <label class="field">상담원 PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="6자리" style="width:110px"></label>`
       : `<p class="err">상담원 명단이 비어 있어요. add_staff.py로 상담원을 먼저 넣어 주세요.</p>`) : ""}
-    <button class="primary" ${t2 && !staff.length ? "disabled" : ""}>${t2 ? `${d.remaining}명에게 ${amt} 지급 승인` : `규칙대로 ${d.remaining}명에게 ${amt} 지급`}</button>
+    <button class="primary" id="paybtn" ${t2 && !staff.length ? "disabled" : ""}>${payLabel(d)}</button>
     <button type="button" class="ghost" id="holdbtn">보류하고 메모 남기기</button>
-    <span class="muted">승인 후 ${hold}분 동안은 발송을 멈출 수 있어요</span></form>
+    <span class="muted">승인 후 ${hold}분 동안은 발송을 멈출 수 있어요 · 아래 표에서 체크를 풀면 그 고객만 빼고 지급해요</span></form>
     <div id="holdbox" hidden><div class="row" style="align-items:flex-end"><label class="field" style="flex:1">보류 사유<input id="memo" maxlength="200" placeholder="예: 결제사 장애 원인 확인 중"></label>
     <button class="ghost" id="holdsave">메모 저장</button></div></div>
     <p class="err" id="payerr" role="alert"></p>`;
@@ -275,12 +301,12 @@ function render(d) {
   </section>
   ${n ? `<section class="card"><h2>보상 대상 고객 ${n}명</h2>
     <div class="tbl"><table>
-      <thead><tr><th scope="col" style="width:22%">고객</th><th scope="col" style="width:31%">가게 · 메뉴</th><th scope="col" style="width:13%">사유</th><th scope="col" style="width:9%">피해 주문</th><th scope="col" style="width:13%" class="r">보상액</th><th scope="col" style="width:12%">상태</th></tr></thead>
-      <tbody>${rows.map(c => `<tr><th scope="row">${esc(c.name)}<span class="sub">${esc(c.phone)}</span>
+      <thead><tr>${canPick(d) ? `<th scope="col" style="width:4%">지급</th>` : ""}<th scope="col" style="width:22%">고객</th><th scope="col" style="width:31%">가게 · 메뉴</th><th scope="col" style="width:13%">사유</th><th scope="col" style="width:9%">피해 주문</th><th scope="col" style="width:13%" class="r">보상액</th><th scope="col" style="width:12%">상태</th></tr></thead>
+      <tbody>${rows.map(c => `<tr>${canPick(d) ? `<td>${payable(c) ? `<input type="checkbox" class="pk" data-id="${esc(c.customer_id)}" ${pickOf(c).on ? "checked" : ""} aria-label="${esc(c.name)} 지급">` : ""}</td>` : ""}<th scope="row">${esc(c.name)}<span class="sub">${esc(c.phone)}</span>
         ${(c.overlaps || []).map(o => `<span class="chip" style="margin-top:4px;display:inline-block;font-weight:500">겹친 장애: ${esc(o.label)}${o.paid ? ` ${won(o.paid)} 받음` : ""}</span>`).join(" ")}</th>
         <td>${c.order_details.map(o => `<div>${esc(o.store)} · ${esc(o.menu)}<span class="sub">${won(o.amount)} · ${hm(sec(o.created_at))}</span></div>`).join("")}</td>
         <td>${c.reasons.map(esc).join(", ")}</td><td>${c.orders.length}건</td><td class="r">${won(c.amount)}${c.full && c.amount < c.full ? `<span class="sub">${c.amount ? "차액" : "이미 받음"} (원래 ${won(c.full)})</span>` : ""}</td>
-        <td><span class="chip ${c.status === "발송됨" || c.covered ? "ok" : c.status === "발송 대기" ? "warn" : ""}">${esc(c.status)}</span></td></tr>`).join("")}</tbody>
+        <td><span class="chip ${c.status === "발송됨" || c.covered ? "ok" : c.status === "발송 대기" ? "warn" : ""}">${esc(c.status)}</span>${canPick(d) && payable(c) ? exBox(d, c) : ""}</td></tr>`).join("")}</tbody>
     </table></div>
     ${n > 8 ? `<button class="ghost small" id="more" style="align-self:flex-start">${showAll ? "8명만 보기" : `${n - 8}명 더 보기`}</button>` : ""}
   </section>` : ""}`;
@@ -289,7 +315,7 @@ function render(d) {
     <b>${esc(d.notice.title)}</b><p>${esc(d.notice.text)}</p></div>
     <span class="muted" style="font-size:12px">사유별 문구 템플릿 · 승인하면 이대로 발송돼요</span></section>
     ${d.holds.length || d.approvals.length ? `<section class="card"><h2>처리 기록</h2>
-      ${d.approvals.map(a => `<div class="memo">${hm(sec(a.ts))} ${esc(a.approval_id)} · ${esc(a.approved_by)} · ${a.customers}명 · ${esc(a.state)}</div>`).join("")}
+      ${d.approvals.map(a => `<div class="memo">${hm(sec(a.ts))} ${esc(a.approval_id)} · ${esc(a.approved_by)} · ${a.customers}명${a.excluded ? ` · ${a.excluded}명 제외` : ""} · ${esc(a.state)}</div>`).join("")}
       ${d.holds.map(h => `<div class="memo">${hm(sec(h.ts))} 보류 · ${esc(h.memo)}</div>`).join("")}</section>` : ""}` : "";
   wire(d);
 }
@@ -298,13 +324,29 @@ function wire(d) {
   const tog = $("#tog"); if (tog) tog.onclick = () => { expanded = !expanded; render(d); };
   const more = $("#more"); if (more) more.onclick = () => { showAll = !showAll; render(d); };
   const err = m => { const e = $("#payerr"); if (e) e.textContent = m; };
+  const relabel = () => { const b = $("#paybtn"); if (b) b.textContent = payLabel(d); };
+  document.querySelectorAll(".pk").forEach(cb => cb.onchange = () => {
+    pickOf(d.customers.find(c => c.customer_id === cb.dataset.id)).on = cb.checked;
+    document.querySelector(`.exbox[data-id="${cb.dataset.id}"]`).hidden = cb.checked;
+    relabel();
+  });
+  document.querySelectorAll(".exr").forEach(s => s.onchange = () => {
+    pick[s.dataset.id].reason = s.value;
+    document.querySelector(`.exm[data-id="${s.dataset.id}"]`).hidden = s.value !== "기타";
+  });
+  document.querySelectorAll(".exm").forEach(m => m.oninput = () => { pick[m.dataset.id].memo = m.value; });
   const pay = $("#pay");
   if (pay) pay.onsubmit = async ev => {
     ev.preventDefault();
+    const { off } = chosen(d);
+    const miss = off.filter(c => !pickOf(c).reason || (pickOf(c).reason === "기타" && !pickOf(c).memo.trim()));
+    if (miss.length) { err(`뺀 고객의 제외 사유를 골라 주세요: ${miss.map(c => c.name).join(", ")}${showAll || d.customers.length <= 8 ? "" : " (표에서 '더 보기')"}`); return; }
     const btn = pay.querySelector(".primary"); btn.disabled = true; err("");
+    const exclude = off.map(c => ({ customer_id: c.customer_id, reason: pickOf(c).reason, memo: pickOf(c).memo }));
     try {
       await post(`/console/api/incidents/${encodeURIComponent(d.incident.eventid)}/rewards`,
-        d.tier === "T2" ? { approver: $("#who").value, pin: $("#pin").value } : {});
+        d.tier === "T2" ? { approver: $("#who").value, pin: $("#pin").value, exclude } : { exclude });
+      pick = {};
       await refresh();
     } catch (e) { err(e.message); btn.disabled = false; }
   };
@@ -330,7 +372,7 @@ function wire(d) {
 }
 
 async function openIncident(id) {
-  current = String(id); showAll = false; expanded = false;
+  current = String(id); showAll = false; expanded = false; pick = {};
   history.replaceState(null, "", "#" + id);
   document.querySelectorAll(".inc").forEach(b => b.setAttribute("aria-current", String(b.dataset.id === current)));
   $("#main").innerHTML = `<div class="card empty">#${esc(id)} 장애를 계산하는 중…</div>`; $("#side").innerHTML = "";

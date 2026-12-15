@@ -78,6 +78,22 @@ def _rewarded_orders(except_eventid: str) -> dict:
     return out
 
 
+EXCLUDE_REASONS = ["이미 개별 보상함", "중복 계정", "부정 사용 의심", "기타"]
+
+
+def _excluded(eventid: str) -> dict:
+    """고객별로 빼고 지급: 고객 → 마지막 제외 기록(다시 넣으면 사라짐). exclusions.jsonl에 action 순서대로 쌓는다."""
+    out = {}
+    for e in C.read("exclusions.jsonl"):
+        if e["incident_id"] != eventid:
+            continue
+        if e["action"] == "exclude":
+            out[e["customer_id"]] = e
+        else:
+            out.pop(e["customer_id"], None)
+    return out
+
+
 def _hidden() -> set:
     f = C.data_dir() / "hidden_incidents.json"
     return {str(x) for x in json.loads(f.read_text(encoding="utf-8"))} if f.exists() else set()
@@ -260,6 +276,7 @@ def plan(eventid: str) -> dict:
         c["orders"].append(a["order_id"])
         c["reasons"].update(a["reasons"])
     done = _rewarded(eventid)
+    ex = _excluded(eventid)
     unit = out["coupon"]
     # 겹침 정책: 실제 시간대가 겹친 장애들에서 같은 고객이 피해를 봤을 때
     #  max_per_customer(기본): 고객당 가장 큰 쿠폰 하나. 이미 받은 겹친 쿠폰만큼 빼고 차액만 준다.
@@ -278,8 +295,11 @@ def plan(eventid: str) -> dict:
                                         "paid": _paid_in({o["eventid"]}, cid)} for o in mine],
                           "amount": amount, "full": unit, "covered": cid not in done and amount == 0,
                           "rewarded": cid in done,
+                          "excluded": ({k: ex[cid][k] for k in ("reason", "memo", "by", "ts")}
+                                       if cid in ex and cid not in done and amount > 0 else None),
                           "status": done[cid]["status"] if cid in done else
-                          ("겹친 장애에서 보상됨" if amount == 0 else "지급 전"),
+                          ("겹친 장애에서 보상됨" if amount == 0 else
+                           f"제외 · {ex[cid]['reason']}" if cid in ex else "지급 전"),
                           "rewarded_at": done[cid]["ts"] if cid in done else None})
     total = sum(c["amount"] for c in customers)
     approvals = [a for a in C.read("approvals.jsonl") if a["incident_id"] == eventid]
@@ -294,7 +314,8 @@ def plan(eventid: str) -> dict:
                overlap_policy=rule, overlapping=[{k: o[k] for k in ("eventid", "label", "coupon")} for o in over],
                overlap_customers=sum(1 for c in customers if c["overlaps"]),
                tier=tier_of(len(customers), unit * len(customers), p),  # 등급은 깎기 전 전체 대상 기준
-               remaining=sum(1 for c in customers if not c["rewarded"] and not c["covered"]),
+               remaining=sum(1 for c in customers if not c["rewarded"] and not c["covered"] and not c["excluded"]),
+               excluded_count=sum(1 for c in customers if c["excluded"]), exclude_reasons=EXCLUDE_REASONS,
                state="resolved")
     return out
 
@@ -363,9 +384,18 @@ def incident(eventid: str):
     return plan(eventid)
 
 
+class Exclude(BaseModel):
+    customer_id: str
+    reason: str
+    memo: str = ""
+
+
 class Approve(BaseModel):
     approver: str = ""  # T2: 상담원 이름(staff.json)
     pin: str = ""
+    # 고객별로 빼고 지급: 이번 승인에서 뺄 고객 전체(사유 필수). 비우면 이전에 뺀 고객도 다시 넣어 모두 지급한다.
+    # None(안 보냄)이면 이전 제외를 그대로 둔다(예전 화면·스크립트 호환).
+    exclude: list[Exclude] | None = None
 
 
 @router.post("/console/api/incidents/{eventid}/rewards", dependencies=[Depends(no_public)])
@@ -387,10 +417,34 @@ def _issue(eventid: str, body: Approve):
         if not body.approver.strip() or not body.pin:
             raise HTTPException(400, "T2 건은 상담원 이름과 PIN이 있어야 승인됩니다.")
         approver = check_pin(body.approver.strip(), body.pin)
-    todo = [c for c in pl["customers"] if not c["rewarded"] and c["amount"] > 0]
-    if not todo:
-        return {"issued": 0, "skipped": len(pl["customers"]), "tier": pl["tier"], "amount": 0, "approval_id": None}
+    eligible = {c["customer_id"]: c for c in pl["customers"] if not c["rewarded"] and c["amount"] > 0}
+    before = {cid for cid, c in eligible.items() if c["excluded"]}
+    if body.exclude is None:
+        want = {cid: None for cid in before}
+    else:
+        want = {}
+        for e in body.exclude:
+            if e.customer_id not in eligible:
+                raise HTTPException(400, f"뺄 수 없는 고객이에요(대상이 아니거나 이미 지급): {e.customer_id}")
+            if e.reason not in EXCLUDE_REASONS:
+                raise HTTPException(400, f"제외 사유를 골라 주세요: {', '.join(EXCLUDE_REASONS)}")
+            if e.reason == "기타" and not e.memo.strip():
+                raise HTTPException(400, "사유가 '기타'면 메모를 적어 주세요.")
+            want[e.customer_id] = e
     now = C.now()
+    for cid, e in want.items():  # 새로 빼거나 사유를 바꾼 고객
+        old = eligible[cid]["excluded"]
+        if e is not None and (not old or old["reason"] != e.reason or old["memo"] != e.memo.strip()):
+            C.append("exclusions.jsonl", {"incident_id": eventid, "customer_id": cid, "action": "exclude",
+                                          "reason": e.reason, "memo": e.memo.strip()[:200], "by": approver,
+                                          "ts": C.iso(now)})
+    for cid in before - set(want):  # 전에 뺐다가 다시 넣은 고객
+        C.append("exclusions.jsonl", {"incident_id": eventid, "customer_id": cid, "action": "include",
+                                      "by": approver, "ts": C.iso(now)})
+    todo = [c for cid, c in eligible.items() if cid not in want]
+    if not todo:
+        return {"issued": 0, "skipped": len(pl["customers"]), "excluded": len(want), "tier": pl["tier"],
+                "amount": 0, "approval_id": None}
     hold = pl["policy"].get("send_hold_sec", 300)
     send_at = C.iso(now + timedelta(seconds=hold))
     aid = f"AP-{eventid}-{len([a for a in C.read('approvals.jsonl') if a['incident_id'] == eventid]) + 1}"
@@ -401,9 +455,9 @@ def _issue(eventid: str, body: Approve):
                                    "amount": c["amount"], "tier": pl["tier"], "approved_by": approver,
                                    "ts": C.iso(now), "send_at": send_at})
     C.append("approvals.jsonl", {"approval_id": aid, "incident_id": eventid, "tier": pl["tier"],
-                                 "approved_by": approver, "customers": len(todo),
+                                 "approved_by": approver, "customers": len(todo), "excluded": len(want),
                                  "amount": sum(c["amount"] for c in todo), "ts": C.iso(now), "send_at": send_at})
-    return {"issued": len(todo), "skipped": len(pl["customers"]) - len(todo), "tier": pl["tier"],
+    return {"issued": len(todo), "skipped": len(pl["customers"]) - len(todo), "excluded": len(want), "tier": pl["tier"],
             "amount": sum(c["amount"] for c in todo), "approval_id": aid, "send_at": send_at}
 
 
