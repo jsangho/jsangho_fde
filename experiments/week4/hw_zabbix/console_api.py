@@ -1,0 +1,363 @@
+"""운영자 콘솔 API. 가짜 주문 API(order_api.py)에 붙는다. 화면은 /console.
+
+MCP 도구와 같은 함수(zabbix_mcp, order_mcp)를 그대로 써서, 화면과 Agent가 같은 답을 본다.
+지급(POST .../rewards)은 설계서 규칙을 따른다.
+- 등급은 요청이 아니라 서버가 policy.json으로 다시 계산한다.
+- 같은 주문은 어느 장애에서든 한 번만 보상한다. 같은 장애 안에서는 고객당 한 번.
+- T2는 상담원 명단(staff.json)에 있는 상담원이 PIN을 넣어야 승인된다. 틀리면 5번까지, 그 뒤 5분 잠금.
+- 승인 뒤 send_hold_sec(기본 5분) 동안은 '발송 대기'이고, 그 사이에는 발송을 멈출 수 있다.
+- T3는 화면에서 지급하지 않는다(운영 매니저가 정책부터 정함).
+- 시연에서 뺄 장애는 기록 폴더의 hidden_incidents.json(번호 목록)에 적는다.
+"""
+import hashlib
+import hmac
+import json
+import threading
+import time
+from collections import defaultdict
+from datetime import timedelta
+from pathlib import Path
+
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
+
+import common as C
+import directory
+import order_mcp
+import zabbix_mcp
+from causes import CAUSES, cause_of
+
+HERE = Path(__file__).parent
+router = APIRouter()
+_issue_lock = threading.Lock()  # 동시에 두 번 눌러도 한 번만 지급
+
+
+def policy() -> dict:
+    return json.loads((HERE / "policy.json").read_text(encoding="utf-8"))
+
+
+def zc():
+    return zabbix_mcp.client()
+
+
+def _host_id():
+    h = zc().call("host.get", {"filter": {"host": [zabbix_mcp.HOST]}, "output": ["hostid"]})
+    if not h:
+        raise HTTPException(503, f"Zabbix에 호스트 {zabbix_mcp.HOST}가 없습니다. setup_zabbix.py를 먼저 실행하세요.")
+    return h[0]["hostid"]
+
+
+def _canceled() -> set:
+    return {c["approval_id"] for c in C.read("cancels.jsonl")}
+
+
+def _active_rewards() -> list[dict]:
+    """발송을 멈추지 않은 지급 기록. 상태(발송 대기, 발송됨)를 지금 시각으로 붙인다."""
+    gone, now = _canceled(), time.time()
+    out = []
+    for r in C.read("rewards.jsonl"):
+        if r.get("approval_id") in gone:
+            continue
+        send_at = r.get("send_at")
+        out.append({**r, "status": "발송 대기" if send_at and now < C.parse(send_at).timestamp() else "발송됨"})
+    return out
+
+
+def _rewarded(eventid: str) -> dict:
+    return {r["customer_id"]: r for r in _active_rewards() if r["incident_id"] == eventid}
+
+
+def _rewarded_orders(except_eventid: str) -> dict:
+    """다른 장애에서 이미 보상한 주문 → 그 장애 번호."""
+    out = {}
+    for r in _active_rewards():
+        if r["incident_id"] != except_eventid:
+            for o in r.get("orders") or [r["order_id"]]:
+                out[o] = r["incident_id"]
+    return out
+
+
+def _hidden() -> set:
+    f = C.data_dir() / "hidden_incidents.json"
+    return {str(x) for x in json.loads(f.read_text(encoding="utf-8"))} if f.exists() else set()
+
+
+# 상담원 명단: [{"name", "salt", "pin_hash"}]. add_staff.py로 만든다.
+def _staff() -> list[dict]:
+    f = C.data_dir() / "staff.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else []
+
+
+def pin_hash(pin: str, salt: str) -> str:
+    return hashlib.pbkdf2_hmac("sha256", pin.encode(), bytes.fromhex(salt), 100_000).hex()
+
+
+_fails: dict = {}  # 상담원 이름 → (틀린 횟수, 잠금 끝 시각)
+
+
+def check_pin(name: str, pin: str) -> str:
+    """맞으면 상담원 이름, 아니면 HTTPException."""
+    n, until = _fails.get(name, (0, 0))
+    if until > time.time():
+        raise HTTPException(429, "PIN을 5번 틀려 5분 동안 잠겼습니다. 잠시 뒤에 다시 하세요.")
+    for s in _staff():
+        if s["name"] == name and hmac.compare_digest(pin_hash(pin, s["salt"]), s["pin_hash"]):
+            _fails.pop(name, None)
+            return name
+    n += 1
+    _fails[name] = (0, time.time() + 300) if n >= 5 else (n, 0)
+    raise HTTPException(403, "상담원 이름이나 PIN이 맞지 않습니다.")
+
+
+def tier_of(customers: int, total: int, p: dict) -> str:
+    if customers <= p["t1_max_customers"] and total <= p["t1_max_total"]:
+        return "T1"
+    if total <= p["t2_max_total"]:
+        return "T2"
+    return "T3"
+
+
+CACHE_DIR = "plan_cache"  # 기록 폴더 안. 끝난 장애의 고정 결과(시간대, 피해 주문)를 장애마다 파일 하나로 둔다
+SETTLE_SEC = 300          # 복구 5분 뒤면 실패율 기록이 다 들어와 결과가 바뀌지 않는다
+SETTLE_FIXED_SEC = 1800   # 고정 보정은 이웃 장애(앞뒤 30분)와 겹친 부분을 잘라 내므로 30분 기다린다
+
+
+def _now() -> float:
+    return time.time()
+
+
+def _cache_path(eventid: str) -> Path:
+    return C.data_dir() / CACHE_DIR / f"{eventid}.json"
+
+
+def _facts(eventid: str, inc: dict, cause: str) -> dict:
+    """끝난 장애의 바뀌지 않는 결과: 실제 시간대, 실패율 기록, 짧은 끊김, 피해 주문(사유별), 주문 표시.
+
+    복구된 지 충분히 지났으면 처음 한 번만 계산해 저장하고 그 뒤로는 파일만 읽는다(만료 없음).
+    지급·승인·보류처럼 바뀌는 값은 여기 넣지 않는다.
+    """
+    f = _cache_path(eventid)
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))
+    w = zabbix_mcp.outage_window_impl(zc(), eventid)
+    ws, we = int(C.parse(w["start"]).timestamp()), int(C.parse(w["end"]).timestamp())
+    lo, hi = min(ws, inc["clock"]) - 600, max(we, inc["r_clock"]) + 300
+    hist = zabbix_mcp.fail_rate_history_impl(zc(), lo, hi, CAUSES[cause]["item"])
+    # 실제 장애 구간 바깥의 '실패율 > 0' 구간 = 보상에서 빠진 짧은 끊김
+    blips, run = [], None
+    for h in hist:
+        inside = ws <= h["clock"] <= we
+        if h["value"] > 0 and not inside:
+            run = run or [h["clock"], h["clock"]]
+            run[1] = h["clock"]
+        elif run:
+            blips.append({"start": run[0] - zabbix_mcp.POLL_SEC, "end": run[1]})
+            run = None
+    if run:
+        blips.append({"start": run[0] - zabbix_mcp.POLL_SEC, "end": run[1]})
+    aff = order_mcp.find_affected_impl(w["start"], w["end"], cause=cause)["affected_orders"]
+    orders = order_mcp._latest_orders(C.iso(C.parse(w["start"]) - timedelta(hours=2)))
+    facts = {"eventid": eventid, "incident": inc, "window": w,
+             "history": [{"t": h["clock"], "v": h["value"]} for h in hist], "range": {"from": lo, "to": hi},
+             "blips": blips, "affected": aff,
+             "details": {a["order_id"]: directory.order_label(orders[a["order_id"]])
+                         for a in aff if a["order_id"] in orders}}
+    settle = SETTLE_SEC if w["method"] == "history" else SETTLE_FIXED_SEC
+    if _now() >= inc["r_clock"] + settle:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        tmp = f.with_suffix(".tmp")
+        tmp.write_text(json.dumps({**facts, "cached_at": C.iso(C.now())}, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(f)
+    return facts
+
+
+def _incident(eventid: str) -> dict:
+    """Zabbix 장애 정보. 저장된 결과가 있으면 Zabbix에 다시 묻지 않는다(끝난 장애는 바뀌지 않는다)."""
+    f = _cache_path(eventid)
+    if f.exists():
+        return json.loads(f.read_text(encoding="utf-8"))["incident"]
+    return zabbix_mcp.get_incident_impl(zc(), eventid)
+
+
+def plan(eventid: str) -> dict:
+    """장애 한 건의 보상안: 실제 시간대, 피해 주문, 고객별 묶음, 등급, 지급 현황."""
+    inc = _incident(eventid)
+    if "error" in inc:
+        raise HTTPException(404, inc["error"])
+    p = policy()
+    known = cause_of(inc["name"])
+    cause = known or "payment"  # 사유를 모르는 경보(예: 주문 API 응답 없음)는 결제 피해로 계산한다
+    out = {"incident": inc, "policy": p, "cause": known or "other",
+           "cause_label": CAUSES[known]["label"] if known else inc["name"],
+           "cause_what": CAUSES[cause]["what"], "coupon": p.get("coupon", {}).get(cause, p["coupon_per_customer"])}
+    qualifies = inc["severity"] >= p["min_severity"] and (inc["duration_sec"] or 0) >= p["min_duration_sec"]
+    out["qualifies"] = qualifies
+    if not inc["resolved"]:  # 진행 중인 장애는 기록을 읽지 않는다(복구 뒤에 계산)
+        out["state"] = "open"
+        return out
+    fx = _facts(eventid, inc, cause)
+    w = fx["window"]
+    out.update(window=w, history=fx["history"], range=fx["range"], blips=fx["blips"])
+    st = C.parse(w["start"])
+    out["notice"] = {"title": p.get("notice_title", {}).get(cause, "불편을 드려 죄송해요"),
+                     "text": p.get("notice", {}).get(cause, "{coupon} 쿠폰을 드렸어요.").format(
+                         time=f"{st.hour}시 {st.minute}분", coupon=f"{out['coupon']:,}원",
+                         days=p["coupon_valid_days"])}
+
+    # 여기부터는 바뀌는 값: 다른 장애의 지급, 이 장애의 지급·승인·보류 (기록이 작아 매번 읽는다)
+    aff = fx["affected"]
+    other = _rewarded_orders(eventid)
+    elsewhere = [{"order_id": a["order_id"], "customer_id": a["customer_id"],
+                  "name": directory.customer(a["customer_id"])["name"], "incident_id": other[a["order_id"]]}
+                 for a in aff if a["order_id"] in other]
+    by_cust = defaultdict(lambda: {"orders": [], "reasons": set()})
+    for a in aff:
+        if a["order_id"] in other:  # 다른 장애에서 이미 보상한 주문
+            continue
+        c = by_cust[a["customer_id"]]
+        c["orders"].append(a["order_id"])
+        c["reasons"].update(a["reasons"])
+    done = _rewarded(eventid)
+    unit = out["coupon"]
+    customers = [{**directory.customer(cid), "orders": v["orders"],
+                  "order_details": [fx["details"][o] for o in v["orders"] if o in fx["details"]],
+                  "reasons": sorted(v["reasons"]),
+                  "amount": unit, "rewarded": cid in done,
+                  "status": done[cid]["status"] if cid in done else "지급 전",
+                  "rewarded_at": done[cid]["ts"] if cid in done else None}
+                 for cid, v in sorted(by_cust.items())]
+    total = unit * len(customers)
+    approvals = [a for a in C.read("approvals.jsonl") if a["incident_id"] == eventid]
+    gone = _canceled()
+    for a in approvals:
+        a["state"] = ("멈춤" if a["approval_id"] in gone else
+                      "발송 대기" if time.time() < C.parse(a["send_at"]).timestamp() else "발송됨")
+    out.update(orders=len(aff) - len(elsewhere), customers=customers, total=total,
+               elsewhere=elsewhere, approvals=approvals,
+               holds=[h for h in C.read("holds.jsonl") if h["incident_id"] == eventid],
+               cached=_cache_path(eventid).exists(),
+               tier=tier_of(len(customers), total, p),
+               remaining=sum(1 for c in customers if not c["rewarded"]), state="resolved")
+    return out
+
+
+@router.get("/console")
+def page():
+    return FileResponse(HERE / "console.html", media_type="text/html; charset=utf-8")
+
+
+@router.get("/console/api/status")
+def status():
+    from order_api import metrics
+    try:
+        problems = zabbix_mcp.list_problems_impl(zc(), 0)
+        zbx = "ok"
+    except Exception as e:  # Zabbix가 꺼져 있어도 화면은 열린다
+        problems, zbx = [], f"Zabbix에 연결하지 못했습니다: {e}"
+    return {"metrics": metrics(), "open_problems": problems, "zabbix": zbx, "now": int(time.time()),
+            "staff": [s["name"] for s in _staff()]}
+
+
+@router.get("/console/api/incidents")
+def incidents():
+    ev = zc().call("event.get", {"hostids": [_host_id()], "value": 1, "source": 0, "object": 0,
+                                 "output": ["eventid"], "sortfield": ["clock"], "sortorder": "DESC",
+                                 "limit": 20})
+    p = policy()
+    out, hidden = [], _hidden()
+    for e in ev:
+        if e["eventid"] in hidden:
+            continue
+        inc = _incident(e["eventid"])
+        if "error" in inc:
+            continue
+        inc["qualifies"] = inc["severity"] >= p["min_severity"] and (inc["duration_sec"] or 0) >= p["min_duration_sec"]
+        inc["rewarded"] = len(_rewarded(inc["eventid"]))
+        c = cause_of(inc["name"])
+        inc["cause"], inc["cause_label"] = c or "other", CAUSES[c]["label"] if c else inc["name"]
+        if inc["resolved"] and inc["qualifies"]:  # 목록에 인원, 금액, 등급, 진행 상태를 같이 보여 준다
+            pl = plan(inc["eventid"])
+            inc.update(customers=len(pl["customers"]), total=pl["total"], tier=pl["tier"],
+                       remaining=pl["remaining"], window=pl["window"],
+                       waiting=any(a["state"] == "발송 대기" for a in pl["approvals"]),
+                       held=bool(pl["holds"]))
+        out.append(inc)
+    return out
+
+
+@router.get("/console/api/incidents/{eventid}")
+def incident(eventid: str):
+    return plan(eventid)
+
+
+class Approve(BaseModel):
+    approver: str = ""  # T2: 상담원 이름(staff.json)
+    pin: str = ""
+
+
+@router.post("/console/api/incidents/{eventid}/rewards")
+def issue(eventid: str, body: Approve):
+    with _issue_lock:
+        return _issue(eventid, body)
+
+
+def _issue(eventid: str, body: Approve):
+    pl = plan(eventid)  # 등급은 서버가 다시 계산한다
+    if pl.get("state") != "resolved":
+        raise HTTPException(409, "복구되지 않은 장애는 보상하지 않습니다. 복구된 뒤에 다시 여세요.")
+    if not pl["qualifies"]:
+        raise HTTPException(409, "장애 인정 기준(심각도, 지속 시간)에 못 미쳐 보상하지 않습니다.")
+    if pl["tier"] == "T3":
+        raise HTTPException(403, "T3 건입니다. 운영 매니저가 보상 정책을 정한 뒤에 지급할 수 있습니다.")
+    approver = "규칙(T1)"
+    if pl["tier"] == "T2":
+        if not body.approver.strip() or not body.pin:
+            raise HTTPException(400, "T2 건은 상담원 이름과 PIN이 있어야 승인됩니다.")
+        approver = check_pin(body.approver.strip(), body.pin)
+    todo = [c for c in pl["customers"] if not c["rewarded"]]
+    if not todo:
+        return {"issued": 0, "skipped": len(pl["customers"]), "tier": pl["tier"], "amount": 0, "approval_id": None}
+    now = C.now()
+    hold = pl["policy"].get("send_hold_sec", 300)
+    send_at = C.iso(now + timedelta(seconds=hold))
+    aid = f"AP-{eventid}-{len([a for a in C.read('approvals.jsonl') if a['incident_id'] == eventid]) + 1}"
+    for c in todo:
+        C.append("rewards.jsonl", {"reward_id": f"RW-{eventid}-{c['customer_id']}", "incident_id": eventid,
+                                   "approval_id": aid, "customer_id": c["customer_id"],
+                                   "order_id": c["orders"][0], "orders": c["orders"],
+                                   "amount": c["amount"], "tier": pl["tier"], "approved_by": approver,
+                                   "ts": C.iso(now), "send_at": send_at})
+    C.append("approvals.jsonl", {"approval_id": aid, "incident_id": eventid, "tier": pl["tier"],
+                                 "approved_by": approver, "customers": len(todo),
+                                 "amount": len(todo) * pl["coupon"], "ts": C.iso(now), "send_at": send_at})
+    return {"issued": len(todo), "skipped": len(pl["customers"]) - len(todo), "tier": pl["tier"],
+            "amount": len(todo) * pl["coupon"], "approval_id": aid, "send_at": send_at}
+
+
+class Hold(BaseModel):
+    memo: str = ""
+
+
+@router.post("/console/api/approvals/{approval_id}/cancel")
+def cancel(approval_id: str, body: Hold):
+    """발송 대기 중인 승인을 멈춘다. 이미 발송된 것은 멈출 수 없다."""
+    with _issue_lock:
+        a = next((a for a in C.read("approvals.jsonl") if a["approval_id"] == approval_id), None)
+        if not a:
+            raise HTTPException(404, "승인 기록이 없습니다.")
+        if approval_id in _canceled():
+            return {"approval_id": approval_id, "state": "멈춤"}
+        if time.time() >= C.parse(a["send_at"]).timestamp():
+            raise HTTPException(409, "이미 발송됐습니다. 발송 뒤에는 멈출 수 없습니다.")
+        C.append("cancels.jsonl", {"approval_id": approval_id, "ts": C.iso(C.now()), "memo": body.memo.strip()})
+        return {"approval_id": approval_id, "state": "멈춤"}
+
+
+@router.post("/console/api/incidents/{eventid}/hold")
+def hold(eventid: str, body: Hold):
+    """보류: 지급하지 않고 메모만 남긴다."""
+    if not body.memo.strip():
+        raise HTTPException(400, "보류 사유를 적어 주세요.")
+    C.append("holds.jsonl", {"incident_id": eventid, "memo": body.memo.strip()[:500], "ts": C.iso(C.now())})
+    return {"incident_id": eventid, "held": True}

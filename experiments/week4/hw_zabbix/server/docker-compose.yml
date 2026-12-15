@@ -1,0 +1,86 @@
+# 4강 숙제: Zabbix 7.0 + 가짜 주문 API. 서버 메모리가 2GB라 컨테이너마다 상한을 둔다.
+# 외부에 열지 않는다: 웹 화면과 API는 127.0.0.1에만 묶고, 볼 때는 SSH 터널을 쓴다.
+# 되돌리기: docker compose down   (기록까지 지우려면 docker compose down -v)
+name: hwzbx
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: zabbix
+    command: ["postgres", "-c", "shared_buffers=16MB", "-c", "max_connections=60",
+              "-c", "work_mem=1MB", "-c", "maintenance_work_mem=16MB", "-c", "effective_cache_size=64MB"]
+    volumes: [db:/var/lib/postgresql/data]
+    mem_limit: 192m
+    restart: unless-stopped
+
+  zabbix-server:
+    image: zabbix/zabbix-server-pgsql:alpine-7.0-latest
+    environment:
+      DB_SERVER_HOST: db
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: zabbix
+      ZBX_CACHESIZE: 32M
+      ZBX_HISTORYCACHESIZE: 4M
+      ZBX_HISTORYINDEXCACHESIZE: 2M
+      ZBX_TRENDCACHESIZE: 2M
+      ZBX_VALUECACHESIZE: 8M
+      ZBX_STARTPOLLERS: 2
+      ZBX_STARTPOLLERSUNREACHABLE: 1
+      ZBX_STARTTRAPPERS: 2
+      ZBX_STARTPINGERS: 1
+      ZBX_STARTDISCOVERERS: 1
+      ZBX_STARTHTTPPOLLERS: 1
+      ZBX_STARTPREPROCESSORS: 2
+      ZBX_STARTDBSYNCERS: 1
+    depends_on: [db]
+    mem_limit: 256m
+    restart: unless-stopped
+
+  zabbix-web:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
+    environment:
+      ZBX_SERVER_HOST: zabbix-server
+      DB_SERVER_HOST: db
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: zabbix
+      PHP_TZ: Asia/Seoul
+      PHP_FPM_PM: ondemand
+      PHP_FPM_PM_MAX_CHILDREN: "4"
+    ports: ["127.0.0.1:8081:8080"]
+    depends_on: [zabbix-server]
+    mem_limit: 192m
+    restart: unless-stopped
+
+  order-api:
+    build: {context: .., dockerfile: server/Dockerfile}
+    image: hwzbx-app
+    container_name: hwzbx-order-api
+    environment:
+      ORDER_ADMIN_TOKEN: ${ORDER_ADMIN_TOKEN}
+      ZABBIX_URL: http://zabbix-web:8080/api_jsonrpc.php
+      ZABBIX_TOKEN_FILE: /data/zabbix_token
+      ZBX_ADMIN_PASSWORD: ${ZBX_ADMIN_PASSWORD}
+    volumes: [orders:/data]
+    ports: ["127.0.0.1:8090:8090"]
+    mem_limit: 160m
+    restart: unless-stopped
+
+  loadgen:
+    image: hwzbx-app
+    pull_policy: never
+    command: ["python", "loadgen.py"]
+    environment:
+      ORDER_API: http://order-api:8090
+      LOADGEN_INTERVAL: "4"
+    depends_on: [order-api]
+    mem_limit: 64m
+    restart: unless-stopped
+
+volumes:
+  db:
+  orders:

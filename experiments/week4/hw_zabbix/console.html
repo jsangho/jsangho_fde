@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장애 보상 · 배달 운영 콘솔</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#17191E;--sub:#5B6270;--line:#E3E6EB;--soft:#F8F9FA;--bg:#F5F6F8;--ok:#1E6B30;--okbg:#EBFBEE;--warn:#8A4B00;--warnbg:#FFF4E0;--bad:#C2410C;--blue:#3B5BDB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'IBM Plex Sans KR',system-ui,sans-serif;word-break:keep-all}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:12px 28px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.tab{padding:7px 12px;border-radius:8px;background:#F1F3F5;font-weight:600;font-size:14px}
+#live{margin-left:auto;font-size:13px;color:var(--sub)}
+#live b{color:var(--ink)} #live .alert{color:var(--bad);font-weight:600}
+.wrap{display:flex;flex-wrap:wrap;gap:20px;padding:20px 28px 48px;max-width:1440px;margin:0 auto;align-items:flex-start}
+.wrap>*{min-width:0}
+aside.list{flex:1 1 240px;max-width:290px;display:flex;flex-direction:column;gap:8px}
+.list h2{margin:4px;font-size:13px;font-weight:500;color:var(--sub)}
+.inc{display:flex;gap:12px;width:100%;text-align:left;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.inc[aria-current="true"]{border:2px solid var(--ink);padding:13px}
+.inc .t{font-weight:600;font-size:14px} .inc .w{font-size:12px;color:var(--sub)}
+.inc .col{display:flex;flex-direction:column;gap:4px;min-width:0}
+.chip{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:#F1F3F5;color:var(--sub);white-space:nowrap}
+.chip.warn{background:var(--warnbg);color:var(--warn)} .chip.ok{background:var(--okbg);color:var(--ok)} .chip.bad{background:#FFE8E0;color:#9A3412}
+main{flex:999 1 560px;display:flex;flex-direction:column;gap:16px}
+aside.side{flex:1 1 280px;max-width:330px;display:flex;flex-direction:column;gap:16px}
+aside.side:empty{display:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-size:16px;font-weight:600}
+h1{margin:0;font-size:22px;line-height:1.35}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.muted{color:var(--sub);font-size:14px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--soft);border-radius:10px;padding:14px}
+.stat .k{font-size:12px;color:var(--sub)} .stat .v{font-size:24px;font-weight:700} .stat .n{font-size:12px;color:var(--sub)}
+.stat.tier{background:var(--warnbg)} .stat.tier *{color:var(--warn)}
+.stat.tier.t1{background:var(--okbg)} .stat.tier.t1 *{color:var(--ok)}
+.line{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;font-size:13px}
+.line li{padding:6px 10px;border-radius:8px;background:var(--okbg);color:var(--ok)}
+.line li.now{background:var(--warnbg);color:var(--warn);font-weight:600}
+.primary{min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:600}
+.primary:disabled{background:#ADB5BD;cursor:not-allowed}
+.ghost{min-height:44px;padding:0 16px;border:1px solid #CED4DA;border-radius:10px;background:#fff;color:var(--ink);font-size:14px}
+.small{min-height:36px;font-size:13px;border-radius:8px;padding:0 12px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--sub)}
+.field input,.field select{min-height:44px;padding:0 12px;border:1px solid #CED4DA;border-radius:10px;background:#fff;color:var(--ink);font-size:15px}
+.done{padding:10px 14px;border-radius:10px;background:var(--okbg);color:var(--ok);font-weight:600;font-size:14px}
+.err{color:#B42318;font-size:14px;margin:0}
+.err:empty{display:none}
+.strip{position:relative;height:66px;border-radius:8px;background:var(--soft)}
+.strip .bar{position:absolute;height:14px;border-radius:4px}
+.strip .lab{position:absolute;top:0;font-size:12px;color:var(--sub);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--sub)}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+.zbx{background:repeating-linear-gradient(135deg,var(--blue) 0 4px,#DBE4FF 4px 8px)}
+.steps{margin:0;padding:12px 0 0 18px;border-top:1px solid #EEF0F3;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.tbl{overflow-x:auto}
+table{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;font-size:14px}
+thead th{font-weight:500;color:var(--sub);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:#FAFBFC;font-size:13px}
+td,tbody th{padding:12px;border-bottom:1px solid #EEF0F3;vertical-align:top;text-align:left}
+tbody th{font-weight:600;color:var(--ink);font-size:14px}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.sub{display:block;font-size:12px;color:var(--sub);font-weight:400}
+.r{text-align:right}
+.phone{background:#F1F3F5;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.phone .top{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+.phone b{font-size:14px} .phone p{margin:0;font-size:13px;color:#343A40}
+.memo{font-size:13px;border-top:1px solid #EEF0F3;padding-top:8px}
+.empty{padding:40px 24px;text-align:center;color:var(--sub)}
+@media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:16px}header{padding:12px 16px}#live{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 19 H8 L11 12 L15 26 L18 16 L20 19 H23" fill="none" stroke="#C2410C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 27 L24 20 A6 6 0 1 1 32 20 Z" fill="#FFF0E8" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"/><circle cx="28" cy="16" r="2" fill="#C2410C"/></svg>
+    배달 운영 콘솔
+  </div>
+  <span class="tab">장애 보상</span>
+  <span id="live">불러오는 중…</span>
+</header>
+<div class="wrap">
+  <aside class="list" aria-label="장애 목록">
+    <h2 id="listhead">장애 목록</h2>
+    <div id="incidents" style="display:flex;flex-direction:column;gap:8px"></div>
+  </aside>
+  <main id="main"><div class="card empty">불러오는 중…</div></main>
+  <aside class="side" id="side"></aside>
+</div>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const won = n => (n || 0).toLocaleString("ko-KR") + "원";
+const tz = { timeZone: "Asia/Seoul", hour12: false };
+const hms = t => new Date(t * 1000).toLocaleTimeString("ko-KR", { ...tz, hour: "2-digit", minute: "2-digit", second: "2-digit" });
+const hm = t => new Date(t * 1000).toLocaleTimeString("ko-KR", { ...tz, hour: "2-digit", minute: "2-digit" });
+const sec = iso => Math.round(new Date(iso).getTime() / 1000);
+const dur = s => s >= 60 ? `${Math.floor(s / 60)}분${s % 60 ? " " + (s % 60) + "초" : ""}` : `${s}초`;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ICON = {
+  payment: `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="7" width="20" height="14" rx="3" fill="#FFF0E8" stroke="#C2410C" stroke-width="1.8"/><line x1="3" y1="11" x2="23" y2="11" stroke="#C2410C" stroke-width="2"/><circle cx="22" cy="20" r="5" fill="#C2410C"/><path d="M20 18 L24 22 M24 18 L20 22" stroke="#FFF0E8" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  store: `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M7 4 H21 V20 L18 23 L15 20 L12 23 L9 20 L7 22 Z" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.8" stroke-linejoin="round"/><line x1="10" y1="9" x2="18" y2="9" stroke="#534AB7" stroke-width="1.5"/><line x1="10" y1="13" x2="15" y2="13" stroke="#534AB7" stroke-width="1.5"/></svg>`,
+  dispatch: `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="7" cy="21" r="4" fill="none" stroke="#0F6E56" stroke-width="1.8"/><circle cx="19" cy="21" r="4" fill="none" stroke="#0F6E56" stroke-width="1.8"/><path d="M11 21 H15 L17 14 H21" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="7" r="5" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.6"/><path d="M22 4.5 V7 L24 8.5" fill="none" stroke="#854F0B" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+  other: `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#F1F3F5" stroke="#5B6270" stroke-width="1.8"/><path d="M14 8 V15 M14 19 V19.5" stroke="#5B6270" stroke-width="2" stroke-linecap="round"/></svg>`,
+};
+let current = null, list = [], staff = [], showAll = false, expanded = false, timer = null;
+
+async function api(path, opt) {
+  const r = await fetch(path, opt);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail || `요청이 실패했어요 (${r.status})`);
+  return body;
+}
+const post = (path, body) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+
+function chipOf(i) {
+  if (!i.resolved) return ["bad", "진행 중 · 복구 대기"];
+  if (!i.qualifies) return ["", "보상 기준 미달"];
+  if (i.tier === "T3") return ["bad", "매니저 결정 필요 · T3"];
+  if (i.waiting) return ["ok", "발송 대기 · 멈출 수 있음"];
+  if (i.customers && !i.remaining) return ["ok", "지급 완료"];
+  if (!i.customers) return ["", "보상할 고객 없음"];
+  if (i.held) return ["warn", "보류 · 메모 있음"];
+  return i.tier === "T2" ? ["warn", "승인 대기 · T2"] : ["warn", "규칙 지급 대기 · T1"];
+}
+const needsDecision = i => i.resolved && i.qualifies && i.customers && i.remaining && i.tier !== "T3" && !i.waiting;
+
+async function loadStatus() {
+  try {
+    const s = await api("/console/api/status");
+    staff = s.staff || [];
+    const m = s.metrics, open = s.open_problems;
+    const rate = Math.round(m.payment_fail_rate_1m * 100);
+    $("#live").innerHTML = `최근 1분 결제 <b>${m.payments_1m}건</b> · 실패율 <b${rate >= 50 ? ' class="alert"' : ""}>${rate}%</b> · ` +
+      (s.zabbix !== "ok" ? `<span class="alert">${esc(s.zabbix)}</span>`
+        : `열린 장애 <b${open.length ? ' class="alert"' : ""}>${open.length}</b>`);
+  } catch (e) { $("#live").textContent = e.message; }
+}
+
+async function loadList() {
+  const box = $("#incidents");
+  try {
+    list = await api("/console/api/incidents");
+    const todo = list.filter(needsDecision).length;
+    $("#listhead").textContent = `장애 ${list.length}건 · 결정 필요 ${todo}건`;
+    if (!list.length) { box.innerHTML = `<p class="muted" style="padding:8px">아직 잡힌 장애가 없어요.</p>`; return; }
+    box.innerHTML = list.map(i => {
+      const [cls, text] = chipOf(i);
+      const s = i.window ? sec(i.window.start) : i.clock, e = i.window ? sec(i.window.end) : i.r_clock;
+      const when = e ? `${hm(s)} – ${hm(e)} · ${dur(e - s)}` : `${hm(s)}부터`;
+      const who = i.customers ? ` · ${i.customers}명 · ${won(i.total)}` : "";
+      return `<button class="inc" data-id="${esc(i.eventid)}" aria-current="${i.eventid === current}">
+        ${ICON[i.cause] || ICON.other}
+        <span class="col"><span class="t">#${esc(i.eventid)} ${esc(i.cause_label || i.name)}</span>
+        <span class="w">${when}${who}</span><span class="chip ${cls}">${text}</span></span></button>`;
+    }).join("");
+    box.querySelectorAll(".inc").forEach(b => b.onclick = () => openIncident(b.dataset.id));
+  } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+}
+
+function strip(d) {
+  const ws = sec(d.window.start), we = sec(d.window.end);
+  const zs = d.incident.clock, ze = d.incident.r_clock;
+  const lo = Math.min(ws, zs, ...d.blips.map(b => b.start)) - 60, hi = Math.max(we, ze) + 60;
+  const x = t => ((t - lo) / (hi - lo) * 100).toFixed(2) + "%";
+  const w = (a, b) => (Math.max(b - a, 1) / (hi - lo) * 100).toFixed(2) + "%";
+  return `<div class="strip" role="img" aria-label="실제 피해 ${hms(ws)}부터 ${hms(we)}까지, Zabbix 경보 ${hms(zs)}부터 ${hms(ze)}까지">
+    ${d.blips.map(b => `<div class="bar" style="left:${x(b.start)};width:${w(b.start, b.end)};top:20px;background:#CED4DA"></div>`).join("")}
+    <div class="bar" style="left:${x(ws)};width:${w(ws, we)};top:20px;background:var(--bad)"></div>
+    <div class="bar zbx" style="left:${x(zs)};width:${w(zs, ze)};top:40px"></div>
+    <span class="lab" style="left:${x(ws)}">${hms(ws)}</span>
+    <span class="lab" style="left:${x(we)};transform:translateX(-100%)">${hms(we)}</span></div>`;
+}
+
+function decision(d) {
+  const p = d.policy, n = d.customers.length;
+  const waiting = d.approvals.filter(a => a.state === "발송 대기");
+  if (waiting.length) {
+    const a = waiting[waiting.length - 1];
+    const left = Math.max(0, sec(a.send_at) - Math.floor(Date.now() / 1000));
+    return `<div class="row"><span class="done">${hm(sec(a.send_at))}에 ${a.customers}명에게 발송 · 승인 번호 ${esc(a.approval_id)}</span>
+      <button class="ghost" id="stop" data-id="${esc(a.approval_id)}">발송 멈추기</button>
+      <span class="muted" id="left" data-at="${sec(a.send_at)}">${dur(left)} 남음 · 같은 주문은 어느 장애에서든 한 번만 보상돼요</span></div>`;
+  }
+  if (!n) return `<p class="muted">보상할 고객이 없어요.${d.elsewhere.length ? " 피해 주문은 모두 다른 장애에서 이미 보상했어요." : ""}</p>`;
+  if (!d.remaining) return `<div class="row"><span class="done">${n}명 모두 발송했어요</span></div>`;
+  if (d.tier === "T3") return `<p class="err">모두 ${won(d.total)}이라 운영 매니저가 보상 정책을 먼저 정해야 해요. 이 화면에서는 지급하지 않아요.</p>`;
+  const amt = won(d.remaining * d.coupon), hold = Math.round((p.send_hold_sec || 300) / 60);
+  const t2 = d.tier === "T2";
+  return `<form class="row" id="pay" style="align-items:flex-end">
+    ${t2 ? (staff.length ? `<label class="field">승인 상담원<select id="who">${staff.map(s => `<option>${esc(s)}</option>`).join("")}</select></label>
+      <label class="field">상담원 PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="6자리" style="width:110px"></label>`
+      : `<p class="err">상담원 명단이 비어 있어요. add_staff.py로 상담원을 먼저 넣어 주세요.</p>`) : ""}
+    <button class="primary" ${t2 && !staff.length ? "disabled" : ""}>${t2 ? `${d.remaining}명에게 ${amt} 지급 승인` : `규칙대로 ${d.remaining}명에게 ${amt} 지급`}</button>
+    <button type="button" class="ghost" id="holdbtn">보류하고 메모 남기기</button>
+    <span class="muted">승인 후 ${hold}분 동안은 발송을 멈출 수 있어요</span></form>
+    <div id="holdbox" hidden><div class="row" style="align-items:flex-end"><label class="field" style="flex:1">보류 사유<input id="memo" maxlength="200" placeholder="예: 결제사 장애 원인 확인 중"></label>
+    <button class="ghost" id="holdsave">메모 저장</button></div></div>
+    <p class="err" id="payerr" role="alert"></p>`;
+}
+
+function render(d) {
+  const inc = d.incident;
+  if (d.state === "open") {
+    $("#main").innerHTML = `<section class="card"><div class="row"><span class="chip bad">진행 중</span><h1>#${esc(inc.eventid)} ${esc(d.cause_label)}</h1></div>
+      <p class="muted">${esc(inc.name)}. ${hms(inc.clock)}에 경보가 울렸고 아직 복구되지 않았어요. 복구되면 피해 시간과 대상을 계산해요.</p></section>`;
+    $("#side").innerHTML = ""; return;
+  }
+  const w = d.window, ws = sec(w.start), we = sec(w.end), lag = inc.clock - ws;
+  const p = d.policy, n = (d.customers || []).length;
+  const tierWhy = d.tier === "T1" ? `${p.t1_max_customers}명, ${won(p.t1_max_total)} 이하 · 규칙 지급`
+    : d.tier === "T2" ? (n > p.t1_max_customers ? `대상 ${p.t1_max_customers}명 초과 · 상담원 승인` : `${won(p.t1_max_total)} 초과 · 상담원 승인`)
+    : `${won(p.t2_max_total)} 초과 · 매니저 결정`;
+  const last = (d.approvals || [])[d.approvals.length - 1];
+  const third = !n ? "" : d.tier === "T3" ? `<li class="now">정책 결정 · 운영 매니저</li>`
+    : last && last.state !== "멈춤" ? `<li>승인 · ${esc(last.approved_by)} · ${hm(sec(last.ts))} · ${esc(last.state)}</li>`
+    : `<li class="now">승인 · ${d.tier === "T2" ? "상담원" : "규칙(T1)"} 대기 중</li>`;
+  const rows = showAll ? d.customers : d.customers.slice(0, 8);
+  $("#main").innerHTML = `
+  <section class="card" aria-labelledby="h">
+    <div class="row"><span class="chip ok">복구됨</span><h1 id="h">#${esc(inc.eventid)} ${esc(d.cause_label)} · 누구에게 얼마를 줄까요</h1></div>
+    <p class="muted">${esc(d.cause_what)}. 실제 피해는 ${hms(ws)}부터 ${hms(we)}까지(${dur(we - ws)})예요.</p>
+    ${!d.qualifies ? `<p class="err">심각도나 지속 시간이 보상 기준에 못 미쳐 보상하지 않아요.</p>` : `
+    <div class="stats">
+      <div class="stat"><div class="k">보상 대상 고객</div><div class="v">${n}명</div></div>
+      <div class="stat"><div class="k">피해 주문</div><div class="v">${d.orders}건</div>${d.elsewhere.length ? `<div class="n">다른 장애에서 보상한 ${d.elsewhere.length}건 뺌</div>` : ""}</div>
+      <div class="stat"><div class="k">총 보상액</div><div class="v">${won(d.total)}</div><div class="n">1인 ${won(d.coupon)} 쿠폰</div></div>
+      <div class="stat tier ${d.tier === "T1" ? "t1" : ""}"><div class="k">위험 등급</div><div class="v">${d.tier}</div><div class="n">${tierWhy}</div></div>
+    </div>
+    <ol class="line"><li>대상 계산 · 서버 규칙</li><li>등급 판정 · 정책 파일</li>${third}</ol>
+    ${decision(d)}`}
+  </section>
+  <section class="card">
+    <div class="row"><h2>근거 · 왜 이 시간대인가요</h2>
+      <span class="muted">${w.method === "history" ? `Zabbix는 2분 넘게 이어져야 경보를 울려서 ${dur(Math.max(lag, 0))} 늦게 잡았어요` : "실패율 기록으로 구간을 못 찾아 경보 시각 기준 고정 보정을 썼어요"}</span>
+      <button class="ghost small" id="tog" style="margin-left:auto" aria-expanded="${expanded}">${expanded ? "근거 접기" : "근거 자세히 보기"}</button></div>
+    ${strip(d)}
+    <div class="legend"><span><i class="sw" style="background:var(--bad)"></i>실제 피해 (보상 대상)</span>
+      <span><i class="sw zbx"></i>Zabbix 경보 ${hms(inc.clock)} – ${hms(inc.r_clock)}</span>
+      ${d.blips.length ? `<span><i class="sw" style="background:#CED4DA"></i>짧은 끊김 ${d.blips.length}번 (보상 제외)</span>` : ""}</div>
+    ${expanded ? `<ol class="steps">
+      <li>${hms(ws)} ${w.method === "history" ? "실패율이 0을 넘음 · 실제 시작" : "고정 보정 시작 (경보 3분 전)"}</li>
+      <li>${hms(inc.clock)} Zabbix 경보 · ${esc(inc.name)}</li>
+      <li>${hms(inc.r_clock)} Zabbix 복구 판정</li>
+      <li>${hms(we)} ${w.method === "history" ? "실패율이 0으로 돌아옴 · 실제 종료" : "고정 보정 끝 (복구 1분 뒤)"}</li>
+      ${w.clipped_by ? `<li>이웃 장애 #${w.clipped_by.map(esc).join(", #")}의 실제 시간대와 겹친 부분은 잘라냈어요</li>` : ""}
+      <li>서버 규칙이 피해 주문 ${d.orders}건을 고객 ${n}명으로 묶음 (고객당 한 번)</li>
+      ${d.elsewhere.length ? `<li>다른 장애에서 이미 보상한 주문 ${d.elsewhere.length}건은 뺐어요 (같은 주문은 한 번만)</li>` : ""}</ol>` : ""}
+  </section>
+  ${n ? `<section class="card"><h2>보상 대상 고객 ${n}명</h2>
+    <div class="tbl"><table>
+      <thead><tr><th scope="col" style="width:18%">고객</th><th scope="col" style="width:36%">가게 · 메뉴</th><th scope="col" style="width:16%">사유</th><th scope="col" style="width:10%">피해 주문</th><th scope="col" style="width:10%" class="r">보상액</th><th scope="col" style="width:10%">상태</th></tr></thead>
+      <tbody>${rows.map(c => `<tr><th scope="row">${esc(c.name)}<span class="sub">${esc(c.phone)}</span></th>
+        <td>${c.order_details.map(o => `<div>${esc(o.store)} · ${esc(o.menu)}<span class="sub">${won(o.amount)} · ${hm(sec(o.created_at))}</span></div>`).join("")}</td>
+        <td>${c.reasons.map(esc).join(", ")}</td><td>${c.orders.length}건</td><td class="r">${won(c.amount)}</td>
+        <td><span class="chip ${c.status === "발송됨" ? "ok" : c.status === "발송 대기" ? "warn" : ""}">${esc(c.status)}</span></td></tr>`).join("")}</tbody>
+    </table></div>
+    ${n > 8 ? `<button class="ghost small" id="more" style="align-self:flex-start">${showAll ? "8명만 보기" : `${n - 8}명 더 보기`}</button>` : ""}
+  </section>` : ""}`;
+  $("#side").innerHTML = d.qualifies && n ? `<section class="card"><h2>고객이 받을 알림</h2>
+    <div class="phone"><div class="top"><span>배달앱 알림</span><span>${d.remaining ? "미리보기" : "발송함"}</span></div>
+    <b>${esc(d.notice.title)}</b><p>${esc(d.notice.text)}</p></div>
+    <span class="muted" style="font-size:12px">사유별 문구 템플릿 · 승인하면 이대로 발송돼요</span></section>
+    ${d.holds.length || d.approvals.length ? `<section class="card"><h2>처리 기록</h2>
+      ${d.approvals.map(a => `<div class="memo">${hm(sec(a.ts))} ${esc(a.approval_id)} · ${esc(a.approved_by)} · ${a.customers}명 · ${esc(a.state)}</div>`).join("")}
+      ${d.holds.map(h => `<div class="memo">${hm(sec(h.ts))} 보류 · ${esc(h.memo)}</div>`).join("")}</section>` : ""}` : "";
+  wire(d);
+}
+
+function wire(d) {
+  const tog = $("#tog"); if (tog) tog.onclick = () => { expanded = !expanded; render(d); };
+  const more = $("#more"); if (more) more.onclick = () => { showAll = !showAll; render(d); };
+  const err = m => { const e = $("#payerr"); if (e) e.textContent = m; };
+  const pay = $("#pay");
+  if (pay) pay.onsubmit = async ev => {
+    ev.preventDefault();
+    const btn = pay.querySelector(".primary"); btn.disabled = true; err("");
+    try {
+      await post(`/console/api/incidents/${encodeURIComponent(d.incident.eventid)}/rewards`,
+        d.tier === "T2" ? { approver: $("#who").value, pin: $("#pin").value } : {});
+      await refresh();
+    } catch (e) { err(e.message); btn.disabled = false; }
+  };
+  const hb = $("#holdbtn"); if (hb) hb.onclick = () => { $("#holdbox").hidden = false; $("#memo").focus(); };
+  const hs = $("#holdsave");
+  if (hs) hs.onclick = async () => {
+    try { await post(`/console/api/incidents/${encodeURIComponent(d.incident.eventid)}/hold`, { memo: $("#memo").value }); await refresh(); }
+    catch (e) { err(e.message); }
+  };
+  const stop = $("#stop");
+  if (stop) stop.onclick = async () => {
+    stop.disabled = true;
+    try { await post(`/console/api/approvals/${encodeURIComponent(stop.dataset.id)}/cancel`, {}); await refresh(); }
+    catch (e) { alert(e.message); stop.disabled = false; }
+  };
+  clearInterval(timer);
+  const left = $("#left");
+  if (left) timer = setInterval(() => {
+    const s = Number(left.dataset.at) - Math.floor(Date.now() / 1000);
+    if (s <= 0) { clearInterval(timer); refresh(); return; }
+    left.textContent = `${dur(s)} 남음 · 같은 주문은 어느 장애에서든 한 번만 보상돼요`;
+  }, 1000);
+}
+
+async function openIncident(id) {
+  current = String(id); showAll = false; expanded = false;
+  history.replaceState(null, "", "#" + id);
+  document.querySelectorAll(".inc").forEach(b => b.setAttribute("aria-current", String(b.dataset.id === current)));
+  $("#main").innerHTML = `<div class="card empty">#${esc(id)} 장애를 계산하는 중…</div>`; $("#side").innerHTML = "";
+  try { render(await api(`/console/api/incidents/${encodeURIComponent(id)}`)); }
+  catch (e) { $("#main").innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p></div>`; }
+}
+
+async function refresh() {
+  await Promise.all([loadStatus(), loadList()]);
+  if (current) {
+    try { render(await api(`/console/api/incidents/${encodeURIComponent(current)}`)); }
+    catch (e) { $("#main").innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p></div>`; }
+  }
+}
+
+(async () => {
+  await loadStatus(); await loadList();
+  const h = location.hash.slice(1);
+  const first = /^\d+$/.test(h) ? h : (list.find(needsDecision) || list[0] || {}).eventid;
+  if (first) openIncident(first);
+  else $("#main").innerHTML = `<div class="card empty">아직 잡힌 장애가 없어요. 결제·가게 접수·배차 실패가 2분 넘게 이어지면 Zabbix가 잡아 여기에 올려요.</div>`;
+  setInterval(loadStatus, 10000);
+})();
+</script>
+</body>
+</html>
