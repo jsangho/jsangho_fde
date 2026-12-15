@@ -23,8 +23,12 @@ def main(yes: bool) -> list[str]:
     if not yes:
         print("옮길 파일:", ", ".join(found), "(실제로 옮기려면 --yes)")
         return found
-    dest = d / "demo_backup" / C.now().strftime("%Y%m%d-%H%M%S")
-    dest.mkdir(parents=True, exist_ok=True)
+    base = d / "demo_backup" / C.now().strftime("%Y%m%d-%H%M%S")
+    dest, n = base, 1
+    while dest.exists():  # 같은 초에 두 번 돌려도 앞 백업을 덮지 않는다
+        n += 1
+        dest = base.with_name(f"{base.name}-{n}")
+    dest.mkdir(parents=True)
     for f in found:
         shutil.move(str(d / f), str(dest / f))
     print("옮겼다:", ", ".join(found), "→", dest)

@@ -28,7 +28,7 @@ def _h(code: str) -> int:
 
 def customer(cid: str) -> dict:
     n = _num(cid)
-    name = SURNAMES[n % len(SURNAMES)] + GIVEN[(n * 7) % len(GIVEN)]
+    name = SURNAMES[n % len(SURNAMES)] + GIVEN[(n // len(SURNAMES) + n * 7) % len(GIVEN)]  # 400명까지 이름이 겹치지 않음
     return {"customer_id": cid, "name": name, "phone": f"010-****-{(n * 3779) % 10000:04d}"}
 
 

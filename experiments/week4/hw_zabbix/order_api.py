@@ -8,10 +8,13 @@ Zabbix는 /health(살아 있는지)와 /metrics(최근 1분 결제 실패율, �
 - {"mode": "store"}: 가게 접수 오류. 결제는 되지만 가게 단말 연동이 끊겨 system이 자동 취소한다.
 - {"mode": "dispatch"}: 배차 지연. 조리 시작 뒤 라이더 배차가 실패해 픽업으로 못 넘어간다.
 - {"mode": "slow", "delay": 3}: 결제 응답이 delay초 늦어진다(결제는 성공).
-- {"mode": "none"}: 정상.
+- {"mode": "none"}: 정상(모두 끔).
+범위와 겹침(실제 장애처럼): ratio(0~1)는 결제·배차의 피해 비율(주문 번호로 정해짐),
+stores는 가게 접수 오류가 난 가게 목록, add=true면 켜진 다른 장애를 두고 더한다, off=true면 그것만 끈다.
 
 실행: uvicorn order_api:app --port 8090   (이 폴더에서)
 """
+import hashlib
 import itertools
 import os
 import random
@@ -25,7 +28,10 @@ import common as C
 
 app = FastAPI(title="fake-order-api")
 
-FAULT = {"mode": "none", "delay": 3.0}
+# 켜진 장애들. 여러 개를 동시에 켤 수 있고, 일부만 피해를 보게 범위를 줄 수 있다.
+# error: 결제의 ratio만큼 실패(카드사 장애처럼 주문마다 정해짐), store: stores 가게만 접수 실패,
+# dispatch: 주문의 ratio만큼 배차 실패(같은 주문은 다시 시도해도 실패), slow: 결제 응답 delay초 지연
+FAULTS: dict[str, dict] = {}
 _recent = deque()  # (시각, 성공 여부, 응답 초) 최근 결제
 _store = deque()   # (시각, 접수 성공 여부) 가게 접수
 _dispatch = deque()  # (시각, 배차 성공 여부)
@@ -44,6 +50,20 @@ class Fault(BaseModel):
     mode: str
     delay: float = 3.0
     token: str = ""
+    ratio: float = 1.0        # error, dispatch: 피해 비율 (0~1)
+    stores: list[str] = []    # store: 피해 가게 (비우면 모든 가게)
+    add: bool = False         # True면 다른 장애를 그대로 두고 이것만 켠다(시나리오용)
+    off: bool = False         # True면 이 장애만 끈다
+
+
+def _hit(order_id: str, salt: str, ratio: float) -> bool:
+    """주문 번호로 정해지는 '피해 여부'. 같은 주문은 늘 같은 답(같은 카드사, 같은 배달 구역)."""
+    h = int(hashlib.sha1(f"{salt}:{order_id}".encode()).hexdigest()[:8], 16) % 10000
+    return h < ratio * 10000
+
+
+def fault_mode() -> str:
+    return "+".join(sorted(FAULTS)) or "none"
 
 
 def _next_id(prefix: str) -> str:
@@ -107,7 +127,8 @@ def metrics():
         "store_reject_rate_1m": _rate(_store)[1],
         "dispatches_1m": _rate(_dispatch)[0],
         "dispatch_fail_rate_1m": _rate(_dispatch)[1],
-        "fault_mode": FAULT["mode"],
+        "fault_mode": fault_mode(),
+        "faults": FAULTS,
     }
 
 
@@ -128,9 +149,9 @@ def pay(order_id: str):
     if order["status"] != "결제 대기":
         raise HTTPException(409, f"결제할 수 없는 상태: {order['status']}")
     start = time.time()
-    if FAULT["mode"] == "slow":
-        time.sleep(FAULT["delay"])
-    ok = FAULT["mode"] != "error"
+    if "slow" in FAULTS:
+        time.sleep(FAULTS["slow"]["delay"])
+    ok = not ("error" in FAULTS and _hit(order_id, "card", FAULTS["error"]["ratio"]))
     C.append("payments.jsonl", {"payment_id": _next_id("P"), "order_id": order_id, "ts": C.iso(C.now()),
                                 "result": "성공" if ok else "실패", "amount": order["amount"]})
     _record_payment(ok, time.time() - start)
@@ -138,7 +159,8 @@ def pay(order_id: str):
         _event(order_id, "취소", "system", "payment_error")
         _set_status(order, "취소")
         raise HTTPException(500, "결제 서버 오류")
-    if FAULT["mode"] == "store":  # 결제는 됐지만 가게 단말이 주문을 받지 못해 자동 취소
+    st = FAULTS.get("store")
+    if st and (not st["stores"] or order["store_id"] in st["stores"]):  # 결제는 됐지만 가게 단말이 주문을 못 받아 자동 취소
         _record(_store, False)
         _event(order_id, "취소", "system", "store_pos_error")
         _set_status(order, "취소")
@@ -162,7 +184,7 @@ def advance(order_id: str):
         raise HTTPException(409, f"진행할 수 없는 상태: {order['status']}")
     nxt, actor = STEPS[order["status"]]
     if order["status"] == "조리 시작":  # 라이더 배차
-        if FAULT["mode"] == "dispatch":
+        if "dispatch" in FAULTS and _hit(order_id, "zone", FAULTS["dispatch"]["ratio"]):
             _record(_dispatch, False)
             _event(order_id, "배차 지연", "system", "dispatch_error")
             raise HTTPException(503, "라이더 배차 실패")
@@ -178,8 +200,17 @@ def set_fault(body: Fault):
         raise HTTPException(403, "토큰이 틀림")
     if body.mode not in MODES:
         raise HTTPException(400, "mode는 " + ", ".join(MODES) + " 중 하나")
-    FAULT.update(mode=body.mode, delay=body.delay)
-    return dict(FAULT)
+    if not 0 < body.ratio <= 1:
+        raise HTTPException(400, "ratio는 0보다 크고 1 이하")
+    if body.mode == "none":
+        FAULTS.clear()
+    elif body.off:
+        FAULTS.pop(body.mode, None)
+    else:
+        if not body.add:
+            FAULTS.clear()
+        FAULTS[body.mode] = {"ratio": body.ratio, "stores": body.stores, "delay": body.delay}
+    return {"mode": fault_mode(), "faults": FAULTS}
 
 
 # 운영자 콘솔 (/console)

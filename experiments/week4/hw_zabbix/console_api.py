@@ -180,6 +180,47 @@ def _incident(eventid: str) -> dict:
     return zabbix_mcp.get_incident_impl(zc(), eventid)
 
 
+def _overlapping(eventid: str, w: dict) -> list[dict]:
+    """실제 시간대가 이 장애와 겹치는 다른 장애(숨긴 것 제외)와 그 피해 고객.
+
+    끝난 장애는 저장된 결과에서, 아직 저장 전이면 Zabbix에서 찾아 계산한다(Zabbix가 꺼져 있으면 저장된 것만).
+    """
+    ws, we = C.parse(w["start"]).timestamp(), C.parse(w["end"]).timestamp()
+    hidden, found = _hidden(), {}
+    d = C.data_dir() / CACHE_DIR
+    for f in (d.glob("*.json") if d.exists() else []):
+        found[f.stem] = json.loads(f.read_text(encoding="utf-8"))
+    try:
+        hid = _host_id()
+        ev = zc().call("event.get", {"hostids": [hid], "value": 1, "source": 0, "object": 0,
+                                     "time_from": int(ws) - 3600, "time_till": int(we) + 3600,
+                                     "output": ["eventid"]})
+        for e in ev:
+            if e["eventid"] not in found and e["eventid"] != eventid:
+                inc = _incident(e["eventid"])
+                c = cause_of(inc.get("name", ""))
+                if "error" not in inc and inc["resolved"] and c:
+                    found[e["eventid"]] = _facts(e["eventid"], inc, c)
+    except Exception:  # Zabbix가 꺼져 있어도 저장된 결과로 계산한다
+        pass
+    p, out = policy(), []
+    for eid, fx in found.items():
+        if eid == eventid or eid in hidden:
+            continue
+        os_, oe = C.parse(fx["window"]["start"]).timestamp(), C.parse(fx["window"]["end"]).timestamp()
+        if os_ < we and ws < oe:  # 시간대가 겹친다
+            c = cause_of(fx["incident"]["name"]) or "payment"
+            out.append({"eventid": eid, "label": CAUSES[c]["label"],
+                        "coupon": p.get("coupon", {}).get(c, p["coupon_per_customer"]),
+                        "customers": {a["customer_id"] for a in fx["affected"]}})
+    return out
+
+
+def _paid_in(eventids: set, customer_id: str) -> int:
+    return sum(r["amount"] for r in _active_rewards()
+               if r["incident_id"] in eventids and r["customer_id"] == customer_id)
+
+
 def plan(eventid: str) -> dict:
     """장애 한 건의 보상안: 실제 시간대, 피해 주문, 고객별 묶음, 등급, 지급 현황."""
     inc = _incident(eventid)
@@ -220,14 +261,27 @@ def plan(eventid: str) -> dict:
         c["reasons"].update(a["reasons"])
     done = _rewarded(eventid)
     unit = out["coupon"]
-    customers = [{**directory.customer(cid), "orders": v["orders"],
-                  "order_details": [fx["details"][o] for o in v["orders"] if o in fx["details"]],
-                  "reasons": sorted(v["reasons"]),
-                  "amount": unit, "rewarded": cid in done,
-                  "status": done[cid]["status"] if cid in done else "지급 전",
-                  "rewarded_at": done[cid]["ts"] if cid in done else None}
-                 for cid, v in sorted(by_cust.items())]
-    total = unit * len(customers)
+    # 겹침 정책: 실제 시간대가 겹친 장애들에서 같은 고객이 피해를 봤을 때
+    #  max_per_customer(기본): 고객당 가장 큰 쿠폰 하나. 이미 받은 겹친 쿠폰만큼 빼고 차액만 준다.
+    #  per_incident: 장애마다 따로 준다.
+    rule = p.get("overlap_policy", "max_per_customer")
+    over = _overlapping(eventid, w)
+    customers = []
+    for cid, v in sorted(by_cust.items()):
+        mine = [o for o in over if cid in o["customers"]]
+        paid_other = _paid_in({o["eventid"] for o in mine}, cid) if rule == "max_per_customer" else 0
+        amount = done[cid]["amount"] if cid in done else max(0, unit - paid_other)
+        customers.append({**directory.customer(cid), "orders": v["orders"],
+                          "order_details": [fx["details"][o] for o in v["orders"] if o in fx["details"]],
+                          "reasons": sorted(v["reasons"]),
+                          "overlaps": [{"eventid": o["eventid"], "label": o["label"], "coupon": o["coupon"],
+                                        "paid": _paid_in({o["eventid"]}, cid)} for o in mine],
+                          "amount": amount, "full": unit, "covered": cid not in done and amount == 0,
+                          "rewarded": cid in done,
+                          "status": done[cid]["status"] if cid in done else
+                          ("겹친 장애에서 보상됨" if amount == 0 else "지급 전"),
+                          "rewarded_at": done[cid]["ts"] if cid in done else None})
+    total = sum(c["amount"] for c in customers)
     approvals = [a for a in C.read("approvals.jsonl") if a["incident_id"] == eventid]
     gone = _canceled()
     for a in approvals:
@@ -237,8 +291,11 @@ def plan(eventid: str) -> dict:
                elsewhere=elsewhere, approvals=approvals,
                holds=[h for h in C.read("holds.jsonl") if h["incident_id"] == eventid],
                cached=_cache_path(eventid).exists(),
-               tier=tier_of(len(customers), total, p),
-               remaining=sum(1 for c in customers if not c["rewarded"]), state="resolved")
+               overlap_policy=rule, overlapping=[{k: o[k] for k in ("eventid", "label", "coupon")} for o in over],
+               overlap_customers=sum(1 for c in customers if c["overlaps"]),
+               tier=tier_of(len(customers), unit * len(customers), p),  # 등급은 깎기 전 전체 대상 기준
+               remaining=sum(1 for c in customers if not c["rewarded"] and not c["covered"]),
+               state="resolved")
     return out
 
 
@@ -315,7 +372,7 @@ def _issue(eventid: str, body: Approve):
         if not body.approver.strip() or not body.pin:
             raise HTTPException(400, "T2 건은 상담원 이름과 PIN이 있어야 승인됩니다.")
         approver = check_pin(body.approver.strip(), body.pin)
-    todo = [c for c in pl["customers"] if not c["rewarded"]]
+    todo = [c for c in pl["customers"] if not c["rewarded"] and c["amount"] > 0]
     if not todo:
         return {"issued": 0, "skipped": len(pl["customers"]), "tier": pl["tier"], "amount": 0, "approval_id": None}
     now = C.now()
@@ -330,9 +387,9 @@ def _issue(eventid: str, body: Approve):
                                    "ts": C.iso(now), "send_at": send_at})
     C.append("approvals.jsonl", {"approval_id": aid, "incident_id": eventid, "tier": pl["tier"],
                                  "approved_by": approver, "customers": len(todo),
-                                 "amount": len(todo) * pl["coupon"], "ts": C.iso(now), "send_at": send_at})
+                                 "amount": sum(c["amount"] for c in todo), "ts": C.iso(now), "send_at": send_at})
     return {"issued": len(todo), "skipped": len(pl["customers"]) - len(todo), "tier": pl["tier"],
-            "amount": len(todo) * pl["coupon"], "approval_id": aid, "send_at": send_at}
+            "amount": sum(c["amount"] for c in todo), "approval_id": aid, "send_at": send_at}
 
 
 class Hold(BaseModel):

@@ -11,16 +11,23 @@ import httpx
 
 API = os.environ.get("ORDER_API", "http://127.0.0.1:8090")
 INTERVAL = float(os.environ.get("LOADGEN_INTERVAL", "4"))
+CUSTOMERS = int(os.environ.get("LOADGEN_CUSTOMERS", "400"))  # 손님 수 (가상)
 pending: list[tuple[str, int]] = []  # (주문 번호, 남은 진행 단계)
+retry: list[str] = []  # 결제 실패 뒤 다시 주문할 손님
 
 with httpx.Client(base_url=API, timeout=15) as c:
     while True:
         try:
-            o = c.post("/orders", json={"customer_id": f"C-{random.randint(1, 60):03d}",
+            # 결제가 실패한 손님은 절반쯤 바로 다시 주문한다(실제 앱에서 흔한 일)
+            cid = retry.pop(0) if retry else f"C-{random.randint(1, CUSTOMERS):03d}"
+            o = c.post("/orders", json={"customer_id": cid,
                                         "store_id": f"S-{random.randint(1, 5):02d}",
                                         "amount": random.choice([12000, 18000, 24000, 31000])}).json()
-            if c.post(f"/orders/{o['order_id']}/pay").status_code == 200:
+            r = c.post(f"/orders/{o['order_id']}/pay")
+            if r.status_code == 200 and r.json().get("result") == "성공":
                 pending.append((o["order_id"], 3))
+            elif r.status_code == 500 and random.random() < 0.5:
+                retry.append(cid)
             # 앞선 주문들을 한 단계씩 진행 (접수 → 조리 시작 → 픽업 → 배달 완료)
             nxt = []
             for oid, left in pending:

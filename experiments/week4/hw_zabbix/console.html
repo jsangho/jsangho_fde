@@ -89,6 +89,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 <div class="wrap">
   <aside class="list" aria-label="장애 목록">
     <h2 id="listhead">장애 목록</h2>
+    <div id="kinds" class="row" role="group" aria-label="종류별 보기" style="gap:6px"></div>
     <div id="incidents" style="display:flex;flex-direction:column;gap:8px"></div>
   </aside>
   <main id="main"><div class="card empty">불러오는 중…</div></main>
@@ -109,7 +110,12 @@ const ICON = {
   dispatch: `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="7" cy="21" r="4" fill="none" stroke="#0F6E56" stroke-width="1.8"/><circle cx="19" cy="21" r="4" fill="none" stroke="#0F6E56" stroke-width="1.8"/><path d="M11 21 H15 L17 14 H21" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="7" r="5" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.6"/><path d="M22 4.5 V7 L24 8.5" fill="none" stroke="#854F0B" stroke-width="1.4" stroke-linecap="round"/></svg>`,
   other: `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#F1F3F5" stroke="#5B6270" stroke-width="1.8"/><path d="M14 8 V15 M14 19 V19.5" stroke="#5B6270" stroke-width="2" stroke-linecap="round"/></svg>`,
 };
-let current = null, list = [], staff = [], showAll = false, expanded = false, timer = null;
+let current = null, list = [], staff = [], showAll = false, expanded = false, timer = null, kind = "all";
+const KINDS = [["all", "전체"], ["payment", "결제 오류"], ["store", "가게 접수 오류"], ["dispatch", "배차 지연"]];
+const span = i => {
+  const s = i.window ? sec(i.window.start) : i.clock, e = i.window ? sec(i.window.end) : i.r_clock;
+  return e ? `${hm(s)}–${hm(e)}` : `${hm(s)}부터`;
+};
 
 async function api(path, opt) {
   const r = await fetch(path, opt);
@@ -149,16 +155,19 @@ async function loadList() {
     list = await api("/console/api/incidents");
     const todo = list.filter(needsDecision).length;
     $("#listhead").textContent = `장애 ${list.length}건 · 결정 필요 ${todo}건`;
-    if (!list.length) { box.innerHTML = `<p class="muted" style="padding:8px">아직 잡힌 장애가 없어요.</p>`; return; }
-    box.innerHTML = list.map(i => {
+    $("#kinds").innerHTML = KINDS.filter(([k]) => k === "all" || list.some(i => i.cause === k)).map(([k, label]) =>
+      `<button class="ghost small" data-k="${k}" aria-pressed="${kind === k}" style="${kind === k ? "background:var(--ink);color:#fff;border-color:var(--ink)" : ""}">${label} ${k === "all" ? list.length : list.filter(i => i.cause === k).length}</button>`).join("");
+    $("#kinds").querySelectorAll("button").forEach(b => b.onclick = () => { kind = b.dataset.k; loadList(); });
+    const shown = list.filter(i => kind === "all" || i.cause === kind);
+    if (!shown.length) { box.innerHTML = `<p class="muted" style="padding:8px">아직 잡힌 장애가 없어요.</p>`; return; }
+    box.innerHTML = shown.map(i => {
       const [cls, text] = chipOf(i);
       const s = i.window ? sec(i.window.start) : i.clock, e = i.window ? sec(i.window.end) : i.r_clock;
-      const when = e ? `${hm(s)} – ${hm(e)} · ${dur(e - s)}` : `${hm(s)}부터`;
       const who = i.customers ? ` · ${i.customers}명 · ${won(i.total)}` : "";
       return `<button class="inc" data-id="${esc(i.eventid)}" aria-current="${i.eventid === current}">
         ${ICON[i.cause] || ICON.other}
-        <span class="col"><span class="t">#${esc(i.eventid)} ${esc(i.cause_label || i.name)}</span>
-        <span class="w">${when}${who}</span><span class="chip ${cls}">${text}</span></span></button>`;
+        <span class="col"><span class="t">${esc(i.cause_label || i.name)} · ${span(i)}</span>
+        <span class="w">${e ? dur(e - s) : "진행 중"}${who} · Zabbix ${esc(i.eventid)}</span><span class="chip ${cls}">${text}</span></span></button>`;
     }).join("");
     box.querySelectorAll(".inc").forEach(b => b.onclick = () => openIncident(b.dataset.id));
   } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
@@ -191,7 +200,7 @@ function decision(d) {
   if (!n) return `<p class="muted">보상할 고객이 없어요.${d.elsewhere.length ? " 피해 주문은 모두 다른 장애에서 이미 보상했어요." : ""}</p>`;
   if (!d.remaining) return `<div class="row"><span class="done">${n}명 모두 발송했어요</span></div>`;
   if (d.tier === "T3") return `<p class="err">모두 ${won(d.total)}이라 운영 매니저가 보상 정책을 먼저 정해야 해요. 이 화면에서는 지급하지 않아요.</p>`;
-  const amt = won(d.remaining * d.coupon), hold = Math.round((p.send_hold_sec || 300) / 60);
+  const amt = won(d.customers.filter(c => !c.rewarded).reduce((s, c) => s + c.amount, 0)), hold = Math.round((p.send_hold_sec || 300) / 60);
   const t2 = d.tier === "T2";
   return `<form class="row" id="pay" style="align-items:flex-end">
     ${t2 ? (staff.length ? `<label class="field">승인 상담원<select id="who">${staff.map(s => `<option>${esc(s)}</option>`).join("")}</select></label>
@@ -208,7 +217,7 @@ function decision(d) {
 function render(d) {
   const inc = d.incident;
   if (d.state === "open") {
-    $("#main").innerHTML = `<section class="card"><div class="row"><span class="chip bad">진행 중</span><h1>#${esc(inc.eventid)} ${esc(d.cause_label)}</h1></div>
+    $("#main").innerHTML = `<section class="card"><div class="row"><span class="chip bad">진행 중</span><h1>${esc(d.cause_label)} · ${hms(inc.clock)}부터</h1><span class="muted" style="font-size:12px">Zabbix 장애 번호 ${esc(inc.eventid)}</span></div>
       <p class="muted">${esc(inc.name)}. ${hms(inc.clock)}에 경보가 울렸고 아직 복구되지 않았어요. 복구되면 피해 시간과 대상을 계산해요.</p></section>`;
     $("#side").innerHTML = ""; return;
   }
@@ -224,15 +233,20 @@ function render(d) {
   const rows = showAll ? d.customers : d.customers.slice(0, 8);
   $("#main").innerHTML = `
   <section class="card" aria-labelledby="h">
-    <div class="row"><span class="chip ok">복구됨</span><h1 id="h">#${esc(inc.eventid)} ${esc(d.cause_label)} · 누구에게 얼마를 줄까요</h1></div>
+    <div class="row"><span class="chip ok">복구됨</span><h1 id="h">${esc(d.cause_label)} · ${hm(ws)}–${hm(we)} · 누구에게 얼마를 줄까요</h1>
+      <span class="muted" style="font-size:12px">Zabbix 장애 번호 ${esc(inc.eventid)}</span></div>
     <p class="muted">${esc(d.cause_what)}. 실제 피해는 ${hms(ws)}부터 ${hms(we)}까지(${dur(we - ws)})예요.</p>
     ${!d.qualifies ? `<p class="err">심각도나 지속 시간이 보상 기준에 못 미쳐 보상하지 않아요.</p>` : `
     <div class="stats">
       <div class="stat"><div class="k">보상 대상 고객</div><div class="v">${n}명</div></div>
       <div class="stat"><div class="k">피해 주문</div><div class="v">${d.orders}건</div>${d.elsewhere.length ? `<div class="n">다른 장애에서 보상한 ${d.elsewhere.length}건 뺌</div>` : ""}</div>
-      <div class="stat"><div class="k">총 보상액</div><div class="v">${won(d.total)}</div><div class="n">1인 ${won(d.coupon)} 쿠폰</div></div>
+      <div class="stat"><div class="k">총 보상액</div><div class="v">${won(d.total)}</div><div class="n">1인 ${won(d.coupon)} 쿠폰${d.total < d.coupon * n ? ` · 겹친 고객 차액 반영` : ""}</div></div>
       <div class="stat tier ${d.tier === "T1" ? "t1" : ""}"><div class="k">위험 등급</div><div class="v">${d.tier}</div><div class="n">${tierWhy}</div></div>
     </div>
+    ${d.overlapping && d.overlapping.length ? `<p class="muted" style="background:#F1F3F5;border-radius:10px;padding:10px 12px">
+      같은 시간대에 <b>${d.overlapping.map(o => esc(o.label) + `(${won(o.coupon)})`).join(", ")}</b> 장애도 있었어요.
+      두 장애에 모두 걸린 고객 ${d.overlap_customers}명은 ${d.overlap_policy === "per_incident" ? "장애마다 따로 보상해요." : "가장 큰 쿠폰 하나만 받도록, 이미 받은 쿠폰만큼 빼고 차액만 줘요."}
+      <span style="font-size:12px">(정책: policy.json의 overlap_policy)</span></p>` : ""}
     <ol class="line"><li>대상 계산 · 서버 규칙</li><li>등급 판정 · 정책 파일</li>${third}</ol>
     ${decision(d)}`}
   </section>
@@ -255,11 +269,12 @@ function render(d) {
   </section>
   ${n ? `<section class="card"><h2>보상 대상 고객 ${n}명</h2>
     <div class="tbl"><table>
-      <thead><tr><th scope="col" style="width:18%">고객</th><th scope="col" style="width:36%">가게 · 메뉴</th><th scope="col" style="width:16%">사유</th><th scope="col" style="width:10%">피해 주문</th><th scope="col" style="width:10%" class="r">보상액</th><th scope="col" style="width:10%">상태</th></tr></thead>
-      <tbody>${rows.map(c => `<tr><th scope="row">${esc(c.name)}<span class="sub">${esc(c.phone)}</span></th>
+      <thead><tr><th scope="col" style="width:22%">고객</th><th scope="col" style="width:31%">가게 · 메뉴</th><th scope="col" style="width:13%">사유</th><th scope="col" style="width:9%">피해 주문</th><th scope="col" style="width:13%" class="r">보상액</th><th scope="col" style="width:12%">상태</th></tr></thead>
+      <tbody>${rows.map(c => `<tr><th scope="row">${esc(c.name)}<span class="sub">${esc(c.phone)}</span>
+        ${(c.overlaps || []).map(o => `<span class="chip" style="margin-top:4px;display:inline-block;font-weight:500">겹친 장애: ${esc(o.label)}${o.paid ? ` ${won(o.paid)} 받음` : ""}</span>`).join(" ")}</th>
         <td>${c.order_details.map(o => `<div>${esc(o.store)} · ${esc(o.menu)}<span class="sub">${won(o.amount)} · ${hm(sec(o.created_at))}</span></div>`).join("")}</td>
-        <td>${c.reasons.map(esc).join(", ")}</td><td>${c.orders.length}건</td><td class="r">${won(c.amount)}</td>
-        <td><span class="chip ${c.status === "발송됨" ? "ok" : c.status === "발송 대기" ? "warn" : ""}">${esc(c.status)}</span></td></tr>`).join("")}</tbody>
+        <td>${c.reasons.map(esc).join(", ")}</td><td>${c.orders.length}건</td><td class="r">${won(c.amount)}${c.full && c.amount < c.full ? `<span class="sub">${c.amount ? "차액" : "이미 받음"} (원래 ${won(c.full)})</span>` : ""}</td>
+        <td><span class="chip ${c.status === "발송됨" || c.covered ? "ok" : c.status === "발송 대기" ? "warn" : ""}">${esc(c.status)}</span></td></tr>`).join("")}</tbody>
     </table></div>
     ${n > 8 ? `<button class="ghost small" id="more" style="align-self:flex-start">${showAll ? "8명만 보기" : `${n - 8}명 더 보기`}</button>` : ""}
   </section>` : ""}`;

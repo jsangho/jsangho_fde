@@ -3,11 +3,12 @@
 ## 지금 하는 일
 - [강의] 3강 숙제: 설계서 "배달앱 주문 운영 AX" 완성(클로드챗 문서, 이 폴더에는 없음). 금요일(12-18)까지 제출.
 - [강의] 4강 숙제 01~04 완료: hermes에 Zabbix 7.0 + 가짜 주문 API, MCP 2개, 서버 안 Claude Code가 MCP만으로 조회(질문 3개 정답). 장애 사유 3가지, 보상 콘솔(결정 우선, PIN 승인, 5분 발송 대기), 배포 점검(deploy.sh), Zabbix 대시보드. 시연 순서는 README. `experiments/week4/hw_zabbix/README.md`
+- [강의] 저녁 피크 시나리오(12:35~12:55): 배차 지연 173(9분 50초, 57명), 결제 오류 174(4분 10초, 21명, 173과 겹침 3명), 가게 접수 오류 177(4곳, 46명). 겹침 정책 max_per_customer(policy.json). 25·87·89·91은 목록에서만 숨김. 지급 안 함.
 - [프로젝트] 백엔드는 `apps/event_desk/` + `core/`. 테스트 34개 파일 통과. 채점 기준 세트 v9 0.960~0.968, 검증 세트 v9 0.977, 채택 버전 미정.
 - [과제] Few-NERD 종료(test exact F1 0.621). HelpSteer2 명세 대기, 과제 API 키 없음.
 
 ## 다음 할 일
-1. [강의] 3강 설계서(챗 문서) 제출, 발표 준비. 시연: 콘솔 `ssh -L 8090:127.0.0.1:8090 hermes` → localhost:8090/console (장애 25·89·91, 상담원 PIN은 서버 /data/pin_김상담), Agent `~/hw_zabbix/agent/ask.sh "질문"`, 장애 `fault.py`.
+1. [강의] 3강 설계서(챗 문서) 제출, 발표 준비. 시연: 콘솔 `ssh -L 8090:127.0.0.1:8090 hermes` → localhost:8090/console (장애 173·174·177, 상담원 PIN은 서버 /data/pin_김상담), Agent `~/hw_zabbix/agent/ask.sh "질문"`, 장애 `fault.py`.
 6. [강의] 숙제·발표 끝나면 hermes에서 `~/.local/bin/claude auth logout` (인증 정보 정리).
 2. [강의] 장애 시간대 역산(`zabbix.get_outage_window`, 실패율 > 0 연속 구간)으로 이벤트 25 = 53건·38명 확인. 설계서에는 챗이 반영함.
 3. [강의] 숙제 고민 항목(개발·배포·총괄 Agent 협업)은 설계서 4강 절로 정리돼 있음. 제출 전 확인.

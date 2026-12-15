@@ -182,5 +182,8 @@ assert (C.data_dir() / "staff.json").exists() and (C.data_dir() / "orders.jsonl"
 assert (C.data_dir() / "plan_cache" / "1001.json").exists()  # 결과 캐시는 그대로 둔다
 assert api.get("/console/api/incidents/1001").json()["remaining"] > 0
 assert reset_demo.main(True) == []
+C.append("holds.jsonl", {"x": 1}); reset_demo.main(True)
+C.append("holds.jsonl", {"x": 2}); reset_demo.main(True)  # 같은 초에 다시: 앞 백업을 덮지 않는다
+assert sum(1 for f in (C.data_dir() / "demo_backup").glob("*/holds.jsonl")) >= 3
 
 print("모두 통과")
