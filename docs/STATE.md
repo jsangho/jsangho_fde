@@ -10,7 +10,7 @@
 
 ## 다음 할 일
 1. [강의] 3강 설계서(챗 문서) 제출, 발표 준비. 시연: 콘솔 `ssh -L 8090:127.0.0.1:8090 hermes` → localhost:8090/console (장애 173·174·177, 상담원 PIN은 서버 /data/pin_김상담), Agent `~/hw_zabbix/agent/ask.sh "질문"`, 장애 `fault.py`.
-6. [강의] 결정 대기: 총괄 Agent(허브형, README "멀티 에이전트" 절)와 외부 공개(`ops.jsangho.cloud` 추천, 인증·443 필요). 발표 뒤 hermes `claude auth logout`, A2A 서버 끄기 `kill $(cat ~/hw_zabbix/a2a/server.pid)`.
+6. [강의] 발표 뒤로 미룸(2026-12-15 결정): 총괄 Agent는 만들지 않고 README 다음 단계 계획으로 둠. 외부 공개는 발표 뒤 결정, 할 때 ① 강의 서버(hermes) 말고 기존 인프라(Cloudflare Tunnel 쪽)로 옮김 ② 로그인은 gateway.jsangho.cloud JWT ③ 공개용은 지급 버튼 없는 읽기 전용. 하위 도메인은 시스템 이름(Afterbell)에 맞춤. 발표 뒤 hermes `claude auth logout`, A2A 서버 끄기 `kill $(cat ~/hw_zabbix/a2a/server.pid)`.
 2. [강의] 장애 시간대 역산(`zabbix.get_outage_window`, 실패율 > 0 연속 구간)으로 이벤트 25 = 53건·38명 확인. 설계서에는 챗이 반영함.
 3. [강의] 숙제 고민 항목(개발·배포·총괄 Agent 협업)은 설계서 4강 절로 정리돼 있음. 제출 전 확인.
 4. [프로젝트] 브라우저로 화면 점검(운영 `/event/`, 손님 `/my`, 승인, 평가표). 사용자 확인 필요.

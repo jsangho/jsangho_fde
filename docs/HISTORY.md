@@ -5,7 +5,9 @@
 ## 2026-12-15 (4강 숙제: 금액 구분, 멀티 에이전트 기록)
 - 한 일: 조사 보고의 144,000원은 보상액이 아니라 피해 주문 금액임을 확인. `find_affected` summary가 피해 주문 금액(damaged_order_amount)과 보상액(reward_amount = 고객당 쿠폰 × 고객 수, 겹침 차액 전)을 따로 서버에서 계산하고, 조사 Agent는 둘을 이름 붙여 옮김(hermes 재실행: 144,000원 / 15,000원). README 발표 뒤 할 일에 A2A 서버 끄기 추가. 멀티 에이전트(강의 내용, 지금은 순차형 두 칸, 허브형 총괄 Agent 계획)와 외부 공개 계획을 README에 기록.
 - 결정: 총괄 Agent 구현과 외부 공개(`ops.jsangho.cloud` 추천)는 사용자 결정 대기. 공개 시 Caddy 기본 인증, /console만 공개, 443 개방이 전제.
-- 다음 할 일: 총괄 Agent 여부, 하위 도메인 이름 결정. 발표 뒤 claude 로그아웃과 A2A 서버 끄기.
+- 결정(추가): 시스템 이름 **Afterbell**(경보 뒤를 맡는다는 뜻). 화면 머리글·제목, README 제목에 반영. 하위 도메인은 `afterbell.jsangho.cloud` 추천.
+- 결정(추가): 총괄 Agent와 외부 공개는 발표 뒤로. 공개 조건: 기존 인프라로 이전, gateway.jsangho.cloud JWT 로그인, 읽기 전용.
+- 다음 할 일: 발표 뒤 총괄 Agent·외부 공개 다시 결정. 발표 뒤 claude 로그아웃과 A2A 서버 끄기.
 
 ## 2026-12-15 (4강 숙제: A2A 연결)
 - 한 일: 3강 실습 07(A2A) 구조로 장애 조사 Agent를 A2A 서버(`a2a/investigator_server.py`, Agent Card skill "장애 조사", 안에서 ask.sh 실행)로, 배포 Agent를 A2A 클라이언트(`a2a/deploy_agent.py`)로 만들고 deploy.sh가 멈춤·되돌리기 판정일 때 부르게 함. hermes에 a2a-sdk 1.4.1(시스템 pip로 venv에 설치), 127.0.0.1:9002, 메모리 약 58MB. `test_a2a.py` 추가, 테스트 5개 모두 통과.
