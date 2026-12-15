@@ -357,6 +357,7 @@ def staff_auth(request: Request):
         return Response("로그인이 필요해요.\n", status_code=401, headers=ask, media_type="text/plain; charset=utf-8")
     key = hashlib.sha256(header.encode()).hexdigest()
     if _login_ok.get(key, 0) > time.time() - 600:
+        _login_fails.pop(ip, None)  # 맞는 로그인은 바로 확인한 경우에도 틀린 횟수를 지운다
         return Response(status_code=200)
     rec, ok = _login_record(), False
     try:

@@ -69,4 +69,10 @@ assert api.get(URL, headers={**basic("staff", PW + "!"), **ip("2.2.2.2")}).statu
 console_api._login_ok.clear()
 assert api.get(URL, headers={**basic("staff", PW), **ip("2.2.2.2")}).status_code == 200
 assert "2.2.2.2" not in console_api._login_fails  # 맞히면 틀린 횟수를 지운다
+# 이미 확인한 머리글(빠른 길)로 맞혀도 틀린 횟수를 지운다 (12-15 공개 시험에서 찾은 버그)
+for i in range(2):
+    api.get(URL, headers={**basic("staff", f"z{i}"), **ip("4.4.4.4")})
+assert console_api._login_fails["4.4.4.4"][0] == 2
+assert api.get(URL, headers={**basic("staff", PW), **ip("4.4.4.4")}).status_code == 200
+assert "4.4.4.4" not in console_api._login_fails
 print("모두 통과")
