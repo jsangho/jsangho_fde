@@ -14,7 +14,7 @@
 | 실습 03 벡터 임베딩과 코사인 유사도 (Colab, OpenRouter 키) | [x] | 2026-12-15 로컬 임베딩 3종(키 만료) `week3/labs/lab03_embedding/` |
 | 실습 04 LangChain `create_agent` + 툴 2개 | [x] | 2026-12-15 haiku로 `week3/labs/lab04_agent/`, 5/5 |
 | 실습 05 MCP 서버(HTTP) + Agent 연결, Tavily 검색 | [x] | 2026-12-15 haiku로 `week3/labs/lab05_mcp/`, 4/4 |
-| 실습 06 개발 프로젝트 관리 시스템 (간트·칸반·MCP·md 문서·Agent Task 등록·로그인, Claude Code 세션 연결) | [?] | 이 저장소에 없음 |
+| 실습 06 개발 프로젝트 관리 시스템 (간트·칸반·MCP·md 문서·Agent Task 등록·로그인, Claude Code 세션 연결) | [x] | 2026-12-15 Docker 없이 로컬 `week3/labs/lab06_pm/`: smoke 82/82, MCP tool 11개, 서비스 안 에이전트(haiku, 제안→승인), PC Agent(MCP만) 4/4, 화면 캡처 |
 | 실습 07 A2A (Agent 2개 대화, Agent Card) | [x] | 2026-12-15 haiku로 예제 실행 `week3/labs/lab07_a2a/` + 4강 숙제 `hw_zabbix/a2a/` |
 | 실습 08 Qdrant VectorDB, BM25 하이브리드 검색 | [x] | 2026-12-15 로컬 Qdrant `week3/labs/lab08_qdrant/`. 기본 BM25가 한국어에서 0건 → Kiwi 형태소로 보완 |
 | **숙제** 개인 프로젝트: 사람이 하던 가상 시스템·프로세스 정의(구현 X) + 어떤 Agent로 AI 전환할지 | [x] | 설계서 "Afterbell · 배달앱 주문 운영 AX"(클로드챗 문서) |

@@ -11,7 +11,7 @@
 
 ## 다음 할 일
 1. [강의] 3강 설계서(챗 문서) 제출, 발표 준비. 시연: 콘솔 `ssh -L 8090:127.0.0.1:8090 hermes` → localhost:8090/console (장애 173·174·177, 상담원 PIN은 서버 /data/pin_김상담), Agent `~/hw_zabbix/agent/ask.sh "질문"`, 장애 `fault.py`.
-2. [강의] 실습은 3강 01(Colab)·06(결정 필요)만 남음. @youngrock A2A는 무응답 failed(다시 보낼지 결정). 발표 뒤 리스너 끄기 `kill $(cat ~/agora-listener/listener.pid)`.
+2. [강의] 실습 06 완료. 3강 01은 로컬 GPU로 학습 중(`week3/labs/lab01_finetune/`, 끝나면 결과 정리·커밋). 4강 실습 02(머지·배포)는 안 함. @youngrock A2A는 무응답 failed(다시 보낼지 결정). 발표 뒤 리스너 끄기 `kill $(cat ~/agora-listener/listener.pid)`.
 3. [강의] afterbell.jsangho.cloud 공개 중: 로그인 없으면 읽기 전용, `/staff` 로그인(비밀번호 hermes ~/afterbell_staff_password)하면 지급 가능. 고객별로 빼고 지급(체크박스+사유) 배포. /staff 주소당 5번 틀리면 5분 잠금. 174·177 지급됨 → 발표 전 reset_demo. 총괄 Agent·인프라 이전·gateway JWT는 발표 뒤. 발표 뒤 hermes `claude auth logout`, A2A 서버 끄기, /staff 닫기(JWT 전까지). 숙제 고민 항목은 설계서 4강 절, 제출 전 확인.
 4. [프로젝트] 브라우저로 화면 점검(운영 `/event/`, 손님 `/my`, 승인, 평가표). 사용자 확인 필요.
 5. [프로젝트] 채점 기준 세트 남은 오류(sc-012, sc-051) 정리, 채택 버전 정하기. 요청 기록·legacy-html 정리 여부 결정.

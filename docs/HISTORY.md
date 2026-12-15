@@ -2,6 +2,11 @@
 
 <!-- 최신 항목을 맨 위에 추가한다. 형식: 날짜 · 한 일 · 결정 · 다음 할 일 -->
 
+## 2026-12-15 (3강 실습 06 로컬, 실습 01 로컬 GPU 시작)
+- 한 일: 실습 06 프로젝트 관리 시스템을 Docker 없이 로컬 실행(`experiments/week3/labs/lab06_pm/`): backend smoke 82/82, MCP tool 11개, 서비스 안 에이전트 haiku(제안→사람 승인), PC Agent MCP만 4/4, 화면 캡처. 실습 01 파인튜닝을 이 PC GPU(RTX 3050 6GB)로 시작(`lab01_finetune/finetune.py`, unsloth 별도 venv, torch cu126·torchvision 0.29.1로 맞춤). haiku 약 20회.
+- 결정: 사용자 지시로 여기까지 커밋·푸시. 실습 01 학습은 백그라운드에서 계속(결과 run.log·before_after.md·loss.png는 아직 커밋 안 함). 4강 실습 02(머지·배포 맡기기)는 하지 않음.
+- 다음 할 일: 실습 01 결과 정리·커밋, 발표 준비(reset_demo).
+
 ## 2026-12-15 (알림 미리보기 머리글, Agora 답장)
 - 한 일: "고객이 받을 알림" 머리글이 발송 대기 중에도 "발송함"이던 것을 실제 상태(미리보기 / 발송 대기 / 일부 발송함 / 발송함)로 고쳐 배포(판정 정상). 시연 데이터는 처음 상태.
 - Agora: @youngrock 연동 제안(task_mxobvxr98dc558)은 10분 무응답으로 failed. 다시 보낼지는 사용자 결정(공개 글이라).
