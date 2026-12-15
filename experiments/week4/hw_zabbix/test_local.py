@@ -58,6 +58,12 @@ assert api.post(f"/orders/{o5}/pay").status_code == 409  # 두 번 결제 불가
 
 # 4) find_affected: 장애 시간대 주문만. 고객은 중복 없이(C-2가 두 건)
 r = order_mcp.find_affected_impl(C.iso(t_start), C.iso(t_end))
+sm = r["summary"]
+assert sm["orders"] == len(r["affected_orders"]) and sm["customers"] == len(r["affected_customers"])
+assert sm["damaged_order_amount"] == sum(x["amount"] for x in r["affected_orders"]) and "reward_amount" not in sm
+sp = order_mcp.find_affected_impl(C.iso(t_start), C.iso(t_end), cause="payment")["summary"]
+assert sp["reward_per_customer"] == 3000 and sp["reward_amount"] == 3000 * sp["customers"]
+assert sp["damaged_order_amount"] != sp["reward_amount"]
 ids = {a["order_id"] for a in r["affected_orders"]}
 assert ids == {o2, o3, o4}, ids
 assert r["affected_customers"] == ["C-2", "C-3"], r["affected_customers"]

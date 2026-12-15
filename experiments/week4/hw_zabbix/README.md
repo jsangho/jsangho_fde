@@ -62,7 +62,9 @@ hermes에 Claude Code(구독 로그인)를 설치하고 `agent/ask.sh`로 묻는
 3. 보상 대상: 피해 주문 53건, 고객 38명 (`get_outage_window` → `find_affected`)
 
 실행 중 가용 메모리 최소 833MB, 기존 앱(80, 8080) 200 유지.
-숙제·발표가 끝나면 서버에서 `~/.local/bin/claude auth logout`.
+숙제·발표가 끝나면 서버에서 두 가지를 한다.
+- Claude Code 로그아웃: `ssh hermes '~/.local/bin/claude auth logout'`
+- A2A 장애 조사 Agent 끄기: `ssh hermes 'kill $(cat ~/hw_zabbix/a2a/server.pid)'`
 
 
 ## 장애 보상 화면 (`/console`, 배달 운영 콘솔)
@@ -127,6 +129,55 @@ hermes 실행 결과 (2026-12-15):
 
 `setup_zabbix.py`가 대시보드 "배달 장애 보상"을 만든다: 사유별 실패율 그래프(3줄), 최근 1분 결제 수, 이 호스트의 장애 기록. 사유별 경보 3개에는 트리거 URL `http://localhost:8090/console#{EVENT.ID}`("보상 화면에서 열기")를 붙였다. Zabbix 화면에서 장애 이름을 누르면 나오는 메뉴에 있다. 주소는 `CONSOLE_URL`로 바꾼다.
 
+## A2A: 배포 Agent → 장애 조사 Agent (3강 실습 07 구조)
+
+3강에서 배운 "도구는 MCP로, 에이전트끼리는 A2A로"를 4강 숙제에 넣었다. 실습 07(`fde-lecture/example/07`)의 Agent Card, JSON-RPC SendMessage, AgentExecutor 구조를 그대로 쓰고, LLM만 바꿨다(OpenRouter 대신 서버 Agent의 Claude haiku).
+
+```
+deploy.sh (배포 Agent, 규칙) ──판정이 멈춤(1)·되돌리기(2)──▶ a2a/deploy_agent.py (A2A 클라이언트)
+     │ GET /.well-known/agent-card.json → POST / SendMessage(판정 + 조사 구간)
+     ▼
+a2a/investigator_server.py (장애 조사 Agent, A2A 서버 127.0.0.1:9002, skill "장애 조사")
+     │ agent/ask.sh 실행 = Claude haiku + MCP 도구만(읽기)
+     ▼
+Zabbix MCP (check_deploy, get_fail_rate_history ...) · 주문 MCP (find_affected)
+```
+
+- 역할 나눔: 멈출지, 되돌릴지는 규칙(`deploy_guard.py`)이 정하고 A2A 조사는 판정을 바꾸지 않는다. LLM은 "왜 나빠졌는지"를 조사해 설명한다. 판정이 정상이면 부르지 않는다. 조사 Agent가 꺼져 있으면 건너뛴다(`A2A=0`으로 끌 수도 있다).
+- 서버: `~/hw_zabbix/a2a/start.sh`로 띄운다(127.0.0.1만, 메모리 약 58MB). 처음 한 번 `python3 -m venv --without-pip --system-site-packages .venv && .venv/bin/python -m pip install -r requirements.txt` (hermes에 python3-venv가 없어 시스템 pip를 쓴다).
+- 테스트: `test_a2a.py` (가짜 ask.sh, LLM 없음) — Agent Card, 판정 → 질문, A2A 왕복, 조사 실패 전달, 조사 Agent 꺼짐(종료 코드 3).
+
+### 실제 실행 (2026-12-15, hermes)
+
+| 보낸 판정 | 조사 Agent 보고 (요약) | 맞는지 |
+|---|---|---|
+| 11:38 배포 뒤 감시 "결제 오류 36%" | 결제 오류만, 11:38:20부터 실패, 주문 6건·고객 6명, Zabbix 장애 아님(33초), 배포 뒤 시작 | 맞음 |
+| 14:15 배포 전 확인 멈춤(결제 80% 장애 시험 중 `deploy.sh` 실행) | 결제 오류만, 14:14:50부터, 주문 8건·고객 5명·144,000원, Zabbix 장애 아님, 배포 전부터 있었음 | 맞음 |
+
+- 고친 것 1: 처음에는 조사 구간 끝을 넘기지 않아 뒤에 생긴 12:35 장애까지 섞어 보고했다 → MCP `check_deploy`에 `until`을 넣고 질문에 구간을 못박았다.
+- 고친 것 2: 조사 Agent가 주문 금액을 직접 더하다 틀렸다(144,000원을 166,000원으로) → `find_affected`가 `summary`를 서버에서 계산해 주고, 그 값을 그대로 쓰게 했다. 144,000원은 **피해 주문 금액**(손님이 낸 주문 값 합계)이고 **보상액**이 아니다. summary는 둘을 따로 준다: `damaged_order_amount`, `reward_amount`(고객당 쿠폰 × 고객 수, 겹친 장애 차액 적용 전, 확정은 보상 화면). 예: 14:15 결제 오류 5명 → 피해 주문 금액 144,000원, 보상액 15,000원. 배포 전 summary가 없을 때 조사 Agent는 "합계를 보고할 수 없다"고 답했다(지어내지 않음).
+- 시연: 다른 창에서 `docker exec hwzbx-order-api python fault.py add error 0.8` → 40초 뒤 `deploy.sh` → 멈춤과 A2A 보고(약 25초) → `fault.py none`. Zabbix 장애가 생기지 않게 2분 안에 끈다. 끈 뒤 2분은 배포 전 확인이 멈춘다.
+
+## 멀티 에이전트: 지금 상태와 다음 단계 (기록, 2026-12-15)
+
+강의(3강 슬라이드 2-1·03, 2-2·01, 실습 06)의 멀티 에이전트 오케스트레이션과 비교한 기록이다.
+
+- 강의 내용: 오케스트레이터가 일을 나눠 맡긴다(에이전트 하나는 지시·도구가 많으면 정확도가 떨어짐 → 역할 분리, 병렬, 재사용). 방식 5가지: 순차형, 병렬형, 허브형, 계층형, 네트워크형. 실습 06은 Claude Code 세션끼리(master → Frontend) 일을 맡기는 실습. 실습 코드(`example/05~07`)에 멀티 에이전트 전용 예제는 없다.
+- 지금 구현: **순차형 두 칸**. 배포 Agent(규칙, `deploy.sh`) → A2A → 장애 조사 Agent(LLM, `ask.sh` + MCP). LLM 에이전트는 하나이고, 일을 나누고 결과를 모으는 총괄 Agent(오케스트레이터)는 설계서에만 있다.
+- 다음 단계(만들지 않음, 사용자 결정 대기): **허브형 총괄 Agent**
+
+```
+총괄 Agent (Claude haiku, MCP 도구 ask_agent(이름, 메시지) = 안에서 A2A 호출)
+   ├─▶ 장애 조사 Agent (있음, LLM): 무슨 장애, 피해
+   ├─▶ 보상 Agent (새로, 규칙): 누구에게 얼마, 등급, 승인 필요 여부. 지급하지 않음
+   └─▶ 배포 Agent (A2A 서버로, 규칙): 지금 배포해도 되는지. 배포하지 않음
+```
+
+  - 시연 예: `ask_lead.sh "방금 결제 경보가 떴어. 어떻게 해야 해?"` → Agent Card를 보고 차례로 물어 한 장 보고(장애 요약, 보상안과 승인 필요 여부, 배포 동결 권고).
+  - 안전선: 총괄과 하위 에이전트는 읽기·제안만. 지급(PIN 승인)과 배포 실행은 사람과 규칙.
+  - 비용·자원: 질문당 haiku 약 2번(총괄 1 + 조사 1), A2A 서버 2개 추가로 메모리 약 120MB(여유 약 900MB). 작업 2~3시간.
+- 외부 공개(계획, 결정 대기): `jsangho.cloud` 본 도메인은 Vercel이므로 하위 도메인(추천 `ops.jsangho.cloud`)을 hermes(43.128.156.165)로 연결. 공개 전 필수: Caddy 기본 인증, `/console`만 열고 `/orders`·`/admin/*`·`/metrics` 막기, 텐센트 방화벽 443 열기(HTTPS 자동 인증서). Zabbix와 A2A 서버는 공개하지 않는다.
+
 ## 시연 순서 (발표용, 저녁 피크 장애 173·174·177)
 
 1. PC에서 터널: `ssh -L 8090:127.0.0.1:8090 -L 8081:127.0.0.1:8081 hermes`
@@ -136,7 +187,7 @@ hermes 실행 결과 (2026-12-15):
 5. **174 결제 오류 차액 확인**: 겹친 고객 3명(강지우, 장채원, 김시우)이 "겹친 장애: 배차 지연 2,000원 받음", 보상액 1,000원(차액, 원래 3,000원)으로 바뀌었다. 총액 63,000원 → 57,000원
 6. **174 지급 (T1)**: 상담원 승인 없이 "규칙대로 21명에게 57,000원 지급" 한 번. 다시 눌러도 0명(중복 없음)
 7. 서버 Agent: `ssh hermes ~/hw_zabbix/agent/ask.sh "장애 174번 피해 고객은 몇 명이야?"` → 화면과 같은 21명
-8. 배포 Agent: `ssh hermes ~/hw_zabbix/server/deploy.sh` (조용하면 통과). 원하면 다른 창에서 `fault.py store`를 켠 채 실행해 멈추는 모습.
+8. 배포 Agent: `ssh hermes ~/hw_zabbix/server/deploy.sh` (조용하면 통과). 원하면 다른 창에서 `fault.py add error 0.8`을 켠 채 실행해 멈추는 모습과, 이어서 A2A로 장애 조사 Agent가 보고하는 모습(위 A2A 절). 끝나면 `fault.py none`.
    **장애를 내 보인 뒤에는 2분 기다리고 배포 점검을 한다.** 최근 2분 실패율이 남아 있으면 배포 전 확인에서 멈춘다(의도한 동작).
 9. 리허설 뒤 되돌리기: `docker exec hwzbx-order-api python reset_demo.py --yes` (지급·승인·멈춤·보류 기록만 `demo_backup/`으로 옮긴다)
 
@@ -155,6 +206,8 @@ hermes 실행 결과 (2026-12-15):
 - hermes 측정 (12:07, 주문 기록 약 8천 줄): 장애 목록 1.48초 → 0.08초, 장애 한 건 0.38초 → 0.005초. 25·89·91의 숫자는 저장 전과 같다.
 
 ## 알려진 한계
+
+- 지급은 장애 단위 일괄뿐이다(2026-12-15 결정). 고객을 골라 지급하면 대상을 나눠 T2 승인을 피할 수 있어서 뺐다. 예외 고객(따로 보상, 악용 의심, 탈퇴)은 다음 단계로 "고객별 보류"(사유 메모, 등급은 보류 전 전체 기준)를 둔다.
 
 - 트리거 URL 확인은 아래 항목 참고. 부하 생성기는 켜 둔다(실시간 결제 수와 Zabbix 그래프가 살아 있어야 시연이 자연스럽다).
 - 트리거 URL의 `{EVENT.ID}`가 장애 번호로 바뀌는지는 Zabbix 화면에서 직접 눌러 확인해야 한다(API로는 확인 못 함).

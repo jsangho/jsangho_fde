@@ -245,13 +245,15 @@ def get_fail_rate_history(start: str, end: str, cause: str = "payment") -> list[
 
 
 @mcp.tool()
-def check_deploy(since: str) -> dict:
-    """배포 판단: since(ISO 시각) 이후 새 장애, 지금 열린 장애, 사유별(결제·가게 접수·배차) 최대 실패율.
+def check_deploy(since: str, until: str = "") -> dict:
+    """배포 판단: since~until(ISO 시각, until을 비우면 지금) 사이 새 장애, 지금 열린 장애, 사유별(결제·가게 접수·배차) 최대 실패율.
 
     배포 전에는 since를 2분 전으로 주고 ok가 false면 배포를 멈춘다(장애나 장애 시험 중일 수 있다).
     배포 뒤에는 since를 배포 시작 시각으로 주고 ok가 false면 되돌리기를 권한다. reasons에 근거가 있다.
+    지난 배포를 조사할 때는 until을 그 감시가 끝난 시각으로 줘야 뒤에 생긴 장애가 섞이지 않는다.
     """
-    return deploy_check_impl(client(), int(C.parse(since).timestamp()))
+    return deploy_check_impl(client(), int(C.parse(since).timestamp()),
+                             int(C.parse(until).timestamp()) if until else None)
 
 
 @mcp.tool()

@@ -8,10 +8,18 @@ cd "$(dirname "$0")"
 G="docker exec hwzbx-order-api python deploy_guard.py"
 WATCH_SEC="${WATCH_SEC:-180}"
 ts() { TZ=Asia/Seoul date +%H:%M:%S; }
+# 판정이 나쁘면 장애 조사 Agent에게 A2A로 조사를 맡긴다(판정은 바꾸지 않는다). 조사 Agent가 없으면 건너뛴다.
+A2A_PY="$HOME/hw_zabbix/a2a/.venv/bin/python"
+investigate() {
+  [ "${A2A:-1}" = "0" ] && return
+  [ -x "$A2A_PY" ] || { echo "(A2A 조사 Agent 없음, 건너뜀)"; return; }
+  echo "$(ts) 5. 배포 Agent → 장애 조사 Agent (A2A): 왜 나빠졌는지 조사 요청"
+  "$A2A_PY" "$HOME/hw_zabbix/a2a/deploy_agent.py" "$(docker exec hwzbx-order-api tail -1 /data/deploys.jsonl)"
+}
 
 echo "$(ts) 1. 배포 전 확인 (Zabbix 열린 장애, 최근 2분 실패율, 장애 시험 중인지)"
 if ! $G precheck; then
-  echo "$(ts) 배포를 멈춘다. 위 이유가 풀린 뒤 다시 실행한다."; exit 1
+  echo "$(ts) 배포를 멈춘다. 위 이유가 풀린 뒤 다시 실행한다."; investigate; exit 1
 fi
 
 echo "$(ts) 2. Zabbix 유지보수 시작 (경보 알림만 멈추고 데이터는 계속 모은다)"
@@ -31,5 +39,6 @@ echo "$(ts) 4. 배포 뒤 감시 ${WATCH_SEC}초 (Zabbix 새 장애, 사유별 �
 $G watch "$START" "$WATCH_SEC"; RC=$?
 if [ $RC -eq 2 ]; then
   echo "$(ts) 되돌리려면: docker tag hwzbx-app:prev hwzbx-app:latest && docker compose up -d order-api loadgen"
+  investigate
 fi
 exit $RC

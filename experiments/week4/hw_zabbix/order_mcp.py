@@ -5,7 +5,9 @@ find_affected는 장애 시간대의 피해 주문(= 보상 대상 후보)을 �
 
 실행(stdio): python order_mcp.py
 """
+import json
 from datetime import timedelta
+from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
@@ -81,7 +83,25 @@ def find_affected_impl(start: str, end: str, before_min: float = 0, after_min: f
                 for oid, r in sorted(hits.items())]
     return {"window": {"start": C.iso(s), "end": C.iso(e)},
             "affected_orders": affected,
-            "affected_customers": sorted({a["customer_id"] for a in affected if a["customer_id"]})}
+            "affected_customers": sorted({a["customer_id"] for a in affected if a["customer_id"]}),
+            # 합계는 서버가 계산한다(LLM이 더하다 틀리는 일이 있었다, 2026-12-15 A2A 조사)
+            "summary": _summary(affected, cause)}
+
+
+def _summary(affected: list[dict], cause: str) -> dict:
+    """피해 주문 금액(손님이 낸 주문 값)과 보상액(쿠폰)을 따로 계산한다. 둘은 다른 돈이다."""
+    n = len({a["customer_id"] for a in affected if a["customer_id"]})
+    p = json.loads((Path(__file__).parent / "policy.json").read_text(encoding="utf-8"))
+    out = {"orders": len(affected), "customers": n,
+           "damaged_order_amount": sum(a["amount"] or 0 for a in affected),
+           "damaged_order_amount_note": "피해 주문 금액: 피해 주문들의 주문 값 합계(보상액 아님)"}
+    if cause in CAUSES:
+        unit = p.get("coupon", {}).get(cause, p["coupon_per_customer"])
+        out.update(reward_per_customer=unit, reward_amount=unit * n,
+                   reward_note="보상액: 고객당 쿠폰 × 고객 수. 겹친 장애 정책(차액 지급)을 적용하기 전 값, 확정 금액은 보상 화면")
+    else:
+        out["reward_note"] = "보상액은 사유(cause)를 정해야 계산된다(payment, store, dispatch)"
+    return out
 
 
 @mcp.tool()
