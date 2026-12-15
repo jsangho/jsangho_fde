@@ -328,6 +328,54 @@ def _public(request: Request) -> bool:
     return request.headers.get("x-afterbell-public") == "1"
 
 
+# 공개 주소 운영팀 로그인(/staff). Caddy가 forward_auth로 이 함수를 불러 비밀번호를 확인한다.
+# 비밀번호는 기록 폴더 staff_login.json에 해시로만 둔다(set_staff_login.py). 주소(IP)당 5번 틀리면 5분 잠금.
+_login_fails: dict = {}  # 주소 → (틀린 횟수, 잠금 끝 시각)
+_login_ok: dict = {}  # Authorization 머리글의 sha256 → 확인한 시각 (매 요청 PBKDF2를 피함, 10분)
+LOGIN_MAX, LOGIN_LOCK = 5, 300
+
+
+def _login_record():
+    try:
+        return json.loads((C.data_dir() / "staff_login.json").read_text())
+    except FileNotFoundError:
+        return None
+
+
+@router.get("/console/auth/staff")
+def staff_auth(request: Request):
+    from fastapi.responses import Response
+    ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "?")).split(",")[-1].strip()
+    ask = {"WWW-Authenticate": 'Basic realm="Afterbell staff", charset="UTF-8"'}
+    n, until = _login_fails.get(ip, (0, 0))
+    if until > time.time():
+        return Response(f"로그인을 {LOGIN_MAX}번 틀려 {LOGIN_LOCK // 60}분 동안 잠겼어요. 잠시 뒤에 다시 하세요.\n",
+                        status_code=429, media_type="text/plain; charset=utf-8",
+                        headers={"Retry-After": str(int(until - time.time()) + 1)})
+    header = request.headers.get("authorization", "")
+    if not header:
+        return Response("로그인이 필요해요.\n", status_code=401, headers=ask, media_type="text/plain; charset=utf-8")
+    key = hashlib.sha256(header.encode()).hexdigest()
+    if _login_ok.get(key, 0) > time.time() - 600:
+        return Response(status_code=200)
+    rec, ok = _login_record(), False
+    try:
+        kind, raw = header.split(" ", 1)
+        user, _, pw = __import__("base64").b64decode(raw).decode().partition(":")
+        ok = (kind.lower() == "basic" and rec is not None and hmac.compare_digest(user, rec["user"])
+              and hmac.compare_digest(pin_hash(pw, rec["salt"]), rec["hash"]))
+    except Exception:
+        ok = False
+    if ok:
+        _login_fails.pop(ip, None)
+        _login_ok[key] = time.time()
+        return Response(status_code=200)
+    n += 1
+    _login_fails[ip] = (0, time.time() + LOGIN_LOCK) if n >= LOGIN_MAX else (n, 0)
+    print(f"staff login fail ip={ip} count={n}", flush=True)
+    return Response("아이디나 비밀번호가 맞지 않아요.\n", status_code=401, headers=ask, media_type="text/plain; charset=utf-8")
+
+
 def no_public(request: Request) -> None:
     """공개 주소에서는 지급·발송 멈추기·보류를 하지 않는다(읽기 전용, Caddy에서도 막는다)."""
     if _public(request):
