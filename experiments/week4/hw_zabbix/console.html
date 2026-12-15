@@ -311,7 +311,7 @@ function render(d) {
     ${n > 8 ? `<button class="ghost small" id="more" style="align-self:flex-start">${showAll ? "8명만 보기" : `${n - 8}명 더 보기`}</button>` : ""}
   </section>` : ""}`;
   $("#side").innerHTML = d.qualifies && n ? `<section class="card"><h2>고객이 받을 알림</h2>
-    <div class="phone"><div class="top"><span>배달앱 알림</span><span>${d.remaining ? "미리보기" : "발송함"}</span></div>
+    <div class="phone"><div class="top"><span>배달앱 알림</span><span>${d.customers.some(c => c.status === "발송됨") ? (d.customers.some(c => c.status === "발송 대기") ? "일부 발송함" : "발송함") : d.customers.some(c => c.status === "발송 대기") ? "발송 대기" : "미리보기"}</span></div>
     <b>${esc(d.notice.title)}</b><p>${esc(d.notice.text)}</p></div>
     <span class="muted" style="font-size:12px">사유별 문구 템플릿 · 승인하면 이대로 발송돼요</span></section>
     ${d.holds.length || d.approvals.length ? `<section class="card"><h2>처리 기록</h2>
