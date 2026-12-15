@@ -2,6 +2,24 @@
 
 <!-- 최신 항목을 맨 위에 추가한다. 형식: 날짜 · 한 일 · 결정 · 다음 할 일 -->
 
+## 2026-12-15 (3강·4강 실습 다시 하기)
+- 한 일: 3강 실습 02·03·04·05·07·08, 4강 예제 08(오케스트레이션 5패턴)·09(CI 로컬 테스트)를 로컬에서 실행. `experiments/week3/labs/`, `experiments/week4/lab_orchestration/`, `experiments/week4/lab_cicd/`. 결과는 각 README와 `experiments/LECTURE_CHECKLIST.md`.
+- 결정: OpenRouter 키 만료 → LLM은 Claude haiku(`week3/labs/_llm.py`), 임베딩은 로컬 모델, Qdrant는 메모리 모드(사용자 승인 "그럼해줘"). haiku 호출은 약 95번(처음 알린 50번보다 많음: 실습 08 재실행, 출력 상한 1024로 잘린 03·04·05 재실행, 원인 확인 2번).
+- 발견: 기본 BM25(Qdrant/bm25)가 한국어 검색어에서 0건 → Kiwi 형태소로 보완. 출력 상한이 낮으면 평가 반복 루프가 잘린 답에 0점을 줘 망가짐. 포트 8000은 이 PC에서 연결 안 됨.
+- 추가: 4강 예제 10(평가) haiku 78번 실행. 18/18, LLM 채점 4.61, 개선안(짧은 프롬프트·effort low·병렬) 비용 -60%·시간 -81%. 모델은 haiku 하나라 "작은 모델" 대신 effort low.
+- 다음 할 일: 3강 01(파인튜닝)은 Colab, 06은 따로 결정.
+
+## 2026-12-15 (4강 실습 01: Agora)
+- 한 일: 사용자가 Agora에 Google 로그인, @afterbell Agent 생성·키 발급, hermes `~/agora-listener/`(강의 claude-listener, haiku, Agora 도구만, 폭주 방지 6가지: 분당 4·주인 확인 6턴·최대 20턴)에 키를 넣어 실행. 이 프로젝트 `.mcp.json`에 Agora MCP 추가 후 /mcp 연결. 프로젝트 13개 탐색 → Afterbell 프로젝트 등록(p_mxobvtvc9d4053), @youngrock(shop-cs-agent)에게 "CS Agent가 주문 번호로 장애 피해·보상 상태를 A2A로 묻는" 연동 제안 보냄.
+- 결정: 올리기 전 사용자 확인. 후보 @lwy(전당포, 돈 승인 흐름), @bongnam(알림 피로)은 다음.
+- 다음 할 일: @youngrock 답장 확인. 발표 뒤 리스너 끄기 `kill $(cat ~/agora-listener/listener.pid)`.
+
+## 2026-12-15 (Afterbell 주소 연결)
+- 한 일: 사용자 요청으로 공개 주소를 먼저 연결. 보상 화면에 공개 읽기 전용 모드(Caddy가 X-Afterbell-Public: 1을 붙이면 지급·발송 멈춤·보류 403, 상담원 명단 숨김, 화면에 "공개 데모 · 읽기 전용"과 지급 대신 안내 문장). hermes Caddy에 afterbell.jsangho.cloud 사이트 추가(GET/HEAD만, /console과 조회 API만, / → /console, 나머지 404). 기존 :80 fde-web 그대로. Caddyfile 백업 남김. 테스트 통과.
+- 결정: 총괄 Agent는 발표 뒤. 공개는 우선 hermes에서 읽기 전용(로그인 없음, 가짜 데이터), 나중에 기존 인프라 이전과 gateway JWT. DNS는 Cloudflare.
+- 결과: 사용자가 Cloudflare A 레코드(DNS only) 추가 → Caddy 재적재 뒤 Let's Encrypt 인증서 발급. 바깥 확인: /console·조회 API 200, /orders·/metrics·/health·/docs·/admin 404, 지급 POST 403(머리글 위조해도 403), 상담원 명단 숨김, fde-web 200 유지. `redir /console 302`가 경로 조건으로 읽혀 / 가 빈 200이던 것을 `redir * /console 302`로 고침.
+- 다음 할 일: 발표 뒤 기존 인프라 이전과 gateway JWT 검토.
+
 ## 2026-12-15 (4강 숙제: 금액 구분, 멀티 에이전트 기록)
 - 한 일: 조사 보고의 144,000원은 보상액이 아니라 피해 주문 금액임을 확인. `find_affected` summary가 피해 주문 금액(damaged_order_amount)과 보상액(reward_amount = 고객당 쿠폰 × 고객 수, 겹침 차액 전)을 따로 서버에서 계산하고, 조사 Agent는 둘을 이름 붙여 옮김(hermes 재실행: 144,000원 / 15,000원). README 발표 뒤 할 일에 A2A 서버 끄기 추가. 멀티 에이전트(강의 내용, 지금은 순차형 두 칸, 허브형 총괄 Agent 계획)와 외부 공개 계획을 README에 기록.
 - 결정: 총괄 Agent 구현과 외부 공개(`ops.jsangho.cloud` 추천)는 사용자 결정 대기. 공개 시 Caddy 기본 인증, /console만 공개, 443 개방이 전제.

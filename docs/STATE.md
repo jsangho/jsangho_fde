@@ -6,13 +6,13 @@
 - [강의] 저녁 피크 시나리오(12:35~12:55): 배차 지연 173(9분 50초, 57명), 결제 오류 174(4분 10초, 21명, 173과 겹침 3명), 가게 접수 오류 177(4곳, 46명). 겹침 정책 max_per_customer(policy.json). 25·87·89·91은 목록에서만 숨김. 지급 안 함.
 - [강의] A2A 추가(3강 실습 07 구조): deploy.sh가 멈춤·되돌리기 판정이면 A2A로 장애 조사 Agent(hermes 127.0.0.1:9002, ask.sh)에 조사 요청. 실제 2건 보고 정확. `a2a/`, `test_a2a.py`.
 - [프로젝트] 백엔드는 `apps/event_desk/` + `core/`. 테스트 34개 파일 통과. 채점 기준 세트 v9 0.960~0.968, 검증 세트 v9 0.977, 채택 버전 미정.
+- [강의] 실습 다시 하기(12-15): 3강 02·03·04·05·07·08, 4강 Agora(@afterbell, 리스너), 예제 08·09·10 완료. OpenRouter 키 만료라 haiku·로컬 임베딩으로 대체. 체크리스트 `experiments/LECTURE_CHECKLIST.md`.
 - [과제] Few-NERD 종료(test exact F1 0.621). HelpSteer2 명세 대기, 과제 API 키 없음.
 
 ## 다음 할 일
 1. [강의] 3강 설계서(챗 문서) 제출, 발표 준비. 시연: 콘솔 `ssh -L 8090:127.0.0.1:8090 hermes` → localhost:8090/console (장애 173·174·177, 상담원 PIN은 서버 /data/pin_김상담), Agent `~/hw_zabbix/agent/ask.sh "질문"`, 장애 `fault.py`.
-6. [강의] 발표 뒤로 미룸(2026-12-15 결정): 총괄 Agent는 만들지 않고 README 다음 단계 계획으로 둠. 외부 공개는 발표 뒤 결정, 할 때 ① 강의 서버(hermes) 말고 기존 인프라(Cloudflare Tunnel 쪽)로 옮김 ② 로그인은 gateway.jsangho.cloud JWT ③ 공개용은 지급 버튼 없는 읽기 전용. 하위 도메인은 시스템 이름(Afterbell)에 맞춤. 발표 뒤 hermes `claude auth logout`, A2A 서버 끄기 `kill $(cat ~/hw_zabbix/a2a/server.pid)`.
-2. [강의] 장애 시간대 역산(`zabbix.get_outage_window`, 실패율 > 0 연속 구간)으로 이벤트 25 = 53건·38명 확인. 설계서에는 챗이 반영함.
-3. [강의] 숙제 고민 항목(개발·배포·총괄 Agent 협업)은 설계서 4강 절로 정리돼 있음. 제출 전 확인.
+2. [강의] 실습은 3강 01(Colab)·06(결정 필요)만 남음. @youngrock A2A 답장 확인. 발표 뒤 리스너 끄기 `kill $(cat ~/agora-listener/listener.pid)`.
+3. [강의] afterbell.jsangho.cloud 읽기 전용 공개 중(Caddy). 총괄 Agent·인프라 이전·gateway JWT는 발표 뒤. 발표 뒤 hermes `claude auth logout`, A2A 서버 끄기. 숙제 고민 항목은 설계서 4강 절, 제출 전 확인.
 4. [프로젝트] 브라우저로 화면 점검(운영 `/event/`, 손님 `/my`, 승인, 평가표). 사용자 확인 필요.
 5. [프로젝트] 채점 기준 세트 남은 오류(sc-012, sc-051) 정리, 채택 버전 정하기. 요청 기록·legacy-html 정리 여부 결정.
 

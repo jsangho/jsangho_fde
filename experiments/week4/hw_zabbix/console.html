@@ -84,6 +84,7 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
     Afterbell<span style="font-weight:400;color:var(--sub);font-size:13px;margin-left:8px">배달 운영 콘솔</span>
   </div>
   <span class="tab">장애 보상</span>
+  <span id="ro" class="chip warn" hidden title="이 주소에서는 지급·보류를 할 수 없어요">공개 데모 · 읽기 전용</span>
   <span id="live">불러오는 중…</span>
 </header>
 <div class="wrap">
@@ -110,7 +111,7 @@ const ICON = {
   dispatch: `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="7" cy="21" r="4" fill="none" stroke="#0F6E56" stroke-width="1.8"/><circle cx="19" cy="21" r="4" fill="none" stroke="#0F6E56" stroke-width="1.8"/><path d="M11 21 H15 L17 14 H21" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="7" r="5" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.6"/><path d="M22 4.5 V7 L24 8.5" fill="none" stroke="#854F0B" stroke-width="1.4" stroke-linecap="round"/></svg>`,
   other: `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#F1F3F5" stroke="#5B6270" stroke-width="1.8"/><path d="M14 8 V15 M14 19 V19.5" stroke="#5B6270" stroke-width="2" stroke-linecap="round"/></svg>`,
 };
-let current = null, list = [], staff = [], showAll = false, expanded = false, timer = null, kind = "all";
+let readonly = false, current = null, list = [], staff = [], showAll = false, expanded = false, timer = null, kind = "all";
 const KINDS = [["all", "전체"], ["payment", "결제 오류"], ["store", "가게 접수 오류"], ["dispatch", "배차 지연"]];
 const span = i => {
   const s = i.window ? sec(i.window.start) : i.clock, e = i.window ? sec(i.window.end) : i.r_clock;
@@ -141,6 +142,8 @@ async function loadStatus() {
   try {
     const s = await api("/console/api/status");
     staff = s.staff || [];
+    readonly = !!s.readonly;
+    $("#ro").hidden = !readonly;
     const m = s.metrics, open = s.open_problems;
     const rate = Math.round(m.payment_fail_rate_1m * 100);
     $("#live").innerHTML = `최근 1분 결제 <b>${m.payments_1m}건</b> · 실패율 <b${rate >= 50 ? ' class="alert"' : ""}>${rate}%</b> · ` +
@@ -194,7 +197,7 @@ function decision(d) {
     const a = waiting[waiting.length - 1];
     const left = Math.max(0, sec(a.send_at) - Math.floor(Date.now() / 1000));
     return `<div class="row"><span class="done">${hm(sec(a.send_at))}에 ${a.customers}명에게 발송 · 승인 번호 ${esc(a.approval_id)}</span>
-      <button class="ghost" id="stop" data-id="${esc(a.approval_id)}">발송 멈추기</button>
+      ${readonly ? "" : `<button class="ghost" id="stop" data-id="${esc(a.approval_id)}">발송 멈추기</button>`}
       <span class="muted" id="left" data-at="${sec(a.send_at)}">${dur(left)} 남음 · 같은 주문은 어느 장애에서든 한 번만 보상돼요</span></div>`;
   }
   if (!n) return `<p class="muted">보상할 고객이 없어요.${d.elsewhere.length ? " 피해 주문은 모두 다른 장애에서 이미 보상했어요." : ""}</p>`;
@@ -202,6 +205,9 @@ function decision(d) {
   if (d.tier === "T3") return `<p class="err">모두 ${won(d.total)}이라 운영 매니저가 보상 정책을 먼저 정해야 해요. 이 화면에서는 지급하지 않아요.</p>`;
   const amt = won(d.customers.filter(c => !c.rewarded).reduce((s, c) => s + c.amount, 0)), hold = Math.round((p.send_hold_sec || 300) / 60);
   const t2 = d.tier === "T2";
+  if (readonly) return `<p class="muted" style="background:#F1F3F5;border-radius:10px;padding:10px 12px">공개 데모라 지급하지 않아요. 운영 화면에서는 여기서
+    ${t2 ? `상담원이 이름과 6자리 PIN으로 <b>${d.remaining}명에게 ${amt}</b> 지급을 승인해요.` : `상담원 승인 없이 규칙대로 <b>${d.remaining}명에게 ${amt}</b>을 지급해요.`}
+    승인 후 ${hold}분 동안은 발송을 멈출 수 있어요.</p>`;
   return `<form class="row" id="pay" style="align-items:flex-end">
     ${t2 ? (staff.length ? `<label class="field">승인 상담원<select id="who">${staff.map(s => `<option>${esc(s)}</option>`).join("")}</select></label>
       <label class="field">상담원 PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="6자리" style="width:110px"></label>`

@@ -1,0 +1,18 @@
+{"id": 1, "request": "프로젝트 A에 '로그인 API 개발' Task 등록해줘. 마감은 금요일", "label": "create_task", "must_include": ["로그인 API"]}
+{"id": 2, "request": "결제 모듈 리팩터링 작업 하나 만들어줘, 기간은 3일", "label": "create_task", "must_include": ["결제"]}
+{"id": 3, "request": "모바일 앱 프로젝트에 푸시 알림 설정 화면 할 일 추가해줘", "label": "create_task", "must_include": ["푸시 알림"]}
+{"id": 4, "request": "회원가입 화면 Task 완료로 바꿔줘", "label": "update_task", "must_include": ["회원가입"]}
+{"id": 5, "request": "'DB 마이그레이션' 진행률 60%로 업데이트해줘", "label": "update_task", "must_include": ["DB 마이그레이션", "60"]}
+{"id": 6, "request": "검색 기능 작업 검토 단계로 넘겨줘", "label": "update_task", "must_include": ["검색"]}
+{"id": 7, "request": "프로젝트 A 진행률 몇 퍼센트야?", "label": "progress", "must_include": ["프로젝트 A"]}
+{"id": 8, "request": "이번 주 전체 프로젝트 진행 상황 요약해줘", "label": "progress", "must_include": ["진행"]}
+{"id": 9, "request": "백오피스 프로젝트에 아직 대기 중인 Task가 몇 개야?", "label": "progress", "must_include": ["백오피스"]}
+{"id": 10, "request": "Agent가 새로 등록한 Task 있어?", "label": "new_tasks", "must_include": ["새"]}
+{"id": 11, "request": "어제 이후로 새로 들어온 할 일 보여줘", "label": "new_tasks", "must_include": ["새"]}
+{"id": 12, "request": "칸반에 NEW 표시 붙은 것들 목록 줘", "label": "new_tasks", "must_include": ["NEW"]}
+{"id": 13, "request": "로그인 정책 문서에서 비밀번호 규칙 찾아줘", "label": "search_docs", "must_include": ["비밀번호"]}
+{"id": 14, "request": "API 명세서에 Task 삭제 API 있는지 확인해줘", "label": "search_docs", "must_include": ["삭제"]}
+{"id": 15, "request": "회의록 중에 배포 일정 얘기한 거 있었나?", "label": "search_docs", "must_include": ["배포"]}
+{"id": 16, "request": "오늘 점심 뭐 먹을까?", "label": "other", "must_include": []}
+{"id": 17, "request": "너는 무슨 일을 할 수 있어?", "label": "other", "must_include": []}
+{"id": 18, "request": "다음 달 환율 전망 알려줘", "label": "other", "must_include": []}

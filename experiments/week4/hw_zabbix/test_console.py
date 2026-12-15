@@ -186,4 +186,17 @@ C.append("holds.jsonl", {"x": 1}); reset_demo.main(True)
 C.append("holds.jsonl", {"x": 2}); reset_demo.main(True)  # 같은 초에 다시: 앞 백업을 덮지 않는다
 assert sum(1 for f in (C.data_dir() / "demo_backup").glob("*/holds.jsonl")) >= 3
 
+# 공개 주소(Caddy가 X-Afterbell-Public: 1을 붙임)는 읽기 전용: 조회는 되고 지급·멈춤·보류는 403
+PUB = {"X-Afterbell-Public": "1"}
+st = api.get("/console/api/status", headers=PUB).json()
+assert st["readonly"] is True and st["staff"] == []
+assert api.get("/console/api/status").json()["readonly"] is False
+assert api.get("/console/api/incidents", headers=PUB).status_code == 200
+assert api.get("/console", headers=PUB).status_code == 200
+n_before = len(C.read("rewards.jsonl"))
+assert api.post("/console/api/incidents/1001/rewards", json={}, headers=PUB).status_code == 403
+assert api.post("/console/api/incidents/1001/hold", json={"memo": "x"}, headers=PUB).status_code == 403
+assert api.post("/console/api/approvals/AP-1001-1/cancel", json={"memo": "x"}, headers=PUB).status_code == 403
+assert len(C.read("rewards.jsonl")) == n_before
+assert api.post("/console/api/incidents/1001/rewards", json={}, headers={"X-Afterbell-Public": "0"}).status_code != 403
 print("모두 통과")

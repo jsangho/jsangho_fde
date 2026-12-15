@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+# 테스트 · TestClient 가 사용 (최신 starlette 는 httpx 대신 httpx2 권장)
+pytest
+httpx2

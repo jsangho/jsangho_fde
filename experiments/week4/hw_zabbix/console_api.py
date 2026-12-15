@@ -18,7 +18,7 @@ from collections import defaultdict
 from datetime import timedelta
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
@@ -299,21 +299,36 @@ def plan(eventid: str) -> dict:
     return out
 
 
+def _public(request: Request) -> bool:
+    """공개 주소(afterbell.jsangho.cloud)로 들어온 요청인지. Caddy가 이 머리글을 덮어써서 붙인다.
+
+    서버 안(127.0.0.1:8090, SSH 터널)으로 들어오면 머리글이 없어 운영 화면 그대로다.
+    """
+    return request.headers.get("x-afterbell-public") == "1"
+
+
+def no_public(request: Request) -> None:
+    """공개 주소에서는 지급·발송 멈추기·보류를 하지 않는다(읽기 전용, Caddy에서도 막는다)."""
+    if _public(request):
+        raise HTTPException(403, "공개 데모는 읽기 전용이에요. 지급·보류는 운영 화면에서만 할 수 있어요.")
+
+
 @router.get("/console")
 def page():
     return FileResponse(HERE / "console.html", media_type="text/html; charset=utf-8")
 
 
 @router.get("/console/api/status")
-def status():
+def status(request: Request):
     from order_api import metrics
     try:
         problems = zabbix_mcp.list_problems_impl(zc(), 0)
         zbx = "ok"
     except Exception as e:  # Zabbix가 꺼져 있어도 화면은 열린다
         problems, zbx = [], f"Zabbix에 연결하지 못했습니다: {e}"
+    public = _public(request)
     return {"metrics": metrics(), "open_problems": problems, "zabbix": zbx, "now": int(time.time()),
-            "staff": [s["name"] for s in _staff()]}
+            "staff": [] if public else [s["name"] for s in _staff()], "readonly": public}
 
 
 @router.get("/console/api/incidents")
@@ -353,7 +368,7 @@ class Approve(BaseModel):
     pin: str = ""
 
 
-@router.post("/console/api/incidents/{eventid}/rewards")
+@router.post("/console/api/incidents/{eventid}/rewards", dependencies=[Depends(no_public)])
 def issue(eventid: str, body: Approve):
     with _issue_lock:
         return _issue(eventid, body)
@@ -396,7 +411,7 @@ class Hold(BaseModel):
     memo: str = ""
 
 
-@router.post("/console/api/approvals/{approval_id}/cancel")
+@router.post("/console/api/approvals/{approval_id}/cancel", dependencies=[Depends(no_public)])
 def cancel(approval_id: str, body: Hold):
     """발송 대기 중인 승인을 멈춘다. 이미 발송된 것은 멈출 수 없다."""
     with _issue_lock:
@@ -411,7 +426,7 @@ def cancel(approval_id: str, body: Hold):
         return {"approval_id": approval_id, "state": "멈춤"}
 
 
-@router.post("/console/api/incidents/{eventid}/hold")
+@router.post("/console/api/incidents/{eventid}/hold", dependencies=[Depends(no_public)])
 def hold(eventid: str, body: Hold):
     """보류: 지급하지 않고 메모만 남긴다."""
     if not body.memo.strip():

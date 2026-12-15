@@ -179,7 +179,7 @@ Zabbix MCP (check_deploy, get_fail_rate_history ...) · 주문 MCP (find_affecte
   - 안전선: 총괄과 하위 에이전트는 읽기·제안만. 지급(PIN 승인)과 배포 실행은 사람과 규칙.
   - 비용·자원: 질문당 haiku 약 2번(총괄 1 + 조사 1), A2A 서버 2개 추가로 메모리 약 120MB(여유 약 900MB). 작업 2~3시간.
 - 결정(2026-12-15): 총괄 Agent와 외부 공개는 **발표 뒤로 미룬다.** 숙제의 총괄 Agent는 "설계 고민"이라 설계서와 위 계획으로 답하고, 발표 날 검증된 흐름을 흔들지 않는다. 만들 때도 처음에는 읽기와 제안만 한다.
-- 외부 공개(발표 뒤): ① 강의 서버(hermes)가 아니라 기존 인프라(Cloudflare Tunnel 쪽)로 옮긴다 ② 로그인은 새로 만들지 않고 `gateway.jsangho.cloud`의 JWT를 콘솔 앞에 붙인다 ③ 공개용은 지급 버튼 없이 읽기 전용(또는 모의 지급)으로 한다. 하위 도메인은 시스템 이름에 맞춘다(`afterbell.jsangho.cloud`). Zabbix와 A2A 서버는 공개하지 않는다.
+- 외부 공개(2026-12-15 연결): `afterbell.jsangho.cloud` → hermes Caddy, **읽기 전용**. Caddy가 GET/HEAD만 받고 `/console`과 조회 API만 넘기며 `X-Afterbell-Public: 1`을 붙인다. 서버도 이 머리글이 있으면 지급·발송 멈춤·보류를 403으로 막고 상담원 명단을 숨긴다(`console_api.no_public`). SSH 터널(127.0.0.1:8090)은 운영 화면 그대로. 나중에 할 일: 기존 인프라(Cloudflare Tunnel 쪽)로 이전, `gateway.jsangho.cloud` JWT 로그인. Zabbix와 A2A 서버는 공개하지 않는다.
 
 ## 시연 순서 (발표용, 저녁 피크 장애 173·174·177)
 
