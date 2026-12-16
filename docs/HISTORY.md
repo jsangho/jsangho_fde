@@ -2,6 +2,12 @@
 
 <!-- 최신 항목을 맨 위에 추가한다. 형식: 날짜 · 한 일 · 결정 · 다음 할 일 -->
 
+## 2026-12-16 (3강 실습 01 파인튜닝 완료)
+- 한 일: 12-15 학습이 19/300 step에서 세션 종료로 꺼져(오류 없음) setsid로 분리해 다시 실행. 300 step 완료(2177초, 최대 GPU 4.31 GiB). loss 처음 20 step 평균 2.105 → 마지막 20 step 1.770. 그래프 단계는 matplotlib이 없어 실패해 설치 후 `plot_loss.py`로 따로 그림. 결과 정리 `experiments/week3/labs/lab01_finetune/RESULT.md`.
+- 결과: 자기소개가 베트남어→한국어, 덧붙이던 영어 설명이 사라짐. 김치찌개 답에 단어 반복이 생김(탐욕 디코딩 + 짧은 학습). 번역·피보나치는 같음.
+- 결정: 어댑터 `model/`, `outputs/`, `unsloth_compiled_cache/`는 git에 안 넣음. API 호출 없음.
+- 다음 할 일: 발표 준비(reset_demo).
+
 ## 2026-12-15 (master 배포)
 - 한 일: 사용자 요청("배포도 해줘")으로 PR #4(rag-chatbot → master)를 만들고 머지. Deploy 워크플로 성공(health ok, commit 92bbbdc). deploy/ 앱은 안 바뀌어 커밋 표시만 바뀜. Afterbell(hermes)은 영향 없음, 시연 데이터 처음 상태.
 
