@@ -35,6 +35,9 @@ class _Sync(httpx.BaseTransport):
 
 zabbix_mcp._client = zabbix_mcp.ZabbixClient(url="http://z/api_jsonrpc.php", token="t", transport=_Sync(fz))
 api = TestClient(order_api.app, raise_server_exceptions=False)
+# 아래 차액 검사는 max_per_customer 기준이다. policy.json 기본값과 상관없이 고정한다.
+_file_policy = console_api.policy
+console_api.policy = lambda: {**_file_policy(), "overlap_policy": "max_per_customer"}
 
 
 def order(cid, store="S-01"):
