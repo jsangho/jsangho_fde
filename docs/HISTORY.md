@@ -2,6 +2,31 @@
 
 <!-- 최신 항목을 맨 위에 추가한다. 형식: 날짜 · 한 일 · 결정 · 다음 할 일 -->
 
+## 2026-12-16 (겹침 정책 per_incident, 발표 자료 수정본)
+- 한 일: 겹침 정책을 장애마다 따로(per_incident)로 바꿈(policy.json, hermes 반영·백업 ~/hw_zabbix/policy.json.bak-20261216, 컨테이너 재시작 없음). 174는 겹친 3명도 3,000원씩, 173·177 그대로, 지급 0. test_overlap.py는 차액 검사를 위해 max_per_customer로 고정. README 정책 표 갱신. 발표 자료 8·12·13쪽(겹침, 실제 서버 흐름, 느낀 점·다음 단계)과 대본 반영. 원본을 두고 디자인 수정본(6쪽 등급 차트, 12쪽 흐름선, 색 정리, 보는 화면에서 단어 중간 끊김 없게 줄바꿈 고정)을 따로 만듦.
+- 결정: 다른 피해는 각각 보상, 같은 주문은 한 번만(사용자). 발표는 수정본으로. test_console.py 144줄 실패는 정책 변경 전부터 있던 것, 발표 뒤 확인.
+- 다음 할 일: 발표. 발표 뒤 정리(claude 로그아웃, A2A·리스너 끄기, /staff 닫기).
+
+## 2026-12-16 (범용 Zabbix MCP 비교, 발표 자료 06번)
+- 한 일: PC에서만 mpeirone/zabbix-mcp-server(0722f48ef6c3, 도구 3개)와 mhajder/zabbix-mcp(0.10.0, 읽기 전용 24개)를 uvx로 띄워 SSH 터널로 hermes Zabbix에 붙이고, Afterbell MCP와 같은 질문 3개를 haiku로 2회씩(18번) 물었다. 비교용 읽기 전용 사용자·토큰은 끝난 뒤 삭제하고 거부되는 것까지 확인. 결과는 hw_zabbix README "MCP 비교", 원본 mcp_compare/results/. 발표 자료 06번 슬라이드로 넣었다가 뺐다(아래 결정).
+- 결과: 열린 장애는 셋 다 맞음. 173 실제 시간대는 범용도 비슷하게 찾았지만 실행마다 10초~1분 달랐다(끝 1분 빠진 답 1번). 보상 대상 고객 수는 범용 둘 다 답 못 함(정직하게), Afterbell 57명. 업무 질문 호출 범용 4~10번 vs Afterbell 2~3번.
+- 결정: 발표에서는 쓰지 않는다(사용자). 2회씩이라 빈도를 말할 수 없고, 고객 수는 실험 없이도 아는 범위 차이, 시간대 정답(12:35:10)도 우리 정의라 설득력이 약하다. 슬라이드 파일(mcp.html)은 순서에서만 빼 둠. README 결과는 참고 기록으로 남긴다.
+- 다음 할 일: 발표.
+
+## 2026-12-16 (발표 전 점검, 4강 발표 자료)
+- 한 일: hermes 읽기 점검(컨테이너·Zabbix·A2A·리스너·공개 주소 정상, 173·174·177 지급 0). 리허설 서버 쪽: ask.sh 174 → 21명(10초), 결제 오류 80% 약 50초 + deploy.sh → 배포 전 확인에서 멈춤, A2A 조사 보고 정확, 스위치 끈 뒤 새 장애 없음. 4강 숙제 발표 자료 12장(Slides 아티팩트 https://claude.ai/artifact/8JQjQVXMh1NW3kmg7BW5UR). 체크리스트에서 발표·제출 항목 삭제(사용자 지시), 실습 01 완료 반영.
+- 결정: 발표가 오늘 15:00이라 고민 1·3 구현은 발표 뒤로(구현 예상 8~10시간). 발표 자료는 4강 숙제만(사용자 선택).
+- 다음 할 일: 발표 뒤 고민 1·3 구현 여부 결정, 발표 뒤 정리(claude logout, A2A·리스너 끄기, /staff 닫기, reset_demo).
+
+## 2026-12-16 (3강 실습 01 파인튜닝 완료)
+- 한 일: 12-15 학습이 19/300 step에서 세션 종료로 꺼져(오류 없음) setsid로 분리해 다시 실행. 300 step 완료(2177초, 최대 GPU 4.31 GiB). loss 처음 20 step 평균 2.105 → 마지막 20 step 1.770. 그래프 단계는 matplotlib이 없어 실패해 설치 후 `plot_loss.py`로 따로 그림. 결과 정리 `experiments/week3/labs/lab01_finetune/RESULT.md`.
+- 결과: 자기소개가 베트남어→한국어, 덧붙이던 영어 설명이 사라짐. 김치찌개 답에 단어 반복이 생김(탐욕 디코딩 + 짧은 학습). 번역·피보나치는 같음.
+- 결정: 어댑터 `model/`, `outputs/`, `unsloth_compiled_cache/`는 git에 안 넣음. API 호출 없음.
+- 다음 할 일: 발표 준비(reset_demo).
+
+## 2026-12-15 (master 배포)
+- 한 일: 사용자 요청("배포도 해줘")으로 PR #4(rag-chatbot → master)를 만들고 머지. Deploy 워크플로 성공(health ok, commit 92bbbdc). deploy/ 앱은 안 바뀌어 커밋 표시만 바뀜. Afterbell(hermes)은 영향 없음, 시연 데이터 처음 상태.
+
 ## 2026-12-15 (3강 실습 06 로컬, 실습 01 로컬 GPU 시작)
 - 한 일: 실습 06 프로젝트 관리 시스템을 Docker 없이 로컬 실행(`experiments/week3/labs/lab06_pm/`): backend smoke 82/82, MCP tool 11개, 서비스 안 에이전트 haiku(제안→사람 승인), PC Agent MCP만 4/4, 화면 캡처. 실습 01 파인튜닝을 이 PC GPU(RTX 3050 6GB)로 시작(`lab01_finetune/finetune.py`, unsloth 별도 venv, torch cu126·torchvision 0.29.1로 맞춤). haiku 약 20회.
 - 결정: 사용자 지시로 여기까지 커밋·푸시. 실습 01 학습은 백그라운드에서 계속(결과 run.log·before_after.md·loss.png는 아직 커밋 안 함). 4강 실습 02(머지·배포 맡기기)는 하지 않음.

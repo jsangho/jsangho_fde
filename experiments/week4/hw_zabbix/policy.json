@@ -23,6 +23,6 @@
     "store": "주문이 가게에 전달되지 않아 죄송해요",
     "dispatch": "배달이 늦어 죄송해요"
   },
-  "overlap_policy": "max_per_customer",
-  "_overlap_설명": "실제 시간대가 겹친 장애에서 같은 고객이 피해를 보면: max_per_customer = 고객당 가장 큰 쿠폰 하나(받은 겹친 쿠폰만큼 빼고 차액), per_incident = 장애마다 따로. 고객사가 정할 정책."
+  "overlap_policy": "per_incident",
+  "_overlap_설명": "실제 시간대가 겹친 장애에서 같은 고객이 피해를 보면: per_incident(기본) = 장애마다 따로, max_per_customer = 고객당 가장 큰 쿠폰 하나(받은 겹친 쿠폰만큼 빼고 차액). 같은 주문은 어느 장애에서든 한 번만 보상한다. 고객사가 정할 정책."
 }
