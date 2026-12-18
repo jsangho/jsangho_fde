@@ -16,8 +16,11 @@ stores는 가게 접수 오류가 난 가게 목록, add=true면 켜진 다른 �
 """
 import hashlib
 import itertools
+import json
 import os
 import random
+import re
+import threading
 import time
 from collections import deque
 
@@ -36,7 +39,30 @@ _recent = deque()  # (시각, 성공 여부, 응답 초) 최근 결제
 _store = deque()   # (시각, 접수 성공 여부) 가게 접수
 _dispatch = deque()  # (시각, 배차 성공 여부)
 MODES = ("none", "error", "slow", "store", "dispatch")
-_seq = itertools.count(int(time.time()) % 100000)
+_ID = re.compile(rb'"(?:order|payment)_id": "[OP]-(\d+)"')
+
+
+def _start_seq() -> int:
+    """다음 주문·결제 번호. 기록(주문·결제)과 정리해 옮긴 기록(id_floor)의 가장 큰 번호 다음부터.
+
+    예전에는 time.time() % 100000에서 시작해 약 28시간마다 번호가 돌아, 다시 시작하면 다른 날 주문과 번호가 겹쳤다
+    (12-18 실제 기록에서 444개). 같은 주문은 한 번만 보상하므로 번호가 겹치면 새 주문이 보상에서 빠질 수 있다.
+    """
+    d, hi = C.data_dir(), 0
+    floor = d / "id_floor"
+    if floor.exists():
+        hi = int(floor.read_text().strip() or 0)
+    for name in ("orders.jsonl", "payments.jsonl"):
+        f = d / name
+        if f.exists():
+            with open(f, "rb") as fh:
+                for line in fh:
+                    for m in _ID.finditer(line):
+                        hi = max(hi, int(m.group(1)))
+    return hi + 1 if hi else int(time.time()) % 100000
+
+
+_seq = itertools.count(_start_seq())
 ADMIN_TOKEN = os.environ.get("ORDER_ADMIN_TOKEN", "")  # 비어 있으면 검사하지 않음(로컬)
 
 
@@ -70,12 +96,53 @@ def _next_id(prefix: str) -> str:
     return f"{prefix}-{next(_seq)}"
 
 
-def _orders() -> dict:
-    """주문별 최신 상태. orders.jsonl은 상태가 바뀔 때마다 한 줄을 더 쓴다(마지막 줄이 최신)."""
-    out = {}
-    for o in C.read("orders.jsonl"):
-        out[o["order_id"]] = o
-    return out
+DONE = ("배달 완료", "취소")  # 끝난 주문: 결제·진행 요청이 오지 않으므로 메모리에 두지 않는다
+_idx = {"key": None, "pos": 0, "active": {}}
+_idx_lock = threading.Lock()
+
+
+def _active() -> dict:
+    """진행 중 주문(결제 대기~픽업)의 최신 상태. orders.jsonl은 상태가 바뀔 때마다 한 줄을 더 쓴다(마지막 줄이 최신).
+
+    예전에는 요청마다 파일 전체를 풀었다. 주문이 16만 건(28MB)이 되자 결제·진행 요청 하나가 100MB 가까이 써서
+    160MB 컨테이너가 메모리 부족으로 계속 죽었다(2026-12-18). 이제 처음 한 번만 끝까지 읽고, 그 뒤에는
+    새로 붙은 줄만 읽는다. 파일이 바뀌거나(다른 기록 폴더, reset_demo로 다시 씀) 줄면 처음부터 다시 읽는다.
+    """
+    f = C.data_dir() / "orders.jsonl"
+    with _idx_lock:
+        if not f.exists():
+            _idx.update(key=None, pos=0, active={})
+            return _idx["active"]
+        st = f.stat()
+        key = (str(f), st.st_ino)
+        if _idx["key"] != key or st.st_size < _idx["pos"]:
+            _idx.update(key=key, pos=0, active={})
+        if st.st_size > _idx["pos"]:
+            act = _idx["active"]
+            with open(f, "rb") as fh:
+                fh.seek(_idx["pos"])
+                for raw in fh:
+                    if not raw.endswith(b"\n"):  # 쓰는 중인 마지막 줄은 다음에 읽는다
+                        break
+                    _idx["pos"] += len(raw)
+                    if not raw.strip():
+                        continue
+                    o = json.loads(raw)
+                    if o["status"] in DONE:
+                        act.pop(o["order_id"], None)
+                    else:
+                        act[o["order_id"]] = o
+        return _idx["active"]
+
+
+def _find(order_id: str) -> dict | None:
+    """주문 한 건의 최신 상태. 진행 중이면 메모리에서, 끝난 주문이면 그 번호 줄만 찾아 푼다."""
+    o = _active().get(order_id)
+    if o:
+        return o
+    rows = C.read("orders.jsonl", contains=f'"{order_id}"')
+    rows = [r for r in rows if r["order_id"] == order_id]
+    return rows[-1] if rows else None
 
 
 def _set_status(order: dict, status: str) -> None:
@@ -143,7 +210,7 @@ def create_order(body: NewOrder):
 
 @app.post("/orders/{order_id}/pay")
 def pay(order_id: str):
-    order = _orders().get(order_id)
+    order = _find(order_id)
     if not order:
         raise HTTPException(404, "주문 없음")
     if order["status"] != "결제 대기":
@@ -177,7 +244,7 @@ STEPS = {"접수": ("조리 시작", "store"), "조리 시작": ("픽업", "ride
 @app.post("/orders/{order_id}/advance")
 def advance(order_id: str):
     """배달을 한 단계 진행한다: 접수 → 조리 시작 → 픽업 → 배달 완료."""
-    order = _orders().get(order_id)
+    order = _find(order_id)
     if not order:
         raise HTTPException(404, "주문 없음")
     if order["status"] not in STEPS:

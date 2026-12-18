@@ -62,6 +62,9 @@ sm = r["summary"]
 assert sm["orders"] == len(r["affected_orders"]) and sm["customers"] == len(r["affected_customers"])
 assert sm["damaged_order_amount"] == sum(x["amount"] for x in r["affected_orders"]) and "reward_amount" not in sm
 sp = order_mcp.find_affected_impl(C.iso(t_start), C.iso(t_end), cause="payment")["summary"]
+import json as _json  # noqa: E402
+_pol = _json.loads((Path(order_mcp.__file__).parent / "policy.json").read_text(encoding="utf-8"))["overlap_policy"]
+assert order_mcp.OVERLAP_NOTE[_pol] in sp["reward_note"], sp["reward_note"]  # 겹친 장애 설명이 지금 정책을 따른다
 assert sp["reward_per_customer"] == 3000 and sp["reward_amount"] == 3000 * sp["customers"]
 assert sp["damaged_order_amount"] != sp["reward_amount"]
 ids = {a["order_id"] for a in r["affected_orders"]}

@@ -74,6 +74,12 @@ tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
 .phone b{font-size:14px} .phone p{margin:0;font-size:13px;color:#343A40}
 .memo{font-size:13px;border-top:1px solid #EEF0F3;padding-top:8px}
 .empty{padding:40px 24px;text-align:center;color:var(--sub)}
+.lead h3{margin:14px 0 4px;font-size:15px} .lead h3:first-child{margin-top:0}
+.lead p{margin:4px 0;font-size:14px} .lead ul,.lead ol{margin:4px 0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.lead blockquote{margin:6px 0;padding:8px 12px;border-left:3px solid #CED4DA;background:var(--soft);font-size:14px;border-radius:0 8px 8px 0}
+.lead table{min-width:0;margin:6px 0} .lead code{font-size:13px;background:#F1F3F5;padding:0 4px;border-radius:4px}
+.lead details{border-top:1px solid #EEF0F3;padding-top:8px;font-size:13px;color:var(--sub)} .lead pre{white-space:pre-wrap;margin:6px 0 0;font:12px/1.5 ui-monospace,monospace}
+.lead textarea{width:100%;min-height:64px;padding:10px 12px;border:1px solid #CED4DA;border-radius:10px;font:inherit;font-size:14px;box-sizing:border-box}
 @media (max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:16px}header{padding:12px 16px}#live{margin-left:0}}
 </style>
 </head>
@@ -111,6 +117,7 @@ const ICON = {
   dispatch: `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="7" cy="21" r="4" fill="none" stroke="#0F6E56" stroke-width="1.8"/><circle cx="19" cy="21" r="4" fill="none" stroke="#0F6E56" stroke-width="1.8"/><path d="M11 21 H15 L17 14 H21" fill="none" stroke="#0F6E56" stroke-width="1.8" stroke-linecap="round"/><circle cx="22" cy="7" r="5" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.6"/><path d="M22 4.5 V7 L24 8.5" fill="none" stroke="#854F0B" stroke-width="1.4" stroke-linecap="round"/></svg>`,
   other: `<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="#F1F3F5" stroke="#5B6270" stroke-width="1.8"/><path d="M14 8 V15 M14 19 V19.5" stroke="#5B6270" stroke-width="2" stroke-linecap="round"/></svg>`,
 };
+let lead = {}, leadTimer = null;  // 총괄 Agent 보고: 장애 → 마지막 실행
 let pick = {};  // 고객별로 빼고 지급: 고객 → {on, reason, memo}
 let readonly = false, current = null, list = [], staff = [], showAll = false, expanded = false, timer = null, kind = "all";
 const KINDS = [["all", "전체"], ["payment", "결제 오류"], ["store", "가게 접수 오류"], ["dispatch", "배차 지연"]];
@@ -317,7 +324,78 @@ function render(d) {
     ${d.holds.length || d.approvals.length ? `<section class="card"><h2>처리 기록</h2>
       ${d.approvals.map(a => `<div class="memo">${hm(sec(a.ts))} ${esc(a.approval_id)} · ${esc(a.approved_by)} · ${a.customers}명${a.excluded ? ` · ${a.excluded}명 제외` : ""} · ${esc(a.state)}</div>`).join("")}
       ${d.holds.map(h => `<div class="memo">${hm(sec(h.ts))} 보류 · ${esc(h.memo)}</div>`).join("")}</section>` : ""}` : "";
+  if (!readonly) { $("#main").insertAdjacentHTML("beforeend", `<section class="card lead" id="leadcard" aria-live="polite"></section>`); drawLead(inc.eventid); }
   wire(d);
+}
+
+// ---- 총괄 Agent 보고 (운영 화면만): 하위 에이전트에게 나눠 묻고 한 장으로. 읽기와 제안만 ----
+function md(text) {  // 총괄 보고(마크다운 일부)를 화면용으로: 제목, 목록, 표, 인용, 굵게, 코드
+  const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const out = []; let list = null, table = null;
+  const flush = () => {
+    if (list) { out.push(`<${list.tag}>${list.items.map(i => `<li>${i}</li>`).join("")}</${list.tag}>`); list = null; }
+    if (table) { out.push(`<div class="tbl"><table><thead><tr>${table[0].map(c => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${table.slice(1).map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`); table = null; }
+  };
+  for (const raw of text.split("\n")) {
+    const l = raw.trim(); let m;
+    if (/^\|.*\|$/.test(l)) {
+      if (list) flush();
+      if (/^\|[\s:|-]+\|$/.test(l)) continue;
+      (table = table || []).push(l.slice(1, -1).split("|").map(c => c.trim())); continue;
+    }
+    if (table) flush();
+    if ((m = l.match(/^#{1,4}\s+(.*)/))) { flush(); out.push(`<h3>${inline(m[1])}</h3>`); }
+    else if ((m = l.match(/^[-*]\s+(.*)/)) || (m = l.match(/^\d+\.\s+(.*)/))) {
+      const tag = /^\d/.test(l) ? "ol" : "ul";
+      if (list && list.tag !== tag) flush();
+      (list = list || { tag, items: [] }).items.push(inline(m[1]));
+    }
+    else if ((m = l.match(/^>\s?(.*)/))) { flush(); out.push(`<blockquote>${inline(m[1])}</blockquote>`); }
+    else if (l) { flush(); out.push(`<p>${inline(l)}</p>`); }
+  }
+  flush();
+  return out.join("");
+}
+
+function drawLead(eid) {
+  const box = $("#leadcard"); if (!box || current !== eid) return;
+  const r = lead[eid] || { state: "none" };
+  const head = `<div class="row" style="justify-content:space-between"><h2>총괄 Agent 보고</h2><span class="muted" style="font-size:12px">하위 에이전트 6개 · 읽기와 제안만 · 지급·연락·배포는 사람이</span></div>`;
+  const ask = label => `<details><summary>질문 바꾸기 (비우면 기본 질문)</summary><textarea id="leadq" maxlength="500" placeholder="예: 이 장애가 배포 때문인지만 알려줘">${esc(r.custom || "")}</textarea></details>
+    <div class="row"><button class="primary" id="leadgo">${label}</button><span class="err" id="leaderr"></span></div>`;
+  if (r.state === "running") {
+    box.innerHTML = `${head}<p class="muted">총괄 Agent가 장애 조사·보상·고객 안내·가게·라이더 연락·개발·배포 Agent에게 차례로 묻는 중이에요… ${r.elapsed ?? 0}초 (보통 1~2분)</p>`;
+    return;
+  }
+  if (r.state === "done") {
+    const n = (r.trace.match(/^\d+\. →/gm) || []).length;
+    box.innerHTML = `${head}<span class="muted" style="font-size:12px">${hm(r.started)} 시작 · ${r.sec}초 · 하위 에이전트에게 ${n}번 맡김</span>
+      <div>${md(r.report)}</div>
+      <details><summary>맡긴 일 ${n}번 보기 (A2A)</summary><pre>${esc(r.trace)}</pre></details>${ask("다시 묻기")}`;
+  } else if (r.state === "error") {
+    box.innerHTML = `${head}<p class="err">${esc(r.error || r.detail || "총괄 보고를 받지 못했어요")}</p>${ask("다시 묻기")}`;
+  } else {
+    box.innerHTML = `${head}<p class="muted">무슨 장애였는지, 보상, 고객·가게·라이더 안내, 배포 관련 여부를 한 장으로 정리해요. 1~2분 걸려요.</p>${ask("총괄 보고 받기")}`;
+  }
+  $("#leadgo").onclick = async () => {
+    const q = $("#leadq").value.trim(); $("#leadgo").disabled = true;
+    try {
+      lead[eid] = { ...(await post(`/console/api/incidents/${encodeURIComponent(eid)}/lead`, { question: q })), custom: q };
+      drawLead(eid); pollLead(eid);
+    } catch (e) { $("#leaderr").textContent = e.message; $("#leadgo").disabled = false; }
+  };
+}
+
+async function loadLead(eid) {
+  try { lead[eid] = { ...(lead[eid] || {}), ...(await api(`/console/api/incidents/${encodeURIComponent(eid)}/lead`)) }; }
+  catch (e) { lead[eid] = { state: "error", error: e.message }; }
+  drawLead(eid);
+  if (lead[eid].state === "running") pollLead(eid);
+}
+
+function pollLead(eid) {
+  clearTimeout(leadTimer);
+  leadTimer = setTimeout(async () => { if (current === eid) await loadLead(eid); }, 4000);
 }
 
 function wire(d) {
@@ -376,7 +454,7 @@ async function openIncident(id) {
   history.replaceState(null, "", "#" + id);
   document.querySelectorAll(".inc").forEach(b => b.setAttribute("aria-current", String(b.dataset.id === current)));
   $("#main").innerHTML = `<div class="card empty">#${esc(id)} 장애를 계산하는 중…</div>`; $("#side").innerHTML = "";
-  try { render(await api(`/console/api/incidents/${encodeURIComponent(id)}`)); }
+  try { render(await api(`/console/api/incidents/${encodeURIComponent(id)}`)); if (!readonly && $("#leadcard")) loadLead(current); }
   catch (e) { $("#main").innerHTML = `<div class="card"><p class="err">${esc(e.message)}</p></div>`; }
 }
 

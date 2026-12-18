@@ -33,9 +33,9 @@
 | **숙제 02** Zabbix 정보를 MCP로 감싸기 | [x] | `zabbix_mcp.py` (5개 도구) |
 | **숙제 03** 서버 내 Agent가 MCP로 Zabbix 확인 | [x] | `agent/ask.sh`(Claude haiku, MCP만), 질문 정답 확인 |
 | **숙제 04** 장애 진단용 다른 로그도 MCP로 | [x] | `order_mcp.py` (주문·결제·이벤트, find_affected) |
-| 고민 1: 장애 시 개발 Agent ↔ Zabbix Agent 협업 | [x] 설계 | 설계서 4강 절 (구현은 없음) |
+| 고민 1: 장애 시 개발 Agent ↔ Zabbix Agent 협업 | [x] 설계·구현 | 설계서 4강 절 + README "개발 Agent" 절(2026-12-18, A2A 9005, 총괄 Agent가 장애 조사 Agent와 함께 부름) |
 | 고민 2: 배포 시 배포 Agent ↔ Zabbix Agent 협업 | [x] 설계+구현 | `deploy.sh` 배포 전 확인·유지보수·감시·판정 + A2A로 장애 조사 Agent 호출 |
-| 고민 3: 총괄 Agent 설계 | [x] 설계 | 설계서 + README "멀티 에이전트" 절(허브형). 구현은 발표 뒤로 미룸 |
+| 고민 3: 총괄 Agent 설계 | [x] 설계·구현 | 설계서 + README "총괄 Agent" 절(허브형, 2026-12-18 구현, `agent/ask_lead.sh`) |
 | 4강 새 예제 08 오케스트레이션 5패턴(chaining·routing·parallel·orchestrator·evaluator) | [x] | 2026-12-15 haiku로 `week4/lab_orchestration/` |
 | 4강 새 예제 09 CI/CD (실습 05~07) | [x] | 로컬 pytest + 일부러 실패·고치기 `week4/lab_cicd/`. Actions 배포는 실습 02에서 함 |
 | 4강 새 예제 10 평가·성능·비용 (실습 08) | [x] | 2026-12-15 haiku로 `week4/lab_eval/`: 18/18, LLM 채점 4.61, 개선안 비용 -60%·시간 -81% |

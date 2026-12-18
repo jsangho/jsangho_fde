@@ -33,6 +33,8 @@ class _Sync(httpx.BaseTransport):
 
 zabbix_mcp._client = zabbix_mcp.ZabbixClient(url="http://z/api_jsonrpc.php", token="t", transport=_Sync(fz))
 api = TestClient(order_api.app, raise_server_exceptions=False)
+import console_api as _ca  # noqa: E402
+_ca._now = lambda: 1797325200.0  # 가짜 장애 1001 시작 시각에 고정(실제 날짜가 지나도 '아직 저장 전'으로 시험)
 
 page = api.get("/console")
 assert page.status_code == 200 and "장애 보상" in page.text

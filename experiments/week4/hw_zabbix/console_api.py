@@ -12,12 +12,14 @@ MCP 도구와 같은 함수(zabbix_mcp, order_mcp)를 그대로 써서, 화면�
 import hashlib
 import hmac
 import json
+import os
 import threading
 import time
 from collections import defaultdict
 from datetime import timedelta
 from pathlib import Path
 
+import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
@@ -173,7 +175,8 @@ def _facts(eventid: str, inc: dict, cause: str) -> dict:
     if run:
         blips.append({"start": run[0] - zabbix_mcp.POLL_SEC, "end": run[1]})
     aff = order_mcp.find_affected_impl(w["start"], w["end"], cause=cause)["affected_orders"]
-    orders = order_mcp._latest_orders(C.iso(C.parse(w["start"]) - timedelta(hours=2)))
+    orders = order_mcp._latest_orders(C.iso(C.parse(w["start"]) - timedelta(hours=2)),
+                                      C.iso(C.parse(w["end"]) + timedelta(minutes=1)))
     facts = {"eventid": eventid, "incident": inc, "window": w,
              "history": [{"t": h["clock"], "v": h["value"]} for h in hist], "range": {"from": lo, "to": hi},
              "blips": blips, "affected": aff,
@@ -536,3 +539,59 @@ def hold(eventid: str, body: Hold):
         raise HTTPException(400, "보류 사유를 적어 주세요.")
     C.append("holds.jsonl", {"incident_id": eventid, "memo": body.memo.strip()[:500], "ts": C.iso(C.now())})
     return {"incident_id": eventid, "held": True}
+
+
+# ---- 총괄 Agent 보고 (2026-12-18): 호스트의 총괄 실행 서버(a2a/lead_server.py)에 맡긴다 ----
+# 컨테이너는 호스트의 127.0.0.1에 닿지 않으므로, 도커 네트워크 게이트웨이(호스트) 주소로 부른다.
+# 운영 화면에서만 쓴다(공개 주소는 403). 총괄은 읽기와 제안만 하고, 지급·연락·배포는 사람이 한다.
+LEAD_PORT = 9010
+LEAD_QUESTION = ("장애 {eid}를 정리해줘: 무슨 장애였고, 보상은 어떻게 하고, 고객·가게·라이더에게는 뭐라고 알리고, "
+                 "배포 때문인지, 지금 배포해도 되는지.")
+
+
+def _gateway(table: str | None = None) -> str | None:
+    """기본 경로의 게이트웨이(= 도커 네트워크에서 본 호스트). /proc/net/route는 16진수 리틀 엔디언."""
+    try:
+        table = table if table is not None else Path("/proc/net/route").read_text()
+    except OSError:
+        return None
+    for line in table.splitlines()[1:]:
+        f = line.split()
+        if len(f) > 2 and f[1] == "00000000" and f[2] != "00000000":
+            return ".".join(str(int(f[2][i:i + 2], 16)) for i in (6, 4, 2, 0))
+    return None
+
+
+def lead_url() -> str:
+    return os.environ.get("LEAD_URL") or f"http://{_gateway() or '127.0.0.1'}:{LEAD_PORT}"
+
+
+class LeadAsk(BaseModel):
+    question: str = ""
+
+
+def _lead_call(method: str, path: str, **kw):
+    try:
+        r = httpx.request(method, lead_url() + path, timeout=10, **kw)
+    except httpx.HTTPError as e:
+        raise HTTPException(503, f"총괄 Agent 서버에 연결하지 못했어요({lead_url()}). 서버에서 a2a/start.sh로 띄워 주세요: {e}")
+    if r.status_code >= 400:
+        raise HTTPException(r.status_code, r.json().get("detail", r.text))
+    return r.json()
+
+
+@router.get("/console/api/incidents/{eventid}/lead", dependencies=[Depends(no_public)])
+def lead_get(eventid: str):
+    """이 장애의 마지막 총괄 보고(실행 중이면 경과 시간)."""
+    return _lead_call("GET", f"/runs/{eventid}")
+
+
+@router.post("/console/api/incidents/{eventid}/lead", dependencies=[Depends(no_public)])
+def lead_post(eventid: str, body: LeadAsk):
+    """총괄 Agent에게 이 장애를 물어본다(1~2분, 백그라운드). 질문을 비우면 기본 질문."""
+    if not eventid.isdigit():
+        raise HTTPException(400, "장애 번호가 이상해요.")
+    q = body.question.strip()[:500] or LEAD_QUESTION.format(eid=eventid)
+    if eventid not in q:
+        q = f"(장애 {eventid}) {q}"
+    return _lead_call("POST", "/runs", json={"eventid": eventid, "question": q})

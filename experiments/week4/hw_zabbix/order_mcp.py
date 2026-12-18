@@ -17,10 +17,11 @@ from causes import CAUSES
 mcp = FastMCP("order-mcp")
 
 
-def _latest_orders(since: str | None = None) -> dict:
-    """주문별 최신 상태. since를 주면 그 뒤에 만든 주문만 본다(상태 줄도 created_at이 같다)."""
+def _latest_orders(since: str | None = None, until: str | None = None, order_id: str | None = None) -> dict:
+    """주문별 최신 상태. since·until을 주면 그 사이에 만든 주문만 본다(상태 줄도 created_at이 같다).
+    order_id를 주면 그 주문 줄만 푼다."""
     out = {}
-    for o in C.read("orders.jsonl", since, "created_at"):
+    for o in C.read("orders.jsonl", since, "created_at", until, f'"{order_id}"' if order_id else None):
         out[o["order_id"]] = o
     return out
 
@@ -28,14 +29,14 @@ def _latest_orders(since: str | None = None) -> dict:
 @mcp.tool()
 def get_order(order_id: str) -> dict:
     """주문 한 건의 최신 상태를 조회한다."""
-    o = _latest_orders().get(order_id)
+    o = _latest_orders(order_id=order_id).get(order_id)
     return o or {"error": f"주문 없음: {order_id}"}
 
 
 @mcp.tool()
 def get_events(order_id: str) -> list[dict]:
     """주문 한 건의 상태 이력을 시간순으로 조회한다."""
-    rows = [e for e in C.read("order_events.jsonl") if e["order_id"] == order_id]
+    rows = [e for e in C.read("order_events.jsonl", contains=f'"{order_id}"') if e["order_id"] == order_id]
     return sorted(rows, key=lambda e: e["ts"])
 
 
@@ -48,14 +49,15 @@ def find_affected_impl(start: str, end: str, before_min: float = 0, after_min: f
     e = C.parse(end) + timedelta(minutes=after_min)
     inside = lambda ts: s <= C.parse(ts) <= e  # noqa: E731
     # 장애 시간대 근처 기록만 푼다: 결제·이벤트는 시작 1분 전부터, 주문은 시작 2시간 전에 만든 것부터
+    # 끝도 자른다: 결제·주문은 끝까지, 이벤트는 배달 완료를 보려고 끝 + delay_min + 10분까지 (그 뒤 기록은 풀지 않는다)
     near = C.iso(s - timedelta(minutes=1))
-    orders = _latest_orders(C.iso(s - timedelta(hours=2)))
+    orders = _latest_orders(C.iso(s - timedelta(hours=2)), C.iso(e + timedelta(minutes=1)))
     hits: dict[str, set] = {}
 
-    for p in C.read("payments.jsonl", near):
+    for p in C.read("payments.jsonl", near, until=C.iso(e + timedelta(minutes=1))):
         if p["result"] == "실패" and inside(p["ts"]):
             hits.setdefault(p["order_id"], set()).add("결제 실패")
-    events = C.read("order_events.jsonl", near)
+    events = C.read("order_events.jsonl", near, until=C.iso(e + timedelta(minutes=delay_min + 10)))
     for ev in events:
         if not inside(ev["ts"]) or ev["actor"] != "system":
             continue
@@ -88,6 +90,14 @@ def find_affected_impl(start: str, end: str, before_min: float = 0, after_min: f
             "summary": _summary(affected, cause)}
 
 
+# 겹친 장애 정책(policy.json의 overlap_policy)에 따라 보상액 설명을 바꾼다. 12-16 정책을 per_incident로 바꾼 뒤에도
+# '차액 지급' 문장이 남아 장애 조사 Agent가 틀리게 보고했다(12-18).
+OVERLAP_NOTE = {
+    "per_incident": "겹친 장애 정책은 '장애마다 따로'라 여러 장애에 걸린 고객도 장애마다 쿠폰을 받는다(차액 없음)",
+    "max_per_customer": "겹친 장애 정책은 '고객당 가장 큰 쿠폰 하나'라 이미 받은 겹친 쿠폰만큼 빼고 차액만 준다. 이 값은 빼기 전",
+}
+
+
 def _summary(affected: list[dict], cause: str) -> dict:
     """피해 주문 금액(손님이 낸 주문 값)과 보상액(쿠폰)을 따로 계산한다. 둘은 다른 돈이다."""
     n = len({a["customer_id"] for a in affected if a["customer_id"]})
@@ -98,7 +108,9 @@ def _summary(affected: list[dict], cause: str) -> dict:
     if cause in CAUSES:
         unit = p.get("coupon", {}).get(cause, p["coupon_per_customer"])
         out.update(reward_per_customer=unit, reward_amount=unit * n,
-                   reward_note="보상액: 고객당 쿠폰 × 고객 수. 겹친 장애 정책(차액 지급)을 적용하기 전 값, 확정 금액은 보상 화면")
+                   reward_note="보상액: 고객당 쿠폰 × 고객 수. " + OVERLAP_NOTE.get(
+                       p.get("overlap_policy", "max_per_customer"), "겹친 장애 정책은 보상 화면 기준")
+                   + ". 이미 지급·제외한 고객을 빼기 전 값이고, 확정 금액은 보상 화면")
     else:
         out["reward_note"] = "보상액은 사유(cause)를 정해야 계산된다(payment, store, dispatch)"
     return out
