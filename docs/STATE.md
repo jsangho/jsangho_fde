@@ -9,8 +9,8 @@
 
 ## 다음 할 일
 1. [강의] 총괄 밑 에이전트 4개 + 총괄 버튼 배포 끝, 시험 오해·겹침 설명 다듬음. 사용자가 운영 화면(SSH 터널 또는 /staff)에서 "총괄 보고 받기" 눌러 보기. `docker inspect hwzbx-order-api`로 OOM·재시작 지켜보기.
-2. [강의] 기록 정리 `server/rotate.sh` 만듦·첫 정리 끝(12-18 10:28). 매일 cron 등록은 사용자 확인 대기.
-3. [강의] 남은 후보: 배차 지연 판정을 시간대·날씨별 분포로(README "배달 시간 분포 분석"). 발표 자료에 오늘 에이전트 반영 여부.
+2. [강의] hermes crontab 등록(12-18): 매일 03:30(서버 시계, KST 04:30) `server/rotate.sh`, `@reboot` 90초 뒤 `a2a/start.sh`. 재부팅 자동 켜기는 실제 재부팅으로 확인 안 함. 실제 운영 안 함(사용자) → 발표 뒤 정리 때 이 두 줄도 지움(`crontab -e`).
+3. [강의] 최종발표 자료 12-18판 https://claude.ai/artifact/Y8FjgQvEkw3y4fTyD1am3p (16장, 원본 유지). 사용자 확인 대기. 남은 후보: 배차 지연 판정을 시간대·날씨별 분포로.
 4. [강의] 최종발표 뒤 정리: hermes `claude auth logout`, A2A 서버 끄기(`kill $(cat ~/hw_zabbix/a2a/{server,rules,dev,cs,partner,lead}.pid)`), Agora 리스너 끄기, /staff 닫기 또는 gateway JWT, reset_demo.
 5. [프로젝트] 브라우저로 화면 점검(운영 `/event/`, 손님 `/my`, 승인, 평가표). 사용자 확인 필요.
 6. [프로젝트] 채점 기준 세트 남은 오류(sc-012, sc-051) 정리, 채택 버전 정하기.
