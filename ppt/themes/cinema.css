@@ -1,0 +1,10 @@
+/* 8 타임라인 영화: 어두운 바탕, 금색 포인트, 명조 제목, 가장자리 어둡게 */
+:root { --bg:#0D0D10; --bg2:#16161B; --ink:#F4F1EA; --sub:#B9B3A7; --muted:#7A756C; --accent:#F5B83D; --accent2:#E5664A; --accent3:#7EC8C0; --on-accent:#0D0D10;
+  --line:#34333A; --card:#1A1A20; --card-line:#2E2D34; --tint:#2A2414; --dark:#000000; --on-dark:#F4F1EA;
+  --f-head:'Noto Serif KR',serif; --head-weight:900; --title-size:66px; --title-track:-1px; --radius:4px; --border-w:1px; --shadow:0 20px 60px rgba(0,0,0,.5);
+  --bg-image:radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(0,0,0,.55)); }
+/* 모양: 상자 없이 금색 숫자, 아래 얇은 줄, 장면 번호 느낌 */
+section .card.tint { background: linear-gradient(180deg, rgba(255,255,255,.04), transparent); border: 0; border-bottom: 1px solid var(--accent); border-radius: 0; }
+section .num { color: var(--accent); font-weight: 700; }
+section .icon { background: transparent; color: var(--accent); width: auto; height: auto; }
+section .eyebrow { font-family: var(--f-head); font-style: italic; letter-spacing: 3px; color: var(--muted); }

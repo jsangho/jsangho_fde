@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><style>
+body{margin:0}
+section{width:1920px;height:1080px;box-sizing:border-box;padding:88px 112px;background:#FFFFFF;color:#111827;font-family:'Noto Sans KR';display:flex;flex-direction:column}
+.k{font:700 24px 'JetBrains Mono';color:#EA580C;margin:0 0 14px}
+h2{margin:0;font:900 64px/1.15 'Noto Sans KR'}
+.top{display:flex;gap:64px;margin:64px 0 72px}
+.stat{flex:1;border-radius:28px;padding:32px 40px;display:flex;align-items:center;gap:28px}
+.stat b{font:900 104px/1 'Noto Sans KR';display:block}.stat span{font-size:26px;color:#4B5563}
+.s1{background:#FFF1E7}.s1 b{color:#EA580C}.s2{background:#EEF2FF}.s2 b{color:#4F46E5}.s3{background:#ECFDF5}.s3 b{color:#059669}
+.bar{display:flex;height:80px;border-radius:16px;overflow:hidden;margin-bottom:40px}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:24px;white-space:nowrap}
+.rows{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.r{display:flex;flex-direction:column;gap:8px}.r b{font-size:28px}.r span{font-size:22px;color:#4B5563}
+.chip{align-self:flex-start;font:700 18px 'JetBrains Mono';padding:4px 12px;border-radius:999px}
+.llm{background:#FFF1E7;color:#C2410C}.rule{background:#F3F4F6;color:#374151}
+.foot{margin-top:auto;font-size:24px;color:#6B7280}
+</style></head><body><section>
+<p class="k">총괄 Agent · 장애 174 실제 실행</p>
+<h2>질문 하나에 46초, 여섯 Agent가 나눠 답했다</h2>
+<div class="top">
+<div class="stat s1"><svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /> </svg><div><b>46초</b><span>버튼 누르고 보고서까지</span></div></div>
+<div class="stat s2"><svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg><div><b>6번</b><span>A2A로 맡긴 횟수</span></div></div>
+<div class="stat s3"><svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg><div><b>21명</b><span>보상 화면과 같은 숫자</span></div></div>
+</div>
+<div class="bar">
+<div style="flex:9.5;background:#EA580C">조사 9.5</div>
+<div style="flex:0.6;background:#9CA3AF"></div>
+<div style="flex:1.7;background:#6B7280"></div>
+<div style="flex:16.8;background:#C2410C">개발 16.8</div>
+<div style="flex:1.1;background:#4B5563"></div>
+<div style="flex:16.3;background:#D1D5DB;color:#374151">총괄이 읽고 쓰는 시간 (나머지)</div>
+</div>
+<div class="rows">
+<div class="r"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><b>장애 조사</b><span class="chip llm">LLM</span><span>원인·실제 시간·피해</span></div>
+<div class="r"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /> </svg><b>보상</b><span class="chip rule">규칙</span><span>보상안·합계 0.1초</span></div>
+<div class="r"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /> <path d="M7 11h10" /> <path d="M7 15h6" /> <path d="M7 7h8" /> </svg><b>고객 안내</b><span class="chip llm">규칙+LLM</span><span>알림·답변 초안</span></div>
+<div class="r"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" /> <circle cx="16" cy="5" r="1" fill="currentColor" /> <circle cx="18.5" cy="17.5" r="3.5" /> <circle cx="5.5" cy="17.5" r="3.5" /> </svg><b>가게·라이더</b><span class="chip rule">규칙</span><span>연락 대상 1.7초</span></div>
+<div class="r"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /> </svg><b>개발</b><span class="chip llm">LLM</span><span>배포 기록과 코드</span></div>
+<div class="r"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /> <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /> <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /> </svg><b>배포</b><span class="chip rule">규칙</span><span>지금 배포해도 되나</span></div>
+</div>
+<p class="foot">숫자는 규칙 Agent가, 글과 판단은 LLM이 · 지급·발송·배포는 사람이 한다</p>
+</section></body></html>

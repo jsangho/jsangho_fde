@@ -1,0 +1,17 @@
+<!-- 표: 숫자 열은 오른쪽 정렬(class="n"), 강조 행은 class="on" -->
+<section>
+<p class="eyebrow">해결 · get_outage_window</p>
+<h2 class="title">실패율 이력에서 거꾸로 찾으면 정답과 같다</h2>
+<div class="split" style="gap:80px;align-items:start">
+<table class="tbl">
+<tr><th>장애 25분을 어떤 시간대로 볼까</th><th class="n">피해 주문</th><th class="n">고객</th></tr>
+<tr><td>실제 장애 (정답)</td><td class="n">53</td><td class="n">38</td></tr>
+<tr><td>Zabbix 시각 그대로</td><td class="n hl">16</td><td class="n">16</td></tr>
+<tr><td>Zabbix ± 5분</td><td class="n hl">61</td><td class="n">42</td></tr>
+<tr><td>앞 3분 · 뒤 1분 고정</td><td class="n">53</td><td class="n">38</td></tr>
+<tr class="on"><td>실패율 이력 역산 (기본)</td><td class="n">53</td><td class="n">38</td></tr>
+</table>
+<div class="col"><p class="num xl hl">53=53</p><p class="small">역산한 시간대가 정답과 같다</p></div>
+</div>
+<p class="pg">12</p>
+</section>

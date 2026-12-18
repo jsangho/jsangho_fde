@@ -1,0 +1,7 @@
+/* 7 인포그래픽: 밝은 바탕, 주제색 3개, 큰 숫자와 아이콘, 색 칸 카드 */
+:root { --accent-dark:#6EA0FF; --bg:#FFFFFF; --bg2:#F5F7FB; --ink:#111827; --sub:#4B5563; --muted:#6B7280; --accent:#2563EB; --accent2:#EA580C; --accent3:#047857; --on-accent:#FFFFFF;
+  --line:#E5E7EB; --card:#F8FAFC; --card-line:#E5E7EB; --tint:#EEF2FF; --dark:#111827; --on-dark:#FFFFFF;
+  --f-head:'Noto Sans KR',sans-serif; --head-weight:900; --title-size:64px; --title-track:-1.5px; --radius:28px; --border-w:0px; --shadow:none; }
+section .card.tint:nth-child(1) { background: #EEF2FF; } section .card.tint:nth-child(2) { background: #FFF4EC; } section .card.tint:nth-child(3) { background: #ECFDF5; }
+section .card.tint:nth-child(2) .num, section .card.tint:nth-child(2) .icon { color: var(--accent2); } section .card.tint:nth-child(3) .num, section .card.tint:nth-child(3) .icon { color: var(--accent3); }
+section .card.tint:nth-child(2) .icon { background: #FFE4D1; } section .card.tint:nth-child(3) .icon { background: #D1FAE5; }

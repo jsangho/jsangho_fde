@@ -1,0 +1,9 @@
+/* 1 편집 디자인: 잡지처럼 차분, 넓은 여백, 명조 제목, 포인트 색 하나 */
+:root { --accent-dark:#EE8A73; --bg:#F5F1E8; --bg2:#ECE6D9; --ink:#1A1A1A; --sub:#55514A; --muted:#6F695F; --accent:#B4351E; --accent2:#2F5D62; --accent3:#C99A2E; --on-accent:#FFFFFF;
+  --line:#D9D1C2; --card:#FBF8F2; --card-line:#D9D1C2; --tint:#F1E2D9; --dark:#1A1A1A; --on-dark:#F5F1E8;
+  --f-head:'Noto Serif KR',serif; --head-weight:900; --title-size:68px; --title-track:-1.5px; --radius:0px; --border-w:1px; --shadow:none; }
+/* 모양: 상자 대신 가는 위 줄, 숫자는 명조 */
+section .card, section .card.tint { background: transparent; border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 28px 0 0; }
+section .icon { background: transparent; border: 1.5px solid var(--ink); border-radius: 50%; color: var(--ink); }
+section .chip { background: transparent; border: 1.5px solid var(--accent); border-radius: 0; }
+section .eyebrow { font-family: var(--f-body); letter-spacing: 4px; }

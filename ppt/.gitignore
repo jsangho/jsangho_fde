@@ -1,0 +1,10 @@
+# tools/setup.sh로 다시 받는다
+assets/fonts/
+assets/icons/
+# 찍은 그림은 다시 만들 수 있다
+decks/*/design/shots/
+# 만든 PDF·영상은 다시 만들 수 있다
+decks/*/export/*.pdf
+decks/*/export/*.webm
+decks/*/export/*.gif
+gallery/

@@ -1,0 +1,10 @@
+/* 5 스위스 격자: 흰 바탕, 검정, 빨강 하나, 굵은 가로줄, 왼쪽 정렬 */
+:root { --accent-dark:#FF5A63; --bg:#FFFFFF; --bg2:#F2F2F2; --ink:#111111; --sub:#4D4D4D; --muted:#6B6B6B; --accent:#E30613; --accent2:#9A9A9A; --accent3:#8A8A8A; --on-accent:#FFFFFF;
+  --line:#111111; --card:#FFFFFF; --card-line:#111111; --tint:#FDE7E8; --dark:#111111; --on-dark:#FFFFFF;
+  --f-head:'Noto Sans KR',sans-serif; --head-weight:800; --title-size:72px; --title-track:-2px; --radius:0px; --border-w:0px; --shadow:none; }
+section .card { border-top: 6px solid var(--ink); padding-top: 28px; }
+section .card.tint { background: transparent; border-top: 10px solid var(--accent); padding: 28px 0 0; }
+section .icon { background: var(--ink); color: #fff; border-radius: 0; }
+section .num { font-size: 150px; letter-spacing: -6px; }
+section .eyebrow { font-family: var(--f-body); font-weight: 800; letter-spacing: 0; color: var(--ink); }
+section .eyebrow::before { content: "■ "; color: var(--accent); }

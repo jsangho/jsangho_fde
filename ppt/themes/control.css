@@ -1,0 +1,12 @@
+/* 2 관제실: 어두운 운영 화면, 형광 신호색, 고정폭 글꼴, 옅은 주사선 */
+:root { --bg:#0B0F14; --bg2:#111821; --ink:#E6EDF3; --sub:#97A3AF; --muted:#5F6B77; --accent:#3DDC84; --accent2:#FF9F1C; --accent3:#4CC9F0; --on-accent:#0B0F14;
+  --line:#25303B; --card:#121A23; --card-line:#25303B; --tint:#12291E; --dark:#05080B; --on-dark:#E6EDF3;
+  --f-head:'Noto Sans KR',sans-serif; --head-weight:800; --title-size:60px; --title-track:-1px; --eyebrow-case:uppercase; --radius:8px; --border-w:1px; --shadow:none;
+  --bg-image:repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px); }
+/* 모양: 왼쪽 신호 줄, 숫자는 고정폭 + 빛 */
+section .card, section .card.tint { background: var(--card); border: 1px solid var(--card-line); border-left: 6px solid var(--accent); border-radius: 6px; }
+section .num { font-family: var(--f-mono); font-weight: 700; text-shadow: 0 0 24px color-mix(in srgb, var(--accent) 45%, transparent); }
+section .num.hl, section .hl { color: var(--accent); }
+section .icon { background: transparent; border: 1px solid var(--accent); border-radius: 6px; }
+section .title::before { content: "> "; color: var(--accent); font-family: var(--f-mono); }
+section .meter > i { box-shadow: 0 0 16px var(--accent); }

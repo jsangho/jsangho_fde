@@ -1,0 +1,27 @@
+<section id="ops" lang="ko">
+<p class="eyebrow">돌려 보고 고친 것</p>
+<h2 class="title">사흘 돌려 보니, 서버 쪽 문제가 나왔다</h2>
+<div style="display:flex;gap:56px;flex:1">
+<div class="rule rise" style="--i:0;flex:1">
+<p class="k">메모리 부족</p>
+<p style="font-size:64px;font-weight:900;line-height:1.1;margin:0 0 20px">6번 죽음</p>
+<p class="small" style="margin:0 0 20px">주문 16만 건을 통째로 읽어<br>요청 하나에 244MB<br>(한도 160MB)</p>
+<p class="small"><span class="strong">→</span> 진행 중 주문만 색인,<br>장애 시간대만 읽기<br><span class="hl strong">43~48MB, 재시작 0</span></p>
+</div>
+<div class="rule rise" style="--i:1;flex:1">
+<p class="k">주문 번호 겹침</p>
+<p style="font-size:64px;font-weight:900;line-height:1.1;margin:0 0 20px">444개</p>
+<p class="small" style="margin:0 0 20px">번호가 약 28시간마다 돌아<br>다른 날 주문과 겹쳤다.<br>같은 주문은 한 번만 보상</p>
+<p class="small"><span class="strong">→</span> 새 장애 고객이 빠질 수<br>있었다. 기록의 가장 큰<br><span class="hl strong">번호 다음부터 붙인다</span></p>
+</div>
+<div class="rule rise" style="--i:2;flex:1">
+<p class="k">쌓이는 기록</p>
+<p style="font-size:64px;font-weight:900;line-height:1.1;margin:0 0 20px">하루 5만 건</p>
+<p class="small" style="margin:0 0 20px">2일 지난 기록은 압축 보관,<br>장애 시간대 ±2시간과<br>진행 중 주문은 남김</p>
+<p class="small"><span class="strong">→</span> 주문 파일<br><span class="hl strong">28MB → 16MB</span></p>
+</div>
+</div>
+<p class="foot">고친 뒤에도 173 · 174 · 177 = 57 · 21 · 46명, 114,000 · 63,000 · 230,000원 그대로</p>
+<p class="pg"></p>
+<aside>발표 뒤 서버를 사흘 더 돌리자 Agent가 아니라 서버 쪽 문제가 나왔습니다. 주문이 16만 건 쌓이자 주문 API가 기록을 통째로 읽다가 메모리 한도를 넘어 여섯 번 죽었습니다. 진행 중 주문만 들고 장애 시간대만 읽게 바꿔 지금은 50MB 아래입니다. 주문 번호가 하루 남짓마다 처음으로 돌아가 다른 날 주문과 444개가 겹친 것도 찾았습니다. 같은 주문은 한 번만 보상하기 때문에, 그대로 두면 새 장애 고객이 보상에서 빠질 수 있었습니다. 기록 정리도 만들었고, 정리 뒤에도 시연 장애 숫자는 그대로입니다.</aside>
+</section>

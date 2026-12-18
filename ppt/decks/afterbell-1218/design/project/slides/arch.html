@@ -1,0 +1,32 @@
+<section id="arch" class="alt" lang="ko">
+<p class="eyebrow">구조</p>
+<h2 class="title">도구는 MCP로, Agent끼리는 A2A로</h2>
+<div style="display:flex;align-items:center;gap:20px;flex:1">
+<div class="panel rise" style="--i:0;width:340px;padding:36px">
+<p class="k">기록</p>
+<p class="h" style="font-size:34px;white-space:nowrap">주문 시뮬레이터</p>
+<p class="small">주문·결제·배차 기록<br>장애는 스위치로 주입</p>
+</div>
+<x-shape kind="arrow-right" style="background:#C2410C;width:56px;height:30px"></x-shape>
+<div class="panel rise" style="--i:1;width:300px;padding:36px">
+<p class="k">감지</p>
+<p class="h" style="font-size:36px">Zabbix 7.0</p>
+<p class="small">사유별 실패율, 2분 넘게 50%면 경보</p>
+</div>
+<x-shape kind="arrow-right" style="background:#C2410C;width:56px;height:30px"></x-shape>
+<div class="rise" style="--i:2;width:300px;padding:36px;background:#12161C;border-radius:24px;box-sizing:border-box">
+<p class="k" style="color:#FB8C4C">도구</p>
+<p class="h" style="font-size:36px;color:#F5F3EE">MCP 2개</p>
+<p class="mono" style="font-size:26px;line-height:1.6;color:#A9B1BE;margin:0">zabbix-mcp<br>order-mcp</p>
+</div>
+<x-shape kind="arrow-right" style="background:#C2410C;width:56px;height:30px"></x-shape>
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<div class="panel rise" style="--i:3;padding:28px 36px"><p class="h" style="font-size:32px;margin:0 0 6px">서버 안 Agent</p><p class="small">haiku · MCP 조회만</p></div>
+<div class="panel rise" style="--i:4;padding:28px 36px"><p class="h" style="font-size:32px;margin:0 0 6px">보상 콘솔</p><p class="small">누구에게 얼마를 줄지</p></div>
+<div class="panel hot rise" style="--i:5;padding:28px 36px"><p class="h" style="font-size:32px;margin:0 0 6px">총괄 Agent → A2A</p><p class="small">하위 Agent 6개에 나눠 맡김</p></div>
+</div>
+</div>
+<p class="rise" style="--i:6;font-size:34px;font-weight:700;line-height:1.4;margin:40px 0 0">화면과 Agent가 <span class="hl">같은 MCP 함수</span>를 부른다 → 숫자가 항상 같다</p>
+<p class="pg"></p>
+<aside>주문 시뮬레이터에서 손님 400명이 주문하고, 그 실패율을 Zabbix가 감시하고, MCP 서버 두 개가 Zabbix와 주문 기록을 감쌉니다. 보상 화면과 Agent가 같은 MCP 함수를 불러서, 화면과 Agent의 숫자가 항상 같습니다. 그 위에 총괄 Agent가 A2A로 하위 Agent 여섯에게 일을 나눠 맡깁니다.</aside>
+</section>

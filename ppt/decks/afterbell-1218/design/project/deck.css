@@ -1,0 +1,80 @@
+:root {
+  --ink: #12161C;
+  --ink2: #1C222B;
+  --ink3: #2A323E;
+  --paper: #F5F3EE;
+  --paper2: #EAE6DD;
+  --card: #FCFBF8;
+  --line: #D6CFC2;
+  --accent: #C2410C;
+  --accent-lt: #FB8C4C;
+  --accent-bg: #FBE3D6;
+  --muted: #4A5160;
+  --muted-dk: #A9B1BE;
+  --blue: #6E8FE8;
+}
+body { font-family: 'Noto Sans KR', Arial, sans-serif; color: var(--ink); }
+section {
+  counter-increment: page;
+  box-sizing: border-box;
+  padding: 112px 128px 150px;
+  background: var(--paper);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  word-break: keep-all;
+  isolation: isolate;
+}
+section.alt { background: var(--paper2); }
+section.dark { background: var(--ink); color: var(--paper); }
+section.cover { padding: 112px 128px; justify-content: space-between; }
+
+.eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 26px; font-weight: 700; letter-spacing: 1px; color: var(--accent); margin: 0 0 20px; }
+.dark .eyebrow { color: var(--accent-lt); }
+.title { font-size: 72px; font-weight: 900; line-height: 1.15; letter-spacing: -1px; margin: 0 0 56px; }
+.dark .title { color: var(--paper); }
+.lead { font-size: 36px; line-height: 1.45; color: var(--muted); margin: 0; }
+.dark .lead { color: var(--muted-dk); }
+.body { font-size: 30px; line-height: 1.5; color: var(--muted); margin: 0; }
+.dark .body { color: var(--muted-dk); }
+.small { font-size: 28px; line-height: 1.5; color: var(--muted); margin: 0; }
+.dark .small { color: var(--muted-dk); }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+.hl { color: var(--accent); }
+.dark .hl { color: var(--accent-lt); }
+.strong { color: var(--ink); font-weight: 700; }
+.dark .strong { color: var(--paper); }
+
+.pg { position: absolute; right: 128px; bottom: 64px; width: 200px; text-align: right; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: var(--muted); margin: 0; }
+.pg::after { content: counter(page); }
+.dark .pg { color: var(--muted-dk); }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1400px; font-size: 26px; color: var(--ink3); margin: 0; }
+.dark .foot { color: var(--muted-dk); }
+.brand { position: absolute; left: 128px; bottom: 64px; width: 400px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 700; color: var(--accent); margin: 0; }
+.dark .brand { color: var(--accent-lt); }
+
+.k { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; font-weight: 700; color: var(--accent); margin: 0 0 12px; }
+.dark .k { color: var(--accent-lt); }
+.h { font-size: 40px; font-weight: 700; line-height: 1.25; margin: 0 0 14px; }
+.dark .h { color: var(--paper); }
+
+.panel { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 40px 44px; box-sizing: border-box; }
+.dark .panel { background: var(--ink2); border-color: var(--ink3); }
+.panel.hot { border-color: var(--accent); }
+.term { background: var(--ink); border-radius: 24px; padding: 44px 48px; box-sizing: border-box; }
+
+.rule { border-top: 3px solid var(--ink); padding-top: 28px; }
+.dark .rule { border-top-color: var(--accent-lt); }
+
+.tbl { width: 100%; font-size: 32px; color: var(--ink); }
+.tbl th { background: var(--ink); color: var(--paper); font-size: 26px; font-weight: 700; padding: 18px 24px; }
+.tbl td { padding: 18px 24px; }
+
+.chip { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; font-weight: 700; padding: 6px 18px; border-radius: 10px; margin: 0; }
+.big { font-size: 160px; font-weight: 900; line-height: 1; letter-spacing: -4px; margin: 0; }
+.shot { border: 2px solid var(--line); border-radius: 20px; object-fit: contain; background: var(--card); }
+
+.rise { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0px); } }
+.grow { animation: grow 900ms ease-out both; animation-delay: calc(var(--i, 0) * 150ms); transform-origin: left center; }
+@keyframes grow { from { opacity: 0; transform: scaleX(0.05); } to { opacity: 1; transform: scaleX(1); } }

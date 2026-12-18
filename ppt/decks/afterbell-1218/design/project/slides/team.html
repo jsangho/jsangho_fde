@@ -1,0 +1,32 @@
+<section id="team" class="alt" lang="ko">
+<p class="eyebrow">새로 만든 Agent 3개</p>
+<h2 class="title">실제 서버에서 이렇게 답했다</h2>
+<div style="display:flex;gap:40px;flex:1">
+<div class="panel rise" style="--i:0;flex:1;display:flex;flex-direction:column">
+<p class="k">개발 · LLM</p>
+<p class="small" style="margin:0 0 16px">"174는 배포 때문인가?"</p>
+<p style="font-size:56px;font-weight:900;line-height:1.1;margin:0 0 16px">판단 불가</p>
+<p class="small" style="font-size:24px;margin:0 0 16px">장애 당시 코드가 없다.<br>6시간 안 배포 5번,<br>11:37 배포는 되돌리기 권고</p>
+<p class="small" style="font-size:24px;margin-top:auto"><span class="strong">고칠 곳</span> · <span class="mono">pay()</span><br>결제사 실패 때 재시도,<br>바로 취소 대신 결제 대기</p>
+</div>
+<div class="panel rise" style="--i:1;flex:1;display:flex;flex-direction:column">
+<p class="k">고객 안내 · 규칙+LLM</p>
+<p class="small" style="margin:0 0 16px">C-145 문의 답변</p>
+<p style="font-size:56px;font-weight:900;line-height:1.1;margin:0 0 16px">11초</p>
+<p class="small" style="font-size:24px;margin:0 0 16px">고객에게 보낼 답변과<br>상담원 메모를 따로 만든다</p>
+<p class="small" style="font-size:24px;margin-top:auto"><span class="strong">상담원 메모</span> · "쿠폰을 받았다"는<br>말과 화면의 "발송 전"이<br>맞지 않는다고 짚었다</p>
+</div>
+<div class="panel rise" style="--i:2;flex:1;display:flex;flex-direction:column">
+<p class="k">가게·라이더 · 규칙</p>
+<p class="small" style="margin:0 0 16px">사유마다 연락 대상이 다르다</p>
+<p style="font-size:56px;font-weight:900;line-height:1.1;margin:0 0 16px">최대 9분</p>
+<p class="small" style="font-size:24px;margin:0 0 16px">173 배차 지연 · 가게 5곳,<br>라이더 20명, 픽업까지<br>최대 9분 기다림</p>
+<p class="small" style="font-size:24px;margin-top:auto">177 가게 접수 · 가게 4곳<br>174 결제 · 연락 필요 없음<br>(결제 단계에서 취소)</p>
+</div>
+</div>
+<div class="rise" style="--i:3;background:#12161C;border-radius:20px;padding:24px 44px;margin-top:32px">
+<p style="font-size:32px;font-weight:700;line-height:1.4;color:#F5F3EE;margin:0">문구는 <span style="color:#FB8C4C">초안까지</span>. 보내고, 지급하고, 배포하는 건 사람이 한다</p>
+</div>
+<p class="pg"></p>
+<aside>새로 만든 세 Agent가 실제 서버에서 한 답입니다. 개발 Agent는 174가 배포 때문이냐는 질문에, 장애 당시 코드가 남아 있지 않아 판단할 수 없다고 정직하게 답하고, 대신 결제 함수에서 고칠 곳을 짚었습니다. 고객 안내 Agent는 C-145 고객 문의에 11초 만에 답변 초안을 만들었고, 고객 말과 화면 기록이 다르다는 점을 상담원 메모로 알렸습니다. 연락 Agent는 규칙만으로, 배차 지연 때 라이더가 최대 9분 기다렸고 결제 오류는 연락이 필요 없다는 걸 계산합니다. 모두 초안까지만 만들고, 실제로 보내는 건 사람입니다.</aside>
+</section>

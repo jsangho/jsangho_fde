@@ -1,0 +1,8 @@
+/* 6 따뜻한 손글씨: 크림 바탕, 파스텔, 둥근 카드, 부드러운 그림자, 친근함 */
+:root { --bg:#FFF8EF; --bg2:#FDEEDC; --ink:#3A2E2A; --sub:#6E5F58; --muted:#8A766C; --accent:#D9532F; --accent2:#5FB4A2; --accent3:#F6C445; --on-accent:#FFFFFF;
+  --line:#F0DCC8; --card:#FFFFFF; --card-line:#F3E3D3; --tint:#FFE6DD; --dark:#3A2E2A; --on-dark:#FFF8EF;
+  --f-head:'Do Hyeon',sans-serif; --head-weight:400; --title-size:72px; --title-track:0px; --radius:32px; --border-w:2px; --shadow:0 12px 32px rgba(120,80,50,.10); }
+section .card.tint:nth-child(1) { background: #FFE6DD; } section .card.tint:nth-child(2) { background: #DDF1EC; } section .card.tint:nth-child(3) { background: #FFF1C9; }
+section .card.tint:nth-child(2) .num, section .card.tint:nth-child(2) .icon { color: #237565; } section .card.tint:nth-child(3) .num, section .card.tint:nth-child(3) .icon { color: #8A6500; }
+section .icon { background: #fff; border-radius: 50%; }
+section .chip { background: #fff; border: 2px solid var(--accent); }

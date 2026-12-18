@@ -1,0 +1,10 @@
+[{"goto": "https://afterbell.jsangho.cloud/console", "timeout": 30},
+ {"wait": 3},
+ {"click": "text=배차 지연 · 12:35", "timeout": 20},
+ {"wait": 3},
+ {"click": "text=결제 오류 · 12:38", "timeout": 20},
+ {"wait": 3},
+ {"scroll": "text=근거 · 왜 이 시간대인가요"},
+ {"wait": 3},
+ {"click": "text=가게 접수 오류 · 12:48", "timeout": 20},
+ {"wait": 3}]

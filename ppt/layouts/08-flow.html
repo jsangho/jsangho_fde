@@ -1,0 +1,14 @@
+<!-- 순서 단계: 번호 원 + 화살표, 강조 단계는 class="step on" -->
+<section>
+<p class="eyebrow">배포 Agent ↔ Zabbix</p>
+<h2 class="title">배포 전에도, 뒤에도 Zabbix에 묻는다</h2>
+<div class="flow">
+<div class="step"><p class="no">1</p><p class="h">배포 전 확인</p><p class="small">열린 장애, 최근 2분 실패율</p></div>
+<div class="step"><p class="no">2</p><p class="h">유지보수 걸기</p><p class="small">경보만 멈추고 데이터는 모음</p></div>
+<div class="step"><p class="no">3</p><p class="h">배포</p><p class="small">이전 이미지는 prev로</p></div>
+<div class="step"><p class="no">4</p><p class="h">감시 180초</p><p class="small">나빠지면 되돌리기 권고</p></div>
+<div class="step on"><p class="no">5</p><p class="h">A2A 조사</p><p class="small">멈춤일 때만 이유를 보고</p></div>
+</div>
+<div class="card solid end" style="padding:28px 40px"><p style="font-size:32px;font-weight:700">판정은 규칙, 설명은 LLM · 조사 Agent가 꺼져 있으면 건너뛴다</p></div>
+<p class="pg">08</p>
+</section>

@@ -1,0 +1,44 @@
+<section id="demo" class="alt" lang="ko">
+<p class="eyebrow">실제 서버 흐름</p>
+<h2 class="title">경보에서 지급까지, 실제 서버에서 이어진다</h2>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+<div style="position:relative;display:grid;grid-template-columns:repeat(6,1fr);row-gap:40px">
+<div class="rise" style="--i:0;grid-column:1 / 2;grid-row:1;border-top:6px solid #12161C;padding-top:14px;margin-right:24px"><p class="k" style="color:#12161C;margin:0">경보</p></div>
+<div class="rise" style="--i:0;grid-column:2 / 5;grid-row:1;border-top:6px solid #C2410C;padding-top:14px;margin-right:24px"><p class="k" style="color:#C2410C;margin:0">보상</p></div>
+<div class="rise" style="--i:0;grid-column:5 / 7;grid-row:1;border-top:6px solid #4A5160;padding-top:14px;margin-right:0px"><p class="k" style="color:#4A5160;margin:0">Agent</p></div>
+<div class="rise" style="--i:1;grid-column:1;grid-row:2;position:relative;z-index:1;padding-right:0">
+<div style="display:flex;align-items:center;margin:0 0 28px"><p class="mono" style="width:72px;height:72px;line-height:72px;border-radius:36px;background:#12161C;color:#F5F3EE;text-align:center;font-size:34px;font-weight:700;margin:0;flex:none">1</p><div style="flex:1;height:4px;background:#C9C2B4;margin:0 0 0 0"></div></div>
+<p class="h" style="font-size:30px;margin:0 0 10px;padding-right:20px">Zabbix 대시보드</p>
+<p class="small" style="font-size:24px;line-height:1.45;padding-right:20px">사유별 실패율,<br>배차 지연과 결제<br>오류가 겹친다</p>
+</div>
+<div class="rise" style="--i:2;grid-column:2;grid-row:2;position:relative;z-index:1;padding-right:0">
+<div style="display:flex;align-items:center;margin:0 0 28px"><p class="mono" style="width:72px;height:72px;line-height:72px;border-radius:36px;background:#12161C;color:#F5F3EE;text-align:center;font-size:34px;font-weight:700;margin:0;flex:none">2</p><div style="flex:1;height:4px;background:#C9C2B4;margin:0 0 0 0"></div></div>
+<p class="h" style="font-size:30px;margin:0 0 10px;padding-right:20px">보상 화면 열기</p>
+<p class="small" style="font-size:24px;line-height:1.45;padding-right:20px">Zabbix 장애<br>메뉴에서 콘솔로</p>
+</div>
+<div class="rise" style="--i:3;grid-column:3;grid-row:2;position:relative;z-index:1;padding-right:0">
+<div style="display:flex;align-items:center;margin:0 0 28px"><p class="mono" style="width:72px;height:72px;line-height:72px;border-radius:36px;background:#C2410C;color:#F5F3EE;text-align:center;font-size:34px;font-weight:700;margin:0;flex:none">3</p><div style="flex:1;height:4px;background:#C9C2B4;margin:0 0 0 0"></div></div>
+<p class="h" style="font-size:30px;margin:0 0 10px;padding-right:20px">173 배차 지연 · T2</p>
+<p class="small" style="font-size:24px;line-height:1.45;padding-right:20px">57명 114,000원<br>PIN 승인 →<br>5분 발송 대기</p>
+</div>
+<div class="rise" style="--i:4;grid-column:4;grid-row:2;position:relative;z-index:1;padding-right:0">
+<div style="display:flex;align-items:center;margin:0 0 28px"><p class="mono" style="width:72px;height:72px;line-height:72px;border-radius:36px;background:#C2410C;color:#F5F3EE;text-align:center;font-size:34px;font-weight:700;margin:0;flex:none">4</p><div style="flex:1;height:4px;background:#C9C2B4;margin:0 0 0 0"></div></div>
+<p class="h" style="font-size:30px;margin:0 0 10px;padding-right:20px">174 결제 오류 · T1</p>
+<p class="small" style="font-size:24px;line-height:1.45;padding-right:20px">겹친 3명도 따로 보상,<br>다시 눌러도 0명</p>
+</div>
+<div class="rise" style="--i:5;grid-column:5;grid-row:2;position:relative;z-index:1;padding-right:0">
+<div style="display:flex;align-items:center;margin:0 0 28px"><p class="mono" style="width:72px;height:72px;line-height:72px;border-radius:36px;background:#12161C;color:#F5F3EE;text-align:center;font-size:34px;font-weight:700;margin:0;flex:none">5</p><div style="flex:1;height:4px;background:#C9C2B4;margin:0 0 0 0"></div></div>
+<p class="h" style="font-size:30px;margin:0 0 10px;padding-right:20px">총괄 보고</p>
+<p class="small" style="font-size:24px;line-height:1.45;padding-right:20px">보상 화면 버튼 →<br>6개 Agent, 46초,<br>화면과 같은 21명</p>
+</div>
+<div class="rise" style="--i:6;grid-column:6;grid-row:2;position:relative;z-index:1;padding-right:0">
+<div style="display:flex;align-items:center;margin:0 0 28px"><p class="mono" style="width:72px;height:72px;line-height:72px;border-radius:36px;background:#12161C;color:#F5F3EE;text-align:center;font-size:34px;font-weight:700;margin:0;flex:none">6</p></div>
+<p class="h" style="font-size:30px;margin:0 0 10px;padding-right:20px">배포 Agent</p>
+<p class="small" style="font-size:24px;line-height:1.45;padding-right:20px">조용하면 통과,<br>장애 중이면 멈추고<br>A2A 보고</p>
+</div>
+</div>
+</div>
+<p class="foot mono" style="font-size:24px">afterbell.jsangho.cloud/console · 공개 데모(읽기 전용)</p>
+<p class="pg"></p>
+<aside>이 흐름은 실제 서버에서 그대로 돌아갑니다. Zabbix에서 보상 화면으로 넘어가 173을 승인하고, 174는 겹친 3명까지 따로 지급되고, 보상 화면의 총괄 보고 버튼을 누르면 46초 뒤 여섯 Agent의 답을 묶은 보고가 나오고, 숫자는 화면과 같습니다. 배포까지 같은 숫자로 이어집니다.</aside>
+</section>

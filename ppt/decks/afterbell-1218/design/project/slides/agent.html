@@ -1,0 +1,32 @@
+<section id="agent" lang="ko">
+<p class="eyebrow">서버 안 Agent</p>
+<h2 class="title">MCP 도구만으로 장애를 조회한다</h2>
+<div style="display:flex;gap:72px;flex:1">
+<div class="term rise" style="--i:0;flex:1.1;display:flex;flex-direction:column;justify-content:space-between">
+<div>
+<p class="mono" style="font-size:30px;line-height:1.5;color:#A9B1BE;margin:0">$ ask.sh "장애 174번 피해<br>&#160;&#160;고객은 몇 명이야?"</p>
+<p style="font-size:44px;font-weight:700;line-height:1.35;color:#F5F3EE;margin:40px 0 0">피해 고객 <span style="color:#FB8C4C">21명</span><br>피해 주문 36건</p>
+</div>
+<p class="mono" style="font-size:26px;color:#A9B1BE;margin:0">12-16 리허설 · 10초 · 화면 숫자와 같음</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between">
+<div class="rule rise" style="--i:2">
+<p class="h" style="font-size:34px">장애 25번의 실제 시간대는?</p>
+<p class="mono hl" style="font-size:26px;margin:0">get_incident → get_outage_window · 5.9초</p>
+</div>
+<div class="rule rise" style="--i:3">
+<p class="h" style="font-size:34px">보상 대상은?</p>
+<p class="mono hl" style="font-size:26px;margin:0 0 8px">get_outage_window → find_affected · 7.7초</p>
+<p class="small">시간대를 먼저 찾고 피해 주문을 뽑는 순서를 Agent가 스스로 밟았다</p>
+</div>
+<div class="rise" style="--i:4;background:#EAE6DD;border-radius:12px;padding:28px 32px">
+<p class="k">범용 Zabbix MCP에 같은 질문을 하면</p>
+<p class="small" style="margin:0 0 8px"><span class="strong">보상 대상</span> · 답 못 함. Zabbix에는 주문 데이터가 없다 → <span class="mono">order-mcp</span></p>
+<p class="small" style="margin:0"><span class="strong">실제 시간대</span> · 기준을 LLM이 매번 정해, 끝을 1분 일찍 잡은 답도 → 기준은 서버 코드에</p>
+</div>
+</div>
+</div>
+<p class="foot">Claude Code(haiku) · 내장 도구(Bash, 파일, 웹) 모두 끔 · MCP 조회 도구 8개만 허용</p>
+<p class="pg"></p>
+<aside>서버 안 Agent에게 174번 피해 고객을 물으면 화면과 같은 21명이 나옵니다. 기본 도구는 다 끄고 조회 도구 8개만 줘서, 돈은 건드릴 수 없습니다. 범용 Zabbix MCP로는 주문 데이터가 없어 고객 수를 셀 수 없었고, 시간대 기준도 매번 달라졌습니다. 그래서 직접 만들었습니다.</aside>
+</section>

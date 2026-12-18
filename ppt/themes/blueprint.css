@@ -1,0 +1,13 @@
+/* 4 설계도: 남색 바탕 모눈, 흰 선, 주황 표시, 기술 도면 느낌 */
+:root { --bg:#0E2A47; --bg2:#0B2239; --ink:#E8F0FA; --sub:#A8C1DD; --muted:#6F8DAE; --accent:#FFB86B; --accent2:#7FB2E8; --accent3:#9BE3C3; --on-accent:#0E2A47;
+  --line:#3B5878; --card:#123659; --card-line:#C9D9EA; --tint:#16406A; --dark:#081A2C; --on-dark:#E8F0FA;
+  --f-head:'Noto Sans KR',sans-serif; --head-weight:800; --title-size:62px; --title-track:-1px; --eyebrow-case:uppercase; --radius:0px; --border-w:2px; --shadow:none;
+  --bg-image:linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); }
+section:not([class*="bg-"]) { background-size: 48px 48px; }
+/* 모양: 점선 테두리 도면 상자, 치수 표시 같은 고정폭 이름표 */
+section .card, section .card.tint { background: rgba(14,42,71,.75); border: 2px dashed var(--card-line); border-radius: 0; }
+section .card.solid { border-style: solid; background: var(--tint); }
+section .icon { background: transparent; border: 2px solid var(--ink); border-radius: 0; color: var(--ink); }
+section .num { font-family: var(--f-mono); font-weight: 700; color: var(--ink); }
+section .stat .label { font-family: var(--f-mono); font-size: 24px; text-transform: uppercase; }
+section .chip { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); border-radius: 0; }

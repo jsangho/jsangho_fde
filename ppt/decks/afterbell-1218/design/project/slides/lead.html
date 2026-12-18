@@ -1,0 +1,40 @@
+<section id="lead" lang="ko">
+<p class="eyebrow">총괄 Agent · A2A</p>
+<h2 class="title">총괄 Agent가 여섯 Agent에게 나눠 맡긴다</h2>
+<div style="display:flex;gap:56px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="rise" style="--i:0;background:#12161C;border-radius:20px;padding:28px 36px">
+<p class="h" style="font-size:34px;color:#F5F3EE;margin:0 0 6px">총괄 Agent <span class="mono" style="font-size:24px;color:#FB8C4C">haiku · 도구 2개</span></p>
+<p class="small" style="color:#A9B1BE">순서대로 하나씩 묻고, 답을 보고서 7칸으로 묶는다</p>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+<div class="panel rise" style="--i:1;padding:20px 28px"><p class="h" style="font-size:28px;margin:0 0 4px">장애 조사 <span class="mono hl" style="font-size:22px">LLM</span></p><p class="small" style="font-size:24px">원인, 실제 시간, 피해</p></div>
+<div class="panel rise" style="--i:2;padding:20px 28px"><p class="h" style="font-size:28px;margin:0 0 4px">보상 <span class="mono" style="font-size:22px;color:#4A5160">규칙</span></p><p class="small" style="font-size:24px">보상안, 여러 장애 합계</p></div>
+<div class="panel rise" style="--i:3;padding:20px 28px"><p class="h" style="font-size:28px;margin:0 0 4px">고객 안내 <span class="mono hl" style="font-size:22px">규칙+LLM</span></p><p class="small" style="font-size:24px">알림 문구, 문의 답변 초안</p></div>
+<div class="panel rise" style="--i:4;padding:20px 28px"><p class="h" style="font-size:28px;margin:0 0 4px">가게·라이더 연락 <span class="mono" style="font-size:22px;color:#4A5160">규칙</span></p><p class="small" style="font-size:24px">누구에게, 어떤 문구로</p></div>
+<div class="panel rise" style="--i:5;padding:20px 28px"><p class="h" style="font-size:28px;margin:0 0 4px">개발 <span class="mono hl" style="font-size:22px">LLM</span></p><p class="small" style="font-size:24px">배포 기록과 코드 대조</p></div>
+<div class="panel rise" style="--i:6;padding:20px 28px"><p class="h" style="font-size:28px;margin:0 0 4px">배포 <span class="mono" style="font-size:22px;color:#4A5160">규칙</span></p><p class="small" style="font-size:24px">지금 배포해도 되나</p></div>
+</div>
+</div>
+<div class="term rise" style="--i:7;width:620px;padding:36px 44px;display:flex;flex-direction:column;justify-content:space-between">
+<div>
+<p class="mono" style="font-size:24px;font-weight:700;color:#FB8C4C;margin:0 0 18px">보상 화면 · 총괄 보고 받기 · 174</p>
+<div style="display:grid;grid-template-columns:1fr auto;row-gap:6px">
+<p class="small" style="font-size:26px;color:#A9B1BE">1. 장애 조사</p><p class="mono" style="font-size:26px;color:#A9B1BE;margin:0;text-align:right">9.5초</p>
+<p class="small" style="font-size:26px;color:#A9B1BE">2. 보상</p><p class="mono" style="font-size:26px;color:#A9B1BE;margin:0;text-align:right">0.1초</p>
+<p class="small" style="font-size:26px;color:#A9B1BE">3. 고객 안내</p><p class="mono" style="font-size:26px;color:#A9B1BE;margin:0;text-align:right">0.1초</p>
+<p class="small" style="font-size:26px;color:#A9B1BE">4. 가게·라이더 연락</p><p class="mono" style="font-size:26px;color:#A9B1BE;margin:0;text-align:right">1.7초</p>
+<p class="small" style="font-size:26px;color:#A9B1BE">5. 개발</p><p class="mono" style="font-size:26px;color:#A9B1BE;margin:0;text-align:right">16.8초</p>
+<p class="small" style="font-size:26px;color:#A9B1BE">6. 배포</p><p class="mono" style="font-size:26px;color:#A9B1BE;margin:0;text-align:right">1.1초</p>
+</div>
+</div>
+<div>
+<p style="font-size:64px;font-weight:900;line-height:1.1;color:#F5F3EE;margin:0 0 8px">46초 · <span style="color:#FB8C4C">21명</span></p>
+<p class="small" style="color:#A9B1BE">보상 화면과 같은 숫자</p>
+</div>
+</div>
+</div>
+<p class="foot">읽고 제안만 한다: 지급·발송·연락·배포는 사람이 · 합계는 보상 Agent가 주고 총괄은 옮기기만</p>
+<p class="pg"></p>
+<aside>총괄 Agent는 직접 조회하지 않고, A2A로 여섯 Agent에게 순서대로 하나씩 묻습니다. 숫자가 필요한 보상, 배포, 연락은 규칙으로, 원인 조사와 코드 분석, 답변 초안처럼 글이 필요한 일만 LLM으로 만들었습니다. 보상 화면에서 174번의 총괄 보고를 누르면 46초 동안 여섯 번 맡기고, 피해 고객은 화면과 같은 21명입니다. 처음엔 총괄이 여러 장애 금액을 직접 더했는데, 이것도 보상 Agent가 합계를 주도록 바꿨습니다. 총괄은 읽고 제안만 하고, 지급이나 배포는 하지 않습니다.</aside>
+</section>

@@ -1,0 +1,9 @@
+[{"goto": "https://afterbell.jsangho.cloud/staff", "timeout": 30},
+ {"wait": 3},
+ {"click": "text=결제 오류 · 12:38", "timeout": 20},
+ {"wait": 2},
+ {"scroll": "#leadcard"},
+ {"click": "#leadgo"},
+ {"wait_for": "text=맡긴 일", "timeout": 180},
+ {"scroll": "#leadcard"},
+ {"wait": 5}]

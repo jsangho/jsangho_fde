@@ -1,0 +1,31 @@
+<section id="late" class="dark" lang="ko">
+<p class="eyebrow">처음 부딪힌 문제</p>
+<h2 class="title">Zabbix는 장애를 2분 30초 늦게 잡는다</h2>
+<div style="position:relative;width:1664px;height:330px">
+<p class="mono" style="position:absolute;left:185px;top:0;width:700px;font-size:28px;font-weight:700;color:#FB8C4C;margin:0">실제 피해 10:10:40 ~ 10:15:10</p>
+<div class="grow" style="--i:1;position:absolute;left:185px;top:50px;width:1248px;height:64px;background:#FB8C4C;border-radius:10px"></div>
+<div class="grow" style="--i:3;position:absolute;left:878px;top:140px;width:462px;height:64px;background:#6E8FE8;border-radius:10px"></div>
+<p class="mono" style="position:absolute;left:878px;top:216px;width:700px;font-size:28px;font-weight:700;color:#6E8FE8;margin:0">Zabbix 경보 10:13:10 ~ 10:14:50</p>
+<div style="position:absolute;left:185px;top:170px;width:693px;height:0;border-top:3px dashed #A9B1BE"></div>
+<p style="position:absolute;left:281px;top:122px;width:500px;font-size:28px;font-weight:700;color:#F5F3EE;margin:0;text-align:center">← 2분 30초 늦음 →</p>
+<div style="position:absolute;left:0;top:276px;width:1664px;height:2px;background:#2A323E"></div>
+<p class="mono small" style="position:absolute;left:0;top:290px;width:140px;font-size:24px">10:10</p>
+<p class="mono small" style="position:absolute;left:277px;top:290px;width:140px;font-size:24px">10:11</p>
+<p class="mono small" style="position:absolute;left:555px;top:290px;width:140px;font-size:24px">10:12</p>
+<p class="mono small" style="position:absolute;left:832px;top:290px;width:140px;font-size:24px">10:13</p>
+<p class="mono small" style="position:absolute;left:1109px;top:290px;width:140px;font-size:24px">10:14</p>
+<p class="mono small" style="position:absolute;left:1387px;top:290px;width:140px;font-size:24px">10:15</p>
+</div>
+<div style="display:flex;gap:80px;align-items:flex-end;margin-top:auto">
+<div class="rise" style="--i:5;display:flex;gap:36px;align-items:flex-end;flex:1.3">
+<p class="big" style="color:#FB8C4C">37건</p>
+<p class="lead" style="flex:1;padding-bottom:12px">경보 시각 그대로 보상하면<br>피해 주문 <span class="strong">53건 중 37건이 빠진다</span></p>
+</div>
+<div class="rule rise" style="--i:6;flex:1">
+<p class="k">왜 늦나</p>
+<p class="body">"2분 넘게 이어져야" 울리는 지속 조건과<br>1분 단위 지표 때문</p>
+</div>
+</div>
+<p class="pg"></p>
+<aside>Zabbix는 '2분 넘게 이어져야' 경보를 내서, 실제 장애보다 2분 30초 늦게 잡습니다. 경보 시각으로 보상하면 피해 주문 53건 중 37건이 빠집니다.</aside>
+</section>

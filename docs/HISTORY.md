@@ -2,6 +2,18 @@
 
 <!-- 최신 항목을 맨 위에 추가한다. 형식: 날짜 · 한 일 · 결정 · 다음 할 일 -->
 
+## 2026-12-18 PC 이전 백업, 다운로드 파일 구글 드라이브 정리
+- 날짜: 2026-12-18
+- 한 일: 다운로드 폴더 파일 37개를 구글 드라이브 "내 파일" 아래 용도별 폴더(강의자료, 내 발표·제출물, 선일 프로젝트, 데이터셋, 개인)로 올림(7MB 넘는 강의자료 PDF 2개는 사용자가 직접). PC 이전용 백업 zip을 만듦: WSL 홈의 .env 19개·SSH 키·gh/kube/docker/cloudflared 설정·Claude 설정과 메모리, git에 없는 파일(agentgames-eval 전체, 커밋 안 한 변경, fde RAG 벡터 DB·실험 결과 등 약 960MB), fde venv 패키지 목록, 복원 순서 문서. 압축 검사 통과.
+- 결정: Claude 로그인 토큰과 대화 기록은 백업에서 뺌(새 PC에서 다시 로그인). zip은 비밀번호 없음 → 드라이브에 올리지 않고 USB로 옮기도록 안내. `ppt/` 커밋(글꼴·아이콘·내보내기 결과는 git 제외 그대로).
+- 다음 할 일: 새 PC에서 `복원방법.md` 순서대로 복원 후 백업 zip 삭제.
+
+## 2026-12-18 발표 자료 도구 폴더 `ppt/`
+- 날짜: 2026-12-18
+- 한 일: 코드 → 기승전결 → 디자인 → pptx 흐름 폴더를 만듦. 스킬 2개(`code-to-outline`, `ppt-variants`, 원본은 `ppt/skills`, `.claude/skills`에 링크). 도구: `shot.py`(headless 크롬 캡처), `deck_shots.py`(장별 캡처 + 넘침·작은 글·글 양·색 수 검사 + 모아 보기), `sheet.py`, `icon.py`(Lucide 약 2,500개, 한국어 검색, HTML에 넣기), `record.py`(시연 녹화 webm·gif), `talk.py`(노트 글자 수로 발표 시간·대본), `chart.py`(dataviz 규칙 막대·선 SVG), `pdf.py`(PDF, 노트 PDF), `qr.py`, `setup.sh`(글꼴 5종 OFL·아이콘 받기). `styles.md`에 디자인 방향 8개. 12-18 발표 자료 16장을 처음으로 직접 찍어 검사: 넘침 없음, 주의 3장(작은 글 2, 글 많음 1). 총괄 Agent 장면 시안 3개(설계도·인포그래픽·포스터). 공개 화면 시연 녹화 성공.
+- 결정: 사용자 피드백 "디자인이 다 비슷해서 성의 없어 보임" → 같은 틀 반복 금지, 장면마다 서로 다른 시안 3개를 찍어 고르게 함(메모리에도 기록). 외부 플러그인(frontend-slides 등)은 설치하지 않음. venv에 playwright·qrcode 설치. 글꼴·아이콘·PDF·영상은 git 제외(setup.sh로 다시 받음). superdesign은 외부 서비스라 쓰기 전 확인.
+- 다음 할 일: 운영팀 로그인 녹화(`demo-staff-lead.json`, 실제 총괄 실행)는 안 해 봄. 시안을 발표 자료에 반영할지 사용자 결정. 커밋 여부.
+
 ## 2026-12-18 hermes cron 두 줄 (안정성 점검 뒤)
 - 날짜: 2026-12-18
 - 한 일: 구조 안정성 점검(도커 서비스는 unless-stopped, A2A 7개는 nohup이라 재부팅 시 꺼진 채, 기록 정리 미등록). 사용자 승인 후 hermes crontab에 `@reboot sleep 90 && a2a/start.sh`(boot.log), `30 3 * * *`(KST 04:30) `flock -n ... server/rotate.sh`(rotate.log) 등록. DRY 실행 정상(2일 이전 5,965줄 옮김 예정), start.sh 다시 실행해 모두 "이미 떠 있음".

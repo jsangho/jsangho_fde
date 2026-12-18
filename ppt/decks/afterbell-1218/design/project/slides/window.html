@@ -1,0 +1,32 @@
+<section id="window" lang="ko">
+<p class="eyebrow">해결 · get_outage_window</p>
+<h2 class="title">보상 시간대는 실패율 이력에서 거꾸로 찾는다</h2>
+<div style="display:flex;gap:80px;flex:1;align-items:flex-start">
+<div style="flex:1.7">
+<table class="tbl rise" style="--i:0">
+<tr><th style="width:64%">장애 25번을 어떤 시간대로 볼까</th><th style="width:18%;text-align:right">피해 주문</th><th style="width:18%;text-align:right">고객</th></tr>
+<tr><td>실제 장애 (정답)</td><td style="text-align:right">53</td><td style="text-align:right">38</td></tr>
+<tr><td>Zabbix 시각 그대로 <span class="hl">· 37건 누락</span></td><td style="text-align:right"><span class="hl">16</span></td><td style="text-align:right">16</td></tr>
+<tr><td>Zabbix ± 5분 <span class="hl">· 짧은 끊김 섞임</span></td><td style="text-align:right"><span class="hl">61</span></td><td style="text-align:right">42</td></tr>
+<tr><td>앞 3분 · 뒤 1분 고정 보정</td><td style="text-align:right">53</td><td style="text-align:right">38</td></tr>
+<tr style="background:#FBE3D6;font-weight:700"><td>실패율 이력 역산 (기본)</td><td style="text-align:right">53</td><td style="text-align:right">38</td></tr>
+</table>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:44px">
+<div class="rise" style="--i:1">
+<p class="big hl">53 = 53</p>
+<p class="lead" style="margin-top:16px">역산한 시간대가 정답과 같다</p>
+</div>
+<div class="rule rise" style="--i:2">
+<p class="k">방법</p>
+<p class="body">실패율이 0보다 큰 구간이 끊기지 않고 이어진 곳. 이력이 없을 때만 고정 보정을 쓴다</p>
+</div>
+<div class="rule rise" style="--i:3">
+<p class="k">짧은 끊김</p>
+<p class="body">30초 장애는 경보도, 보상도 없다</p>
+</div>
+</div>
+</div>
+<p class="pg"></p>
+<aside>그래서 실패율 기록에서 실제 시작과 끝을 거꾸로 찾습니다. 여러 방법 중 이 방법만 53건, 정답과 같았습니다. 이걸 get_outage_window라는 MCP 도구로 만들었습니다.</aside>
+</section>
