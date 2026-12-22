@@ -12,7 +12,7 @@
 2. [강의] hermes crontab 등록(12-18): 매일 03:30(서버 시계, KST 04:30) `server/rotate.sh`, `@reboot` 90초 뒤 `a2a/start.sh`. 재부팅 자동 켜기는 실제 재부팅으로 확인 안 함. 실제 운영 안 함(사용자) → 발표 뒤 정리 때 이 두 줄도 지움(`crontab -e`).
 3. [강의] 최종발표 자료 12-18판 https://claude.ai/artifact/Y8FjgQvEkw3y4fTyD1am3p (16장, 원본 유지). 사용자 확인 대기. 남은 후보: 배차 지연 판정을 시간대·날씨별 분포로.
 3-1. [발표 도구] `ppt/` 폴더(12-18): 아웃라인 스킬 `/code-to-outline`, 시안 스킬 `/ppt-variants`, 도구(캡처·넘침 검사·아이콘·차트·녹화·발표 시간·PDF·QR). 12-18 자료 16장 넘침 없음, 발표 약 11.6분(시연 2분 포함), PDF·노트 PDF·대본·공개 화면 녹화는 `ppt/decks/afterbell-1218/export/`(git 제외). 12-18 커밋·푸시.
-3-2. [PC 이전] 백업 zip(12-18): `C:\Users\403\Downloads\pc-backup-20261218.zip`(바탕화면에도 있음), 복원 순서는 안의 `복원방법.md`. 키·API 키가 평문으로 들어 있음 → 옮긴 뒤 지우기.
+3-2. [PC 이전] 12-22 새 PC(`/home/jsh/project/jsangho_fde`)에 복원: 프로젝트 3개의 git 밖 파일, `.ssh`(ssh hermes 확인). `venv`·`node_modules` 설치, 화면 빌드, 백엔드 테스트 34개 통과. sunil_sant·cloud.jsangho.all도 설치·테스트 완료(kayfabe 1개 실패, 설치와 무관). Docker Desktop·k3s 설치, cloud 로컬 스택(backend·auth·pgadmin) 기동 확인(실제 Supabase DB에 연결됨, 로컬 작업이 DB를 바꿀 수 있음). 다른 프로젝트의 Claude 메모리와 접속 설정(cloudflared, kube, docker 등)도 복원. agentgames-eval·git-bundles·sunil_backup·restore-*는 복원 안 함(사용자 결정). 백업 zip은 삭제함(12-22).
 4. [강의] 최종발표 뒤 정리: hermes `claude auth logout`, A2A 서버 끄기(`kill $(cat ~/hw_zabbix/a2a/{server,rules,dev,cs,partner,lead}.pid)`), Agora 리스너 끄기, /staff 닫기 또는 gateway JWT, reset_demo.
 5. [프로젝트] 브라우저로 화면 점검(운영 `/event/`, 손님 `/my`, 승인, 평가표). 사용자 확인 필요.
 6. [프로젝트] 채점 기준 세트 남은 오류(sc-012, sc-051) 정리, 채택 버전 정하기.

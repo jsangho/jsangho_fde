@@ -2,6 +2,20 @@
 
 <!-- 최신 항목을 맨 위에 추가한다. 형식: 날짜 · 한 일 · 결정 · 다음 할 일 -->
 
+## 2026-12-22 새 PC로 복원
+- 날짜: 2026-12-22
+- 한 일: 12-18 백업 zip에서 이 PC에 있는 프로젝트 3개(jsangho_fde, sunil_sant, cloud.jsangho.all)에 없는 파일만 복사. fde의 Claude 메모리 6개, `.ssh` 20개 복원(config의 옛 홈 경로 치환, `ssh hermes` 접속 확인). 이 폴더를 `rag-chatbot` 브랜치로 전환. nvm으로 Node 설치, 취몽 MCP 연결. `venv`(백업 목록, torch cu126, CUDA 인식)와 `frontend/node_modules` 설치, 화면 빌드 성공, 백엔드 테스트 34개 통과(실데이터 변경 없음).
+- 참고: `/tmp`가 3.9GB라 pip 대용량 설치는 `TMPDIR`을 홈 쪽으로 지정해야 함.
+- 결정: 기존 파일은 덮어쓰지 않음. 없는 폴더는 제외(사용자 지시). 옛 PC 경로가 든 `.claude/settings.json`(취몽 대화 수집 hook)과 sunil의 `.mcp.json`은 넣지 않음.
+- 추가 복원: sunil·cloud.jsangho.all·공통 Claude 메모리(이 PC 경로로), `.cloudflared`·`.kube`·`.docker`·`.ollama`·`.superdesign`·`.secrets`, 이전 `.env` 2개.
+- 결정(추가): agentgames-eval, git-bundles, sunil-backups, sunil_backup, restore-* 폴더는 복원하지 않음(사용자).
+- 다른 프로젝트: uv·kubectl·cloudflared를 `~/.local/bin`에 설치. sunil_sant 백엔드 1,318개 통과, cloud.jsangho.all 백엔드 2,109개 통과·1개 실패(`test_every_unannounced_event_has_a_prefix_ready`, 미발표 대회가 없어 전제가 깨짐), 두 화면 타입 검사 통과. `.env` 없는 사본에서 실행. `ssh oracle` 접속 확인. aws-ec2는 쓰지 않음(사용자).
+- 로컬 k3s: 사용자가 Docker Desktop(WSL 2)과 k3s 설치. `cloud.jsangho.all` 스택 기동, backend·auth 헬스 체크 200.
+- 결정(추가): cloud `fastapi/.env`의 `DATABASE_URL`·`PGVECTOR_URL`을 비움(사용자 승인, 백업 `.env.bak-20261222`). 기동만 해도 그 DB에 DDL이 나가기 때문.
+- 변경: 이후 사용자가 `.env`를 원래대로 되돌림. 처음에는 Supabase가 ENOTFOUND로 답해 backend가 재시작을 반복했고, 사용자가 Supabase 프로젝트를 켠 뒤 연결됨(`db: ok`).
+- 백업 zip 삭제(사용자 승인).
+- 다음 할 일: cloud의 Supabase DB가 운영용인지 확인.
+
 ## 2026-12-18 PC 이전 백업, 다운로드 파일 구글 드라이브 정리
 - 날짜: 2026-12-18
 - 한 일: 다운로드 폴더 파일 37개를 구글 드라이브 "내 파일" 아래 용도별 폴더(강의자료, 내 발표·제출물, 선일 프로젝트, 데이터셋, 개인)로 올림(7MB 넘는 강의자료 PDF 2개는 사용자가 직접). PC 이전용 백업 zip을 만듦: WSL 홈의 .env 19개·SSH 키·gh/kube/docker/cloudflared 설정·Claude 설정과 메모리, git에 없는 파일(agentgames-eval 전체, 커밋 안 한 변경, fde RAG 벡터 DB·실험 결과 등 약 960MB), fde venv 패키지 목록, 복원 순서 문서. 압축 검사 통과.
